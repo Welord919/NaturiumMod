@@ -1,11 +1,11 @@
 ﻿using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
+using NaturiumMod.Content.Projectiles.Summoner;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
-using NaturiumMod.Content.Projectiles.Summoner;
 
 namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
@@ -64,13 +64,12 @@ public class CosmoItem : ModItem
     // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<BarkionsBark>(), 25),
-            new(ModContent.ItemType<NaturiumBar>(), 5),
-            new(ItemID.Vine, 5),
-            new(ItemID.Stinger, 3)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 25)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 5)
+            .AddIngredient(ItemID.Vine, 5)
+            .AddIngredient(ItemID.Stinger, 3)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

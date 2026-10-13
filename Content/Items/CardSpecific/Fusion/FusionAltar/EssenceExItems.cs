@@ -1,5 +1,4 @@
-﻿using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
+﻿using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;

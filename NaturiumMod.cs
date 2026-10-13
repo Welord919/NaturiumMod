@@ -1,9 +1,4 @@
-using NaturiumMod.Content.Items.Cards;
-using System.IO;
-using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
 namespace NaturiumMod;
 

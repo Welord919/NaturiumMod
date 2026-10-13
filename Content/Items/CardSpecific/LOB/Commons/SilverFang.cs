@@ -1,9 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards;
 using Terraria;
-using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -34,7 +30,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.Commons
                 player.Center,
                 Vector2.Zero,
                 ModContent.ProjectileType<SilverFangShout>(),
-                Item.damage,    
+                Item.damage,
                 Item.knockBack,
                 player.whoAmI
             );
@@ -73,7 +69,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.Commons
             float radius = Projectile.ai[0] += 20f;
             float kb = Projectile.ai[1]; // <-- stored knockback
 
-        for (int i = 0; i < 20; i++)
+            for (int i = 0; i < 20; i++)
             {
                 Vector2 offset = Main.rand.NextVector2Circular(radius, radius);
                 Dust.NewDustPerfect(Projectile.Center + offset, DustID.Smoke, Vector2.Zero, 150, Color.White, 1.2f);

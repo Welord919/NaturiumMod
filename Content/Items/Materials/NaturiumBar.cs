@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Tiles.Ores;
+using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -36,20 +36,18 @@ public class NaturiumBar : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumOre>(), 5),
-            new(ModContent.ItemType<BarkionsBark>(), 15),
-            new(ItemID.CrimtaneBar, 5)
-        ], TileID.LivingLoom);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumOre>(), 5)
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 10)
+            .AddIngredient(ItemID.CrimtaneBar, 1)
+            .AddTile(TileID.LivingLoom)
+            .Register();
 
-        recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumOre>(), 5),
-            new(ModContent.ItemType<BarkionsBark>(), 15),
-            new(ItemID.DemoniteBar, 5)
-        ], TileID.LivingLoom);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumOre>(), 5)
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 10)
+            .AddIngredient(ItemID.DemoniteBar, 1)
+            .AddTile(TileID.LivingLoom)
+            .Register();
     }
 }

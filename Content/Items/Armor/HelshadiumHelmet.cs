@@ -1,4 +1,5 @@
-﻿using NaturiumMod.Content.Items.Materials;
+﻿using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,18 +36,22 @@ namespace NaturiumMod.Content.Items.Armor
         {
             player.setBonus =
                 "+10% melee damage\n" +
+                "+15% fire damage\n" +
                 "Immune to Hellfire";
             player.GetDamage(DamageClass.Melee) += 0.10f;
             player.buffImmune[BuffID.OnFire3] = true;
+            var fireDamage = player.GetModPlayer<FireDamagePlayer>();
+            fireDamage.FireCardDamage *= 1.15f;
+            fireDamage.FireWeaponDamage *= 1.15f;
 
         }
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<Helshadium>(), 10);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Helshadium>(), 10)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 }

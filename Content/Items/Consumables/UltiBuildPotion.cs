@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Consumables;
 
@@ -28,13 +28,12 @@ public class UltiBuildPotion : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumOre>(), 4),
-            new(ModContent.ItemType<CameliaPetal>(), 2),
-            new(ItemID.BottledWater, 1),
-            new(ItemID.Blinkroot, 1)
-        ], TileID.AlchemyTable);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumOre>(), 4)
+            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 2)
+            .AddIngredient(ItemID.BottledWater, 1)
+            .AddIngredient(ItemID.Blinkroot, 1)
+            .AddTile(TileID.AlchemyTable)
+            .Register();
     }
 }

@@ -97,12 +97,11 @@ public class StarsteelPickaxe : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 15),
-            new(ItemID.MeteoriteBar, 35),
-            new(ItemID.MoltenPickaxe, 1)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+            .AddIngredient(ItemID.MeteoriteBar, 35)
+            .AddIngredient(ItemID.MoltenPickaxe, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

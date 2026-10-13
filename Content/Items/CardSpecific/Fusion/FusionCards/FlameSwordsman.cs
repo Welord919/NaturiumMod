@@ -2,7 +2,6 @@
 using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Helpers;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,7 +11,8 @@ namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
     public class FlameSwordsman : BaseCardFusion
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/FlameSwordsman";
-
+        public override string CardSubtype => "Warrior";
+        public override string CardAttribute => "Fire";
         private int usesLeft = 5;
         private int swingIndex = 0; // 0 = top→bottom, 1 = bottom→top
 

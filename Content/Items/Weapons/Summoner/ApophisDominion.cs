@@ -137,14 +137,13 @@ public class ApophisDominion : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<JudgementofAnubis>(), 1),
-            new(ModContent.ItemType<MillenniumRod>(), 1),
-            new(ItemID.Ectoplasm, 15),
-            new(ItemID.Pumpkin, 25),
-            new(ItemID.SoulofNight, 10)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<JudgementofAnubis>(), 1)
+            .AddIngredient(ModContent.ItemType<MillenniumRod>(), 1)
+            .AddIngredient(ItemID.Ectoplasm, 15)
+            .AddIngredient(ItemID.Pumpkin, 25)
+            .AddIngredient(ItemID.SoulofNight, 10)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

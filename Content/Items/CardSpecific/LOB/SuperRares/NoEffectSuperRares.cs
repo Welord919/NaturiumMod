@@ -1,16 +1,6 @@
-﻿using NaturiumMod.Content.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-
-namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
+﻿namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
 {
-    
+
     public class RightLeg : ExodiaPiece
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/RightLeg";
@@ -27,5 +17,5 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/RightArm";
     }
-    
+
 }

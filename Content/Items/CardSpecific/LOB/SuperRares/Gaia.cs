@@ -1,7 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -58,8 +56,8 @@ public class Gaia : BaseCardSuper
         }
         if (usesLeft <= 0)
         {
-            Item.stack--;     
-            usesLeft = 3;  
+            Item.stack--;
+            usesLeft = 3;
         }
         return true;
     }

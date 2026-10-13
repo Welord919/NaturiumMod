@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Armor;
 
@@ -27,8 +27,9 @@ public class BarkionsChestplate : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ModContent.ItemType<BarkionsBark>(), 125)], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 125)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

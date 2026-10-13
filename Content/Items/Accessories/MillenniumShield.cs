@@ -6,11 +6,12 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 namespace NaturiumMod.Content.Items.Accessories;
+
 [AutoloadEquip(EquipType.Shield)]
 public class MillenniumShield : ModItem
 {
     public override string Texture => "NaturiumMod/Assets/Items/Millennium/MillenniumShield";
-    
+
     public override void SetDefaults()
     {
         Item.width = 24;
@@ -26,13 +27,12 @@ public class MillenniumShield : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<MillenniumPiece>(), 15),
-            new(ItemID.EoCShield, 1),
-            new(ItemID.CobaltShield, 1)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.EoCShield, 1)
+            .AddIngredient(ItemID.CobaltShield, 1)
+            .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 15)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
     public override bool CanEquipAccessory(Player player, int slot, bool modded)
     {
@@ -41,7 +41,7 @@ public class MillenniumShield : ModItem
             Item item = player.armor[i];
             if (item != null && !item.IsAir)
             {
-                if ( item.type == ModContent.ItemType<UnboundMillenniumShield>() || item.type == ModContent.ItemType<MillenniumShieldPlated>() || item.type == ModContent.ItemType<MillenniumShield>())
+                if (item.type == ModContent.ItemType<UnboundMillenniumShield>() || item.type == ModContent.ItemType<MillenniumShieldPlated>() || item.type == ModContent.ItemType<MillenniumShield>())
                 {
                     return false;
                 }

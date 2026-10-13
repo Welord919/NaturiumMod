@@ -21,7 +21,7 @@ public class EclipseTwinShooter : ModItem
         Item.knockBack = 2f;
         Item.crit = 4;
 
-        Item.useTime = 13;    
+        Item.useTime = 13;
         Item.useAnimation = 13;
         Item.useStyle = ItemUseStyleID.Shoot;
 
@@ -95,12 +95,12 @@ public class EclipseTwinShooter : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ModContent.ItemType<Helshadium>(), 5);
-        recipe.AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 1);
-        recipe.AddIngredient(ItemID.SoulofLight, 10);
-        recipe.AddIngredient(ItemID.SoulofNight, 10);
-        recipe.AddTile(TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Helshadium>(), 5)
+            .AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 1)
+            .AddIngredient(ItemID.SoulofLight, 10)
+            .AddIngredient(ItemID.SoulofNight, 10)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

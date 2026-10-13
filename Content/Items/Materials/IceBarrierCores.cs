@@ -22,11 +22,11 @@ namespace NaturiumMod.Content.Items.Materials
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe(5);
-            recipe.AddIngredient(ItemID.IceBlock, 25);
-            recipe.AddIngredient(ItemID.SnowBlock, 25);
-            recipe.AddTile(TileID.WorkBenches);
-            recipe.Register();
+            CreateRecipe(5)
+                .AddIngredient(ItemID.IceBlock, 25)
+                .AddIngredient(ItemID.SnowBlock, 25)
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
 
     }

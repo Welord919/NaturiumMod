@@ -34,6 +34,6 @@ namespace NaturiumMod.Content.Items.Accessories.LizardBalloon
                 .Register();
         }
     }
-    
+
 
 }

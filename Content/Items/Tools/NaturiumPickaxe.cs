@@ -1,15 +1,15 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Tools;
 
 public class NaturiumPickaxe : ModItem
 {
     public override string Texture => "NaturiumMod/Assets/Items/Tools/NaturiumPickaxe";
-    
+
     public override void SetDefaults()
     {
         Item.damage = 20;
@@ -31,18 +31,16 @@ public class NaturiumPickaxe : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 15),
-            new(ItemID.NightmarePickaxe, 1)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+            .AddIngredient(ItemID.NightmarePickaxe, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
 
-        recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 15),
-            new(ItemID.DeathbringerPickaxe, 1)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+            .AddIngredient(ItemID.DeathbringerPickaxe, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

@@ -1,18 +1,11 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.BuffsDebuffs;
+﻿using NaturiumMod.Content.BuffsDebuffs;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.NPCs.ManyGlobalNPC;
 
-namespace NaturiumMod.Content.Items.Consumables; 
+namespace NaturiumMod.Content.Items.Consumables;
 
 public class PlagueResin : ModItem
 {
@@ -35,12 +28,11 @@ public class PlagueResin : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<PlagueChunk>(), 5),
-                new(ItemID.BottledWater, 1)
-        ], TileID.ImbuingStation);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<PlagueChunk>(), 5)
+            .AddIngredient(ItemID.BottledWater, 1)
+            .AddTile(TileID.ImbuingStation)
+            .Register();
     }
 }
 

@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Summoner;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
@@ -30,11 +30,10 @@ public class StarryNight : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Starsteel>(), 25)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 25)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 
     public override bool MeleePrefix() => true;

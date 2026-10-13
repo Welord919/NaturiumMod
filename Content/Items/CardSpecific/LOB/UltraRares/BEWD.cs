@@ -1,9 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.LOB.SuperShortPrint;
 using NaturiumMod.Content.Items.CardSpecific.Accessories;
-using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
@@ -12,109 +10,75 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
 {
-    public class BEWD : MRUltra
+    public class BEWD : BaseCardUltra
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/BEWD";
+        public override string Texture =>
+            "NaturiumMod/Assets/Items/Cards/LOB/BEWD";
+
         public override string CardSubtype => "Dragon";
         public override string CardAttribute => "Light";
+
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Item.damage = 80;
-        }
-        
-        // ============================================================
-        //  INVENTORY HELPERS
-        // ============================================================
 
+            Item.damage = 80;
+
+            // BEWD is consumed manually through BaseCardUltra.
+            // Prevent Terraria from consuming it a second time.
+            Item.consumable = false;
+        }
+
+        // Count Blue-Eyes White Dragons in the player's inventory.
         private int CountBEWD(Player player)
         {
             int count = 0;
-            foreach (var item in player.inventory)
+            int bewdType = ModContent.ItemType<BEWD>();
+
+            foreach (Item item in player.inventory)
             {
-                if (item.type == ModContent.ItemType<BEWD>())
+                if (item.type == bewdType)
                     count += item.stack;
             }
+
             return count;
         }
 
-        private void ConsumeBEWD(Player player, int amount)
-        {
-            for (int i = 0; i < player.inventory.Length && amount > 0; i++)
-            {
-                if (player.inventory[i].type == ModContent.ItemType<BEWD>())
-                {
-                    int take = Math.Min(player.inventory[i].stack, amount);
-                    player.inventory[i].stack -= take;
-                    amount -= take;
-
-                    if (player.inventory[i].stack <= 0)
-                        player.inventory[i].TurnToAir();
-                }
-            }
-        }
-
-        // ============================================================
-        //  MONSTER REBORN INTERCEPT
-        // ============================================================
-
-        private new bool TryApplyMonsterReborn(Player player)
-        {
-            int rebornBuff = ModContent.BuffType<RebornBuff>();
-
-            if (player.HasBuff(rebornBuff))
-            {
-                player.ClearBuff(rebornBuff);
-
-                // Consume Monster Reborn instead of BEWD
-                for (int i = 0; i < player.inventory.Length; i++)
-                {
-                    if (player.inventory[i].type == ModContent.ItemType<MonsterReborn>())
-                    {
-                        player.inventory[i].stack--;
-                        if (player.inventory[i].stack <= 0)
-                            player.inventory[i].TurnToAir();
-                        break;
-                    }
-                }
-
-                return true; // BEWD protected
-            }
-
-            return false;
-        }
-
-        // ============================================================
-        //  USE LOGIC
-        // ============================================================
-
         public override bool? UseItem(Player player)
         {
-            bool hasCloak = player.GetModPlayer<KaibaPlayer>().KaibasCloakEquipped;
-            bool isDragon = WeaponTag.ItemTags.TryGetValue(Type, out var tags) && tags.Contains("Dragon");
+            bool hasCloak =
+                player.GetModPlayer<KaibaPlayer>().KaibasCloakEquipped;
 
-            // Summoning sickness
+            bool isDragon =
+                WeaponTag.ItemTags.TryGetValue(Type, out var tags) &&
+                tags.Contains("Dragon");
+
+            // Summoning sickness.
             int duration = 480;
-            if (hasCloak && isDragon)
-                duration = (int)(duration * 0.5);
 
-            player.AddBuff(ModContent.BuffType<SummoningSickness>(), duration);
+            if (hasCloak && isDragon)
+                duration = (int)(duration * 0.5f);
+
+            player.AddBuff(
+                ModContent.BuffType<SummoningSickness>(),
+                duration
+            );
 
             int bewdCount = CountBEWD(player);
 
-            // ============================================================
-            //  TRIPLE SHOT
-            // ============================================================
+            // =====================================================
+            // TRIPLE SHOT
+            // =====================================================
+
             if (hasCloak && bewdCount >= 3)
             {
-                // ⭐ Monster Reborn protection
-                if (!TryApplyMonsterReborn(player))
-                {
-                    // Consume exactly 3 BEWD
-                    ConsumeBEWD(player, 3);
-                }
-
-                Vector2 baseDir = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.UnitX);
+                // Shared Ultra Rare consumption and Monster Reborn logic.
+                // Monster Reborn protects BEWD from being consumed.
+                BaseCardUltra.ConsumeUltraCard(
+                    player,
+                    Type,
+                    3
+                );
 
                 float[] angles =
                 {
@@ -130,25 +94,28 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
                         player.Center,
                         Vector2.Zero,
                         ModContent.ProjectileType<DragonBurstCharge>(),
-                        Item.damage,
+                        player.GetWeaponDamage(Item),
                         Item.knockBack,
                         player.whoAmI,
-                        ai0: 0,
-                        ai1: angle
+                        ai0: 0f,
+                        ai1: angle,
+                        ai2: 0f // 0 = Card
                     );
                 }
 
                 return true;
             }
 
-            // ============================================================
-            //  NORMAL SHOT
-            // ============================================================
+            // =====================================================
+            // NORMAL SHOT
+            // =====================================================
 
-            if (!TryApplyMonsterReborn(player))
-            {
-                ConsumeBEWD(player, 1);
-            }
+            // Shared Ultra Rare consumption and Monster Reborn logic.
+            BaseCardUltra.ConsumeUltraCard(
+                player,
+                Type,
+                1
+            );
 
             if (player.whoAmI == Main.myPlayer)
             {
@@ -157,9 +124,12 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
                     player.Center,
                     Vector2.Zero,
                     ModContent.ProjectileType<DragonBurstCharge>(),
-                    Item.damage,
+                    player.GetWeaponDamage(Item),
                     Item.knockBack,
-                    player.whoAmI
+                    player.whoAmI,
+                    ai0: 0f,
+                    ai1: 0f,
+                    ai2: 0f // 0 = Card
                 );
             }
 
@@ -168,35 +138,71 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
     }
 
 
+    // =============================================================
+    // BLUE-EYES BURST STREAM
+    // =============================================================
+
     public class BurstStream : ModProjectile
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/BurstStream";
+        public override string Texture =>
+            "NaturiumMod/Assets/Items/Cards/LOB/BurstStream";
 
         public override void SetDefaults()
         {
             Projectile.width = 1000;
             Projectile.height = 40;
+
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 60;
-            Projectile.DamageType = ModContent.GetInstance<CardDamage>();
+
+            // Default to Card damage.
+            Projectile.DamageType =
+                ModContent.GetInstance<CardDamage>();
+
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
         }
 
-        public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers)
+        public override void ModifyHitNPC(
+            NPC target,
+            ref NPC.HitModifiers modifiers)
         {
-            var modPlayer = Main.player[Projectile.owner].GetModPlayer<WeaponBoostPlayer>();
-            if (modPlayer.activeBoosts.TryGetValue("KaibaBoost", out bool active) && active)
+            Player player = Main.player[Projectile.owner];
+
+            var modPlayer =
+                player.GetModPlayer<WeaponBoostPlayer>();
+
+            if (modPlayer.activeBoosts.TryGetValue(
+                    "KaibaBoost",
+                    out bool active) &&
+                active)
+            {
                 modifiers.SourceDamage *= 1.10f;
+            }
         }
 
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
+
             Projectile.Center = player.Center;
+
+            // ai[2]:
+            // 0 = BEWD Card
+            // 1 = BEWD Crystal
+
+            if (Projectile.ai[2] == 1f)
+            {
+                Projectile.DamageType = DamageClass.Magic;
+            }
+            else
+            {
+                Projectile.DamageType =
+                    ModContent.GetInstance<CardDamage>();
+            }
 
             float angleOffset = Projectile.ai[0];
             float storedRot = Projectile.ai[1];
@@ -204,22 +210,37 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
             Vector2 baseDir;
 
             if (Projectile.timeLeft == 60)
+            {
                 baseDir = storedRot.ToRotationVector2();
+            }
             else
-                baseDir = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.UnitX);
+            {
+                baseDir =
+                    (Main.MouseWorld - player.Center)
+                    .SafeNormalize(Vector2.UnitX);
+            }
 
-            Vector2 finalDir = baseDir.RotatedBy(angleOffset);
+            Vector2 finalDir =
+                baseDir.RotatedBy(angleOffset);
 
             Projectile.velocity = finalDir;
             Projectile.rotation = finalDir.ToRotation();
 
-            Lighting.AddLight(Projectile.Center, 0.3f, 0.4f, 1f);
+            Lighting.AddLight(
+                Projectile.Center,
+                0.3f,
+                0.4f,
+                1f
+            );
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D tex = TextureAssets.Projectile[Projectile.type].Value;
-            Vector2 origin = new Vector2(0, tex.Height / 2f);
+            Texture2D tex =
+                TextureAssets.Projectile[Projectile.type].Value;
+
+            Vector2 origin =
+                new Vector2(0, tex.Height / 2f);
 
             Main.EntitySpriteDraw(
                 tex,
@@ -236,9 +257,12 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
             return false;
         }
 
-        public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
+        public override bool? Colliding(
+            Rectangle projHitbox,
+            Rectangle targetHitbox)
         {
             float collisionPoint = 0f;
+
             return Collision.CheckAABBvLineCollision(
                 targetHitbox.TopLeft(),
                 targetHitbox.Size(),
@@ -249,36 +273,67 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
             );
         }
     }
+
+
+    // =============================================================
+    // BLUE-EYES BURST CHARGE
+    // =============================================================
+
     public class DragonBurstCharge : ModProjectile
     {
-        public override string Texture => "NaturiumMod/Assets/Projectiles/Blank";
+        public override string Texture =>
+            "NaturiumMod/Assets/Projectiles/Blank";
 
         public override void SetDefaults()
         {
             Projectile.width = 40;
             Projectile.height = 40;
+
             Projectile.friendly = false;
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
-            Projectile.DamageType = ModContent.GetInstance<CardDamage>();
             Projectile.timeLeft = 120;
+
+            // Default to Card damage.
+            Projectile.DamageType =
+                ModContent.GetInstance<CardDamage>();
         }
 
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
+
             Projectile.Center = player.Center;
+
+            // ai[2]:
+            // 0 = BEWD Card
+            // 1 = BEWD Crystal
+
+            if (Projectile.ai[2] == 1f)
+            {
+                Projectile.DamageType = DamageClass.Magic;
+            }
+            else
+            {
+                Projectile.DamageType =
+                    ModContent.GetInstance<CardDamage>();
+            }
 
             if (Projectile.ai[0] == 0)
             {
                 SoundEngine.PlaySound(
-                    SoundID.Roar with { Pitch = -0.4f, Volume = 1.2f },
+                    SoundID.Roar with
+                    {
+                        Pitch = -0.4f,
+                        Volume = 1.2f
+                    },
                     Projectile.Center
                 );
             }
 
             Projectile.ai[0]++;
 
+            // Charge dust.
             for (int i = 0; i < 4; i++)
             {
                 Dust d = Dust.NewDustDirect(
@@ -292,17 +347,29 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
                     Color.White,
                     1.8f
                 );
+
                 d.noGravity = true;
             }
 
-            Lighting.AddLight(Projectile.Center, 0.3f, 0.4f, 1f);
+            Lighting.AddLight(
+                Projectile.Center,
+                0.3f,
+                0.4f,
+                1f
+            );
 
-            if (Projectile.ai[0] == 60 && Main.myPlayer == Projectile.owner)
+            // Fire the Burst Stream after charging.
+            if (Projectile.ai[0] == 60 &&
+                Main.myPlayer == Projectile.owner)
             {
                 float angleOffset = Projectile.ai[1];
 
-                Vector2 baseDir = (Main.MouseWorld - player.Center).SafeNormalize(Vector2.UnitX);
-                Vector2 finalDir = baseDir.RotatedBy(angleOffset);
+                Vector2 baseDir =
+                    (Main.MouseWorld - player.Center)
+                    .SafeNormalize(Vector2.UnitX);
+
+                Vector2 finalDir =
+                    baseDir.RotatedBy(angleOffset);
 
                 Projectile.NewProjectile(
                     Projectile.GetSource_FromThis(),
@@ -312,8 +379,9 @@ namespace NaturiumMod.Content.Items.Cards.LOB.UltraRares
                     Projectile.damage,
                     Projectile.knockBack,
                     player.whoAmI,
-                    angleOffset,
-                    finalDir.ToRotation()
+                    ai0: angleOffset,
+                    ai1: finalDir.ToRotation(),
+                    ai2: Projectile.ai[2]
                 );
             }
         }

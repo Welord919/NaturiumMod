@@ -1,9 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
 using Terraria;
-using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -95,12 +92,12 @@ public class BladeofFightingFlame : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ItemID.TerraBlade);
-        recipe.AddIngredient(ModContent.ItemType<FlameSwordsman>(), 5);
-        recipe.AddIngredient(ItemID.HallowedBar, 15);
-        recipe.AddIngredient(ItemID.SoulofFright, 10);
-        recipe.AddTile(TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.TerraBlade)
+            .AddIngredient(ModContent.ItemType<FlameSwordsman>(), 5)
+            .AddIngredient(ItemID.HallowedBar, 15)
+            .AddIngredient(ItemID.SoulofFright, 10)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

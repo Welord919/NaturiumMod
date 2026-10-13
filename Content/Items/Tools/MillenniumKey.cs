@@ -2,10 +2,10 @@
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Cards.LOB;
 using NaturiumMod.Content.Items.Materials;
-using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static NaturiumMod.Content.Items.Cards.LOB.LOBPackDrop;
 
 namespace NaturiumMod.Content.Items.Tools
 {
@@ -31,13 +31,12 @@ namespace NaturiumMod.Content.Items.Tools
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<MillenniumPiece>(), 25),
-            new(ItemID.BattlePotion, 1),
-            new(ItemID.SpelunkerPotion, 5)
-            ], TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 25)
+                .AddIngredient(ItemID.BattlePotion, 1)
+                .AddIngredient(ItemID.SpelunkerPotion, 5)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
         // IMPORTANT: Enables right-click functionality
         public override bool AltFunctionUse(Player player) => true;
@@ -74,7 +73,7 @@ namespace NaturiumMod.Content.Items.Tools
 
         public override bool CanRightClick() => true;
 
-        
+
     }
 
     public class MillenniumKeyBuff : ModBuff

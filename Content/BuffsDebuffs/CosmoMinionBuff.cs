@@ -1,6 +1,6 @@
+using NaturiumMod.Content.Projectiles.Summoner;
 using Terraria;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Projectiles.Summoner;
 
 namespace NaturiumMod.Content.Buffs;
 

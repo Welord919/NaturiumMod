@@ -1,5 +1,4 @@
 ﻿using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -62,13 +61,13 @@ public class SalamandrasGauntlet : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ItemID.FireGauntlet);
-        recipe.AddIngredient(ItemID.BerserkerGlove);
-        recipe.AddIngredient(ModContent.ItemType<Helshadium>(), 20);
-        recipe.AddIngredient(ModContent.ItemType<FireEssence>(), 50);
-        recipe.AddTile(TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.FireGauntlet)
+            .AddIngredient(ItemID.BerserkerGlove)
+            .AddIngredient(ModContent.ItemType<Helshadium>(), 20)
+            .AddIngredient(ModContent.ItemType<FireEssence>(), 50)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
     public class SalamandraEquipBlocker : GlobalItem
     {

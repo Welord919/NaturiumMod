@@ -18,7 +18,7 @@ public class HydrojetSharpshooter : ModItem
         Item.damage = 55;
         Item.DamageType = DamageClass.Ranged;
         Item.knockBack = 4.2f;
-        Item.crit = 42; 
+        Item.crit = 42;
 
         Item.useTime = 21;
         Item.useAnimation = 21;
@@ -44,12 +44,11 @@ public class HydrojetSharpshooter : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<SharkFinBlades>(), 9),
-            new(ModContent.ItemType<InfusedNaturiumBar>(), 21),
-            new(ItemID.WaterGun, 1)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+            .AddIngredient(ModContent.ItemType<SharkFinBladesDamaged>(), 9)
+            .AddIngredient(ItemID.SharkFin, 3)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

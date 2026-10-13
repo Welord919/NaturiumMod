@@ -1,5 +1,4 @@
 ﻿using NaturiumMod.Content.Items.Accessories.CharmPieces;
-using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 

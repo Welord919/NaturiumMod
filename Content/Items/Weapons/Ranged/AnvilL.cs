@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Projectiles.Ranged;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Projectiles.Ranged;
 
 namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
@@ -42,12 +42,14 @@ public class AnvilL : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ItemID.IronAnvil, 10)], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.IronAnvil, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
 
-        recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ItemID.LeadAnvil, 10)], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.LeadAnvil, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

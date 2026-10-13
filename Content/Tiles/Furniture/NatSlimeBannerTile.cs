@@ -8,7 +8,7 @@ namespace NaturiumMod.Content.Tiles.Furniture;
 public class NatSlimeBannerTile : ModTile
 {
     public override string Texture => "NaturiumMod/Assets/Tiles/NatSlimeBannerTile";
-    
+
     public override void SetStaticDefaults()
     {
         Main.tileFrameImportant[Type] = true;

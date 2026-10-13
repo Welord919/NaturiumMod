@@ -55,7 +55,7 @@
                 // UMI-themed bonuses
                 if (player.wet)
                 {
-                    Lighting.AddLight(player.Center,2f,2f,2f);
+                    Lighting.AddLight(player.Center, 2f, 2f, 2f);
                 }
 
                 if (!Main.dayTime)
@@ -67,15 +67,10 @@
                     .AddIngredient(ItemID.FrogGear)
                     .AddIngredient(ItemID.ArcticDivingGear)
                     .AddIngredient(ItemID.LavaproofTackleBag)
-
-                    // Master Ninja Gear components NOT already included in Frog Gear
                     .AddIngredient(ItemID.Tabi)
                     .AddIngredient(ItemID.BlackBelt)
-
-                    // Your modded materials
-                    .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 30)
+                    .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 15)
                     .AddIngredient(ModContent.ItemType<WaterEssence>(), 50)
-
                     .AddTile(TileID.TinkerersWorkbench)
                     .Register();
             }

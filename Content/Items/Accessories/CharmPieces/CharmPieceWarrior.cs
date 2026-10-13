@@ -9,7 +9,7 @@ namespace NaturiumMod.Content.Items.Accessories.CharmPieces;
 
 public class CharmPieceWarrior : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Accessories/CharmPieceWarrior"; 
+    public override string Texture => "NaturiumMod/Assets/Items/Accessories/CharmPieceWarrior";
     public override void SetDefaults()
     {
         Item.Size = new(20, 26);
@@ -38,18 +38,17 @@ public class CharmPieceWarrior : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmBase>(), 1),
-        new(ItemID.RagePotion, 5),
-        new(ItemID.WrathPotion, 5),
-        new(ItemID.SwiftnessPotion, 3),
-        new(ItemID.HunterPotion, 3),
-        new(ItemID.InfernoPotion, 3),
-        new(ItemID.Bone, 10),
-        new(ItemID.Stinger, 5)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ItemID.RagePotion, 5)
+            .AddIngredient(ItemID.WrathPotion, 5)
+            .AddIngredient(ItemID.SwiftnessPotion, 3)
+            .AddIngredient(ItemID.HunterPotion, 3)
+            .AddIngredient(ItemID.InfernoPotion, 3)
+            .AddIngredient(ItemID.Bone, 10)
+            .AddIngredient(ItemID.Stinger, 5)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 
 }

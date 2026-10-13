@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Weapons.Melee;
 
@@ -39,11 +39,10 @@ public class BarkionsTB : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 15),
-            new(ItemID.BladeofGrass, 1)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+            .AddIngredient(ItemID.BladeofGrass, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

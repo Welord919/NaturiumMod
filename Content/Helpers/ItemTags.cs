@@ -1,14 +1,14 @@
-﻿using System.Collections.Generic;
+﻿using NaturiumMod.Content.Items.Tools;
+using NaturiumMod.Content.Items.Weapons.Magic;
+using NaturiumMod.Content.Items.Weapons.Melee;
+using NaturiumMod.Content.Items.Weapons.Ranged;
+using NaturiumMod.Content.Items.Weapons.Summoner;
+using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Items.Weapons.Magic;
-using NaturiumMod.Content.Items.Weapons.Melee;
-using NaturiumMod.Content.Items.Weapons.Ranged;
-using NaturiumMod.Content.Items.Weapons.Summoner;
-using NaturiumMod.Content.Items.Tools;
 
 namespace NaturiumMod.Content.Helpers
 {
@@ -63,7 +63,7 @@ namespace NaturiumMod.Content.Helpers
 
 
     }
-    
+
     public class WeaponTag : GlobalItem
     {
         // Static registry: itemType → set of tags

@@ -1,8 +1,5 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
+﻿using NaturiumMod.Content.Helpers;
 using Terraria;
-using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.LOB.ShortPrint

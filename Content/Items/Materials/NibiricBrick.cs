@@ -33,17 +33,14 @@ public class NibiricBrick : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.StoneBlock, 4),
-            new(ModContent.ItemType<NibiricCrystal>(), 1)
-        ], TileID.WorkBenches);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.StoneBlock, 4)
+            .AddIngredient(ModContent.ItemType<NibiricCrystal>(), 1)
+            .AddTile(TileID.WorkBenches)
+            .Register();
 
-        recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumWall>(), 4)
-        ]);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumWall>(), 4)
+            .Register();
     }
 }

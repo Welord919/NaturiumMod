@@ -50,7 +50,7 @@ namespace NaturiumMod.Content.Items.Accessories.CraftingTrees
                 .AddIngredient(ModContent.ItemType<MillenniumKey>())
                 .AddIngredient(ItemID.PapyrusScarab)
                 .AddIngredient(ItemID.SummonerEmblem)
-                .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 50)
+                .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 25)
                 .AddIngredient(ModContent.ItemType<LightEssence>(), 30)
                 .AddTile(TileID.TinkerersWorkbench)
                 .Register();

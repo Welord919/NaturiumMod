@@ -33,7 +33,7 @@ namespace NaturiumMod.Content.Tiles.Furniture
             TileID.Sets.FriendlyFairyCanLureTo[Type] = true;
             TileID.Sets.GeneralPlacementTiles[Type] = false;
 
-           
+
             AdjTiles = [TileID.Containers];
             VanillaFallbackOnModDeletion = TileID.Containers;
 
@@ -143,7 +143,7 @@ namespace NaturiumMod.Content.Tiles.Furniture
             num = 1;
         }
 
-      
+
 
         public override void KillMultiTile(int i, int j, int frameX, int frameY)
         {

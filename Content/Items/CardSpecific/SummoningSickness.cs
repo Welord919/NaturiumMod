@@ -1,15 +1,10 @@
 ﻿using NaturiumMod.Content.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards
 {
-    
+
     public class SummoningSickness : ModBuff
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/SummoningSickness";

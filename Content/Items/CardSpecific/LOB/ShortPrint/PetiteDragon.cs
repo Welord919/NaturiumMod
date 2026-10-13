@@ -65,7 +65,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.ShortPrint
             Projectile.minionSlots = 1f;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
-            Projectile.DamageType = ModContent.GetInstance<CardDamage>(); 
+            Projectile.DamageType = ModContent.GetInstance<CardDamage>();
             Projectile.ignoreWater = true;
         }
 

@@ -30,8 +30,8 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
             burstsFired++;
             if (burstsFired >= 3)
             {
-                burstsFired = 0; 
-                Item.stack--;   
+                burstsFired = 0;
+                Item.stack--;
                 if (Item.stack <= 0)
                     Item.TurnToAir();
             }
@@ -104,6 +104,6 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
             return false;
         }
     }
-    
+
 
 }

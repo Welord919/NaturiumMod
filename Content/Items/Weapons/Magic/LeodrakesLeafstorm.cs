@@ -42,21 +42,19 @@ public class LeodrakesLeafstorm : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 10),
-            new(ModContent.ItemType<CameliaPetal>(), 15),
-            new(ItemID.TissueSample, 15)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
+            .AddIngredient(ItemID.TissueSample, 15)
+            .AddTile(TileID.Anvils)
+            .Register();
 
-        recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 10),
-            new(ModContent.ItemType<CameliaPetal>(), 15),
-            new(ItemID.ShadowScale, 15)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
+            .AddIngredient(ItemID.ShadowScale, 15)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
     public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
     {

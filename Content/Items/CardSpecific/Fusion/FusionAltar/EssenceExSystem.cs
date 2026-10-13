@@ -1,6 +1,4 @@
-﻿using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;

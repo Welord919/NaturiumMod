@@ -15,7 +15,7 @@ public class AntjawCritter : ModItem
     public override void SetDefaults()
     {
         Item.CloneDefaults(ItemID.Frog);
-        
+
         Item.Size = new(12, 12);
         Item.useStyle = ItemUseStyleID.Swing;
         Item.autoReuse = true;

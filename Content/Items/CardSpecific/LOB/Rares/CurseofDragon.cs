@@ -2,6 +2,7 @@
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.LOB.Rares;
+
 public class CurseofDragon : BaseCardRare
 {
     public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/CurseofDragon";

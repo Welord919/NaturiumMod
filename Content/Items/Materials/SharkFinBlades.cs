@@ -1,10 +1,10 @@
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Materials;
+
 public class SharkFinBlades : ModItem
 {
     public override string Texture => "NaturiumMod/Assets/Items/Shark/SharkFinBlades";

@@ -25,12 +25,12 @@ namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ItemID.FrozenShield, 1);
-            recipe.AddIngredient(ItemID.HeroShield, 1);
-            recipe.AddIngredient(ItemID.HuntressBuckler, 1);
-            recipe.AddTile(TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemID.FrozenShield, 1)
+                .AddIngredient(ItemID.HeroShield, 1)
+                .AddIngredient(ItemID.HuntressBuckler, 1)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
         public override bool CanEquipAccessory(Player player, int slot, bool modded)
         {
@@ -89,7 +89,7 @@ namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
                 return base.CanEquipAccessory(item, player, slot, modded);
             }
         }
-            public override void UpdateAccessory(Player player, bool hideVisual)
+        public override void UpdateAccessory(Player player, bool hideVisual)
         {
             // FROZEN SHIELD EFFECTS
             player.iceBarrier = true; // vanilla Frozen Shield effect

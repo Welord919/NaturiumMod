@@ -1,15 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Items.Cards.LOB;
 using NaturiumMod.Content.Items.Cards.LOB.Commons;
 using NaturiumMod.Content.Items.Cards.NPCDrop;
-using NaturiumMod.Content.Items.Weapons.Melee;
 using NaturiumMod.Content.NPCs.Enemies;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -51,7 +45,7 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
         {
             player.GetModPlayer<CardDropPlayer>().CardDropBoost += 0.05f;
         }
-        
+
     }
 
     public class MillenniumEyeHoldout : ModProjectile
@@ -229,7 +223,7 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
             return cardMap.TryGetValue(npcType, out cardNPCType);
         }
     }
-    
+
     public class MillenniumEyeGlobalNPC : GlobalNPC
     {
         public bool hitByMillenniumEye;

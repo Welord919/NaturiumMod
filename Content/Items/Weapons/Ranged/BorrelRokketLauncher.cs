@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Items.Cards.Fusion;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -7,7 +6,7 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Ranged
 {
-    public class BorrelRocketLauncher : ModItem
+    public class BorrelRokketLauncher : ModItem
     {
         public override string Texture => "NaturiumMod/Assets/Items/Weapons/BorreloadLauncher";
 
@@ -55,13 +54,12 @@ namespace NaturiumMod.Content.Items.Weapons.Ranged
 
         public override void AddRecipes()
         {
-            // Upgrade from vanilla Rocket Launcher + Borrel-themed materials
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ItemID.RocketLauncher, 1);
-            recipe.AddIngredient(ModContent.ItemType<Qliphite>(), 10);
-            recipe.AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 2);
-            recipe.AddTile(TileID.MythrilAnvil);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Qliphite>(), 10)
+                .AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 1)
+                .AddIngredient(ItemID.SoulofNight, 10)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
         }
     }
 }

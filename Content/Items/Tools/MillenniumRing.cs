@@ -13,7 +13,9 @@ namespace NaturiumMod.Content.Items.Tools
 {
     public class MillenniumRing : ModItem
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Millennium/MillenniumRing";
+        public override string Texture =>
+            "NaturiumMod/Assets/Items/Millennium/MillenniumRing";
+
         private enum RingMode
         {
             RareNPCs,
@@ -32,24 +34,28 @@ namespace NaturiumMod.Content.Items.Tools
         {
             Item.width = 28;
             Item.height = 28;
+
             Item.useStyle = ItemUseStyleID.HoldUp;
             Item.useAnimation = 20;
             Item.useTime = 20;
+
             Item.rare = ItemRarityID.Yellow;
             Item.value = Item.buyPrice(gold: 5);
+
             Item.UseSound = SoundID.Item4;
             Item.mana = 20;
         }
+
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<MillenniumPiece>(), 25),
-            new(ItemID.LifeformAnalyzer, 5),
-            new(ItemID.SpelunkerPotion, 5)
-            ], TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemID.LifeformAnalyzer, 1)
+                .AddIngredient(ItemID.SpelunkerPotion, 10)
+                .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 25)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
+
         public override bool CanUseItem(Player player)
         {
             // RIGHT CLICK → Change mode
@@ -67,6 +73,7 @@ namespace NaturiumMod.Content.Items.Tools
         // ------------------------------
         // MODE CYCLING
         // ------------------------------
+
         private void CycleMode(Player player)
         {
             Mode = (RingMode)(((int)Mode + 1) % 2);
@@ -80,19 +87,27 @@ namespace NaturiumMod.Content.Items.Tools
                     _ => "Unknown"
                 };
 
-                Main.NewText($"Millennium Ring mode set to: {modeName}", Color.Gold);
+                Main.NewText(
+                    $"Millennium Ring mode set to: {modeName}",
+                    Color.Gold);
             }
         }
 
         // ------------------------------
         // SEARCH HANDLER
         // ------------------------------
+
         private void PerformSearch(Player player)
         {
             if (player.HasBuff(BuffID.Slow))
             {
                 if (Main.myPlayer == player.whoAmI)
-                    Main.NewText("The Ring needs time to recharge...", Color.Gray);
+                {
+                    Main.NewText(
+                        "The Ring needs time to recharge...",
+                        Color.Gray);
+                }
+
                 return;
             }
 
@@ -107,135 +122,289 @@ namespace NaturiumMod.Content.Items.Tools
                     break;
             }
 
-            player.AddBuff(BuffID.Slow, 180); // 3 second cooldown
+            // 3 second cooldown
+            player.AddBuff(BuffID.Slow, 180);
         }
 
         // ------------------------------
         // RARE NPC SEARCH
         // ------------------------------
+
         private void SearchRareNPCs(Player player)
         {
             NPC target = FindNearestRareNPC(player);
 
             if (target != null)
             {
-                DrawDustBeam(player.Center, target.Center);
-                int tiles = (int)(Vector2.Distance(player.Center, target.Center) / 16f);
+                DrawDustBeam(
+                    player.Center,
+                    target.Center);
+
+                int tiles =
+                    (int)(
+                        Vector2.Distance(
+                            player.Center,
+                            target.Center) / 16f);
 
                 if (Main.myPlayer == player.whoAmI)
-                    Main.NewText($"The Ring points toward: {target.FullName} ({tiles} tiles away)", Color.Gold);
+                {
+                    Main.NewText(
+                        $"The Ring points toward: {target.FullName} ({tiles} tiles away)",
+                        Color.Gold);
+                }
             }
             else
             {
                 if (Main.myPlayer == player.whoAmI)
-                    Main.NewText("The Ring senses no rare NPCs nearby...", Color.Gray);
+                {
+                    Main.NewText(
+                        "The Ring senses no rare NPCs nearby...",
+                        Color.Gray);
+                }
             }
         }
 
-        private NPC FindNearestRareNPC(Player player, float maxRange = 3000f)
+        private NPC FindNearestRareNPC(
+            Player player,
+            float maxRange = 3000f)
         {
+            List<int> rareNPCs = new List<int>
+            {
+                // ------------------------------
+                // Transforming NPCs
+                // ------------------------------
+
+                NPCID.LostGirl,
+                NPCID.Nymph,
+
+                // ------------------------------
+                // Extremely rare overworld NPCs
+                // ------------------------------
+
+                NPCID.RuneWizard,
+                NPCID.Tim,
+                NPCID.Pinky,
+                NPCID.DoctorBones,
+
+                // ------------------------------
+                // Dungeon rare enemies
+                // ------------------------------
+
+                NPCID.Paladin,
+                NPCID.BoneLee,
+                NPCID.SkeletonSniper,
+                NPCID.TacticalSkeleton,
+                NPCID.DiabolistRed,
+                NPCID.DiabolistWhite,
+                NPCID.Necromancer,
+                NPCID.NecromancerArmored,
+                NPCID.RaggedCaster,
+                NPCID.RaggedCasterOpenCoat,
+
+                // ------------------------------
+                // Mimics
+                // ------------------------------
+
+                NPCID.Mimic,
+                NPCID.BigMimicCorruption,
+                NPCID.BigMimicCrimson,
+                NPCID.BigMimicHallow,
+                NPCID.BigMimicJungle,
+
+                // ------------------------------
+                // Bound NPCs
+                // ------------------------------
+
+                NPCID.BoundGoblin,
+                NPCID.BoundWizard,
+                NPCID.BoundMechanic,
+                NPCID.WebbedStylist,
+
+                // ------------------------------
+                // Traveling NPCs
+                // ------------------------------
+
+                NPCID.TravellingMerchant,
+                NPCID.SkeletonMerchant,
+
+                // ------------------------------
+                // Gold critters
+                // ------------------------------
+
+                NPCID.GoldBird,
+                NPCID.GoldBunny,
+                NPCID.GoldButterfly,
+                NPCID.GoldDragonfly,
+                NPCID.GoldFrog,
+                NPCID.GoldGrasshopper,
+                NPCID.GoldMouse,
+                NPCID.GoldSeahorse,
+                NPCID.SquirrelGold,
+                NPCID.GoldWaterStrider,
+                NPCID.GoldWorm,
+
+                // ------------------------------
+                // Hardmode rare enemies
+                // ------------------------------
+
+                NPCID.Moth,
+                NPCID.IceGolem,
+                NPCID.SandElemental,
+                NPCID.RainbowSlime,
+
+                // ------------------------------
+                // Solar Eclipse
+                // ------------------------------
+
+                NPCID.Reaper,
+                NPCID.Eyezor,
+                NPCID.Nailhead,
+                NPCID.Psycho,
+
+                // ------------------------------
+                // Pumpkin Moon
+                // ------------------------------
+
+                NPCID.HeadlessHorseman,
+
+                // ------------------------------
+                // Frost Moon
+                // ------------------------------
+
+                NPCID.Yeti,
+                NPCID.Krampus
+            };
+
+            // ------------------------------
+            // Calamity rare NPCs
+            // ------------------------------
+
+            AddCalamityRareNPCs(rareNPCs);
+
+            // ------------------------------
+            // Thorium rare NPCs
+            // ------------------------------
+
+            AddThoriumRareNPCs(rareNPCs);
+
             NPC best = null;
             float bestDist = maxRange;
-
-            // Truly rare / valuable NPCs only
-            int[] rareNPCs =
-            {
-            // Transforming NPCs
-            NPCID.LostGirl,
-            NPCID.Nymph,
-
-            // Extremely rare overworld spawns
-            NPCID.RuneWizard,
-            NPCID.Tim,
-            NPCID.Pinky,
-            NPCID.DoctorBones,
-
-            // Dungeon high-value rare enemies
-            NPCID.Paladin,
-            NPCID.BoneLee,
-            NPCID.SkeletonSniper,
-            NPCID.TacticalSkeleton,
-            NPCID.DiabolistRed,
-            NPCID.DiabolistWhite,
-            NPCID.Necromancer,
-            NPCID.NecromancerArmored,
-            NPCID.RaggedCaster,
-            NPCID.RaggedCasterOpenCoat,
-
-            // Mimics (all variants)
-            NPCID.Mimic,
-            NPCID.BigMimicCorruption,
-            NPCID.BigMimicCrimson,
-            NPCID.BigMimicHallow,
-            NPCID.BigMimicJungle,
-
-            // Bound NPCs
-            NPCID.BoundGoblin,
-            NPCID.BoundWizard,
-            NPCID.BoundMechanic,
-            NPCID.WebbedStylist,
-
-            // Traveling NPCs
-            NPCID.TravellingMerchant,
-            NPCID.SkeletonMerchant,
-
-            // Rare critters (gold)
-            NPCID.GoldBird,
-            NPCID.GoldBunny,
-            NPCID.GoldButterfly,
-            NPCID.GoldDragonfly,
-            NPCID.GoldFrog,
-            NPCID.GoldGrasshopper,
-            NPCID.GoldMouse,
-            NPCID.GoldSeahorse,
-            NPCID.SquirrelGold,
-            NPCID.GoldWaterStrider,
-            NPCID.GoldWorm,
-
-            // Hardmode rare overworld enemies
-            NPCID.Moth,
-            NPCID.IceGolem,
-            NPCID.SandElemental,
-            NPCID.RainbowSlime,
-
-            // Solar Eclipse rare enemies
-            NPCID.Reaper,
-            NPCID.Eyezor,
-            NPCID.Nailhead,
-            NPCID.Psycho,
-
-            // Pumpkin Moon rare enemies
-            NPCID.HeadlessHorseman,
-
-            // Frost Moon rare enemies
-            NPCID.Yeti,
-            NPCID.Krampus
-        };
 
             foreach (NPC npc in Main.npc)
             {
                 if (!npc.active)
                     continue;
 
-                if (Array.IndexOf(rareNPCs, npc.type) != -1)
+                if (!rareNPCs.Contains(npc.type))
+                    continue;
+
+                float dist =
+                    Vector2.Distance(
+                        player.Center,
+                        npc.Center);
+
+                if (dist < bestDist)
                 {
-                    float dist = Vector2.Distance(player.Center, npc.Center);
-                    if (dist < bestDist)
-                    {
-                        bestDist = dist;
-                        best = npc;
-                    }
+                    bestDist = dist;
+                    best = npc;
                 }
             }
 
             return best;
         }
-        // Rarity ranking (0 = rarest)
+
+        // ------------------------------
+        // CALAMITY RARE NPCS
+        // ------------------------------
+
+        private void AddCalamityRareNPCs(List<int> rareNPCs)
+        {
+            if (!ModLoader.TryGetMod(
+                    "CalamityMod",
+                    out Mod calamity))
+                return;
+
+            void AddNPC(string name)
+            {
+                if (calamity.TryFind(
+                        name,
+                        out ModNPC npc))
+                {
+                    if (!rareNPCs.Contains(npc.Type))
+                        rareNPCs.Add(npc.Type);
+                }
+            }
+
+            AddNPC("ArmoredDigger");
+            AddNPC("GiantClam");
+            AddNPC("GiantClam2");
+            AddNPC("EarthElemental");
+            AddNPC("CloudElemental");
+            AddNPC("SlimeGodCore");
+            AddNPC("Crabulon");
+            AddNPC("DesertScourge");
+            AddNPC("PerforatorHive");
+            AddNPC("HiveTumor");
+            AddNPC("EaterofWorldsHead");
+            AddNPC("EaterofWorldsBody");
+            AddNPC("EaterofWorldsTail");
+        }
+
+        // ------------------------------
+        // THORIUM RARE NPCS
+        // ------------------------------
+
+        private void AddThoriumRareNPCs(List<int> rareNPCs)
+        {
+            if (!ModLoader.TryGetMod(
+                    "ThoriumMod",
+                    out Mod thorium))
+                return;
+
+            void AddNPC(string name)
+            {
+                if (thorium.TryFind(
+                        name,
+                        out ModNPC npc))
+                {
+                    if (!rareNPCs.Contains(npc.Type))
+                        rareNPCs.Add(npc.Type);
+                }
+            }
+
+            // Special world formation
+            AddNPC("BizarreRockFormation");
+
+            // Rare / special encounters
+            AddNPC("UnstableEnergyAnomaly");
+
+            // Thorium encounters / bosses
+            AddNPC("PatchWerk");
+            AddNPC("CorpseBloom");
+            AddNPC("BoreanStrider");
+            AddNPC("AquaticHallucination");
+            AddNPC("FallenBeholder");
+            AddNPC("ForgottenOne");
+            AddNPC("StarScouter");
+            AddNPC("BuriedChampion");
+            AddNPC("GrandThunderBird");
+            AddNPC("QueenJellyfish");
+            AddNPC("Viscount");
+            AddNPC("Lich");
+        }
+
+        // ------------------------------
+        // ORE RARITY ORDER
+        // ------------------------------
+
+        // Lower number = rarer / higher priority.
         private static readonly int[] OreRarityOrder =
         {
-            // Vanilla rarest
+            // Vanilla endgame
             TileID.LunarOre,
             TileID.Chlorophyte,
+
+            // Vanilla Hardmode
             TileID.Adamantite,
             TileID.Titanium,
             TileID.Orichalcum,
@@ -243,8 +412,10 @@ namespace NaturiumMod.Content.Items.Tools
             TileID.Palladium,
             TileID.Cobalt,
 
+            // Naturium
             ModContent.TileType<NibiricCrystalTile>(),
-            // Special
+
+            // Special vanilla
             TileID.LifeFruit,
             TileID.Heart,
 
@@ -255,7 +426,6 @@ namespace NaturiumMod.Content.Items.Tools
             TileID.Crimtane,
             TileID.Demonite,
 
-
             // Pre-Hardmode common
             TileID.Platinum,
             TileID.Gold,
@@ -265,105 +435,158 @@ namespace NaturiumMod.Content.Items.Tools
             TileID.Iron,
             TileID.Tin,
             TileID.Copper
-            };
+        };
+
+        // ------------------------------
+        // ORE SEARCH
+        // ------------------------------
+
         private void SearchRarestOre(Player player)
         {
-            Point? orePos = FindRarestOre(player);
+            Point? orePos =
+                FindRarestOre(player);
 
             if (!orePos.HasValue)
             {
                 if (Main.myPlayer == player.whoAmI)
-                    Main.NewText("The Ring senses no ores nearby...", Color.Gray);
+                {
+                    Main.NewText(
+                        "The Ring senses no ores nearby...",
+                        Color.Gray);
+                }
+
                 return;
             }
 
-            Vector2 worldPos = orePos.Value.ToVector2() * 16f;
-            DrawDustBeam(player.Center, worldPos);
+            Vector2 worldPos =
+                orePos.Value.ToVector2() * 16f;
 
-            Tile tile = Framing.GetTileSafely(orePos.Value.X, orePos.Value.Y);
-            string oreName = GetOreName(tile.TileType);
+            DrawDustBeam(
+                player.Center,
+                worldPos);
 
-            int tiles = (int)(Vector2.Distance(player.Center, worldPos) / 16f);
+            Tile tile =
+                Framing.GetTileSafely(
+                    orePos.Value.X,
+                    orePos.Value.Y);
+
+            string oreName =
+                GetOreName(tile.TileType);
+
+            int tiles =
+                (int)(
+                    Vector2.Distance(
+                        player.Center,
+                        worldPos) / 16f);
 
             if (Main.myPlayer == player.whoAmI)
-                Main.NewText($"Rarest ore nearby: {oreName} ({tiles} tiles away)", Color.Gold);
+            {
+                Main.NewText(
+                    $"Rarest ore nearby: {oreName} ({tiles} tiles away)",
+                    Color.Gold);
+            }
         }
 
-        private Point? FindRarestOre(Player player, int scanRadius = 120)
+        // ------------------------------
+        // FIND RAREST ORE
+        // ------------------------------
+
+        private Point? FindRarestOre(
+            Player player,
+            int scanRadius = 120)
         {
-            Point playerTile = player.Center.ToTileCoordinates();
+            Point playerTile =
+                player.Center.ToTileCoordinates();
+
             Point? bestPoint = null;
-            int bestRarityIndex = int.MaxValue;
-            float bestDist = float.MaxValue;
 
-            // -------------------------
-            // Load Calamity ores if installed
-            // -------------------------
-            List<int> calamityOres = new List<int>();
+            int bestRarityIndex =
+                int.MaxValue;
 
-            if (ModLoader.TryGetMod("CalamityMod", out Mod calamity))
+            float bestDist =
+                float.MaxValue;
+
+            List<int> modOres =
+                new List<int>();
+
+            // ------------------------------
+            // Optional mod ores
+            // ------------------------------
+
+            AddCalamityOres(modOres);
+            AddThoriumOres(modOres);
+
+            // ------------------------------
+            // Search world
+            // ------------------------------
+
+            for (int x = -scanRadius;
+                 x <= scanRadius;
+                 x++)
             {
-                void AddOre(string name)
+                for (int y = -scanRadius;
+                     y <= scanRadius;
+                     y++)
                 {
-                    if (calamity.TryFind(name, out ModTile tile))
-                        calamityOres.Add(tile.Type);
-                }
-                AddOre("AerialiteOre");
-                AddOre("CryonicOre");
-                AddOre("PerennialOre");
-                AddOre("ScoriaOre");
-                AddOre("AstralOre");
-                AddOre("HallowedOre");
-                AddOre("UelibloomOre");
-                AddOre("AuricOre");
-                AddOre("ExodiumOre");
-            }
+                    int checkX =
+                        playerTile.X + x;
 
+                    int checkY =
+                        playerTile.Y + y;
 
-            // -------------------------
-            // Scan tiles around player
-            // -------------------------
-            for (int x = -scanRadius; x <= scanRadius; x++)
-            {
-                for (int y = -scanRadius; y <= scanRadius; y++)
-                {
-                    int checkX = playerTile.X + x;
-                    int checkY = playerTile.Y + y;
-
-                    if (!WorldGen.InWorld(checkX, checkY))
+                    if (!WorldGen.InWorld(
+                            checkX,
+                            checkY))
                         continue;
 
-                    Tile tile = Framing.GetTileSafely(checkX, checkY);
+                    Tile tile =
+                        Framing.GetTileSafely(
+                            checkX,
+                            checkY);
+
                     if (!tile.HasTile)
                         continue;
 
-                    int type = tile.TileType;
+                    int type =
+                        tile.TileType;
 
-                    // -------------------------
-                    // Check if tile is a vanilla or mod ore
-                    // -------------------------
-                    int rarityIndex = Array.IndexOf(OreRarityOrder, type);
+                    int rarityIndex =
+                        Array.IndexOf(
+                            OreRarityOrder,
+                            type);
 
-                    // If not in vanilla/mod list, check Calamity
-                    if (rarityIndex == -1 && calamityOres.Contains(type))
+                    // Mod ores are higher priority
+                    // than vanilla ores.
+                    if (rarityIndex == -1 &&
+                        modOres.Contains(type))
                     {
-                        // Calamity ores are rarer than everything except Luminite
                         rarityIndex = -2;
                     }
 
-                    // Not an ore we care about
                     if (rarityIndex == -1)
                         continue;
 
-                    float dist = Vector2.Distance(player.Center, new Vector2(checkX * 16, checkY * 16));
+                    float dist =
+                        Vector2.Distance(
+                            player.Center,
+                            new Vector2(
+                                checkX * 16,
+                                checkY * 16));
 
-                    // Better rarity OR same rarity but closer
                     if (rarityIndex < bestRarityIndex ||
-                       rarityIndex == bestRarityIndex && dist < bestDist)
+                        rarityIndex == bestRarityIndex &&
+                        dist < bestDist)
                     {
-                        bestRarityIndex = rarityIndex;
-                        bestDist = dist;
-                        bestPoint = new Point(checkX, checkY);
+                        bestRarityIndex =
+                            rarityIndex;
+
+                        bestDist =
+                            dist;
+
+                        bestPoint =
+                            new Point(
+                                checkX,
+                                checkY);
                     }
                 }
             }
@@ -371,101 +594,502 @@ namespace NaturiumMod.Content.Items.Tools
             return bestPoint;
         }
 
-        private string GetOreName(int tileType)
+        // ------------------------------
+        // CALAMITY ORES
+        // ------------------------------
+
+        private void AddCalamityOres(
+            List<int> modOres)
         {
-            // --- Naturium Mod Ores ---
-            if (tileType == ModContent.TileType<NaturiumOreTile>())
-                return "Naturium Ore";
+            if (!ModLoader.TryGetMod(
+                    "CalamityMod",
+                    out Mod calamity))
+                return;
 
-            if (tileType == ModContent.TileType<NibiricCrystalTile>())
-                return "Nibiric Crystal";
-
-            // --- Calamity Mod Ores ---
-            if (ModLoader.TryGetMod("CalamityMod", out Mod calamity))
+            void AddOre(string name)
             {
-                if (tileType == calamity.Find<ModTile>("AerialiteOre").Type)
-                    return "Aerialite Ore";
-
-                if (tileType == calamity.Find<ModTile>("CryonicOre").Type)
-                    return "Cryonic Ore";
-
-                if (tileType == calamity.Find<ModTile>("PerennialOre").Type)
-                    return "Perennial Ore";
-
-                if (tileType == calamity.Find<ModTile>("ScoriaOre").Type)
-                    return "Scoria Ore";
-
-                if (tileType == calamity.Find<ModTile>("AstralOre").Type)
-                    return "Astral Ore";
-
-                if (tileType == calamity.Find<ModTile>("ExodiumOre").Type)
-                    return "Exodium Cluster";
-
-                if (tileType == calamity.Find<ModTile>("UelibloomOre").Type)
-                    return "Uelibloom Ore";
-
-                if (tileType == calamity.Find<ModTile>("AuricOre").Type)
-                    return "Auric Ore";
+                if (calamity.TryFind(
+                        name,
+                        out ModTile tile))
+                {
+                    if (!modOres.Contains(tile.Type))
+                        modOres.Add(tile.Type);
+                }
             }
 
-            // --- Vanilla Ores ---
+            // Known Calamity ores
+            AddOre("AerialiteOre");
+            AddOre("DisenchantedAerialiteOre");
+            AddOre("CryonicOre");
+            AddOre("PerennialOre");
+            AddOre("ScoriaOre");
+            AddOre("AstralOre");
+            AddOre("HallowedOre");
+            AddOre("UelibloomOre");
+            AddOre("AuricOre");
+
+            // Exodium has had differing names
+            AddOre("ExodiumCluster");
+            AddOre("ExodiumOre");
+
+            // Special ores
+            AddOre("SeaPrism");
+            AddOre("InfernalSuevite");
+
+            // ------------------------------
+            // Automatic Calamity discovery
+            // ------------------------------
+
+            foreach (ModTile tile in calamity.GetContent<ModTile>())
+            {
+                string name =
+                    tile.Name.ToLowerInvariant();
+
+                bool isOre =
+                    name.Contains("ore") ||
+                    name.Contains("chunk") ||
+                    name.Contains("seaprism") ||
+                    name.Contains("suevite") ||
+                    name.Contains("exodium");
+
+                if (isOre &&
+                    !modOres.Contains(tile.Type))
+                {
+                    modOres.Add(tile.Type);
+                }
+            }
+        }
+
+        // ------------------------------
+        // THORIUM ORES
+        // ------------------------------
+
+        private void AddThoriumOres(List<int> modOres)
+        {
+            if (!ModLoader.TryGetMod(
+                    "ThoriumMod",
+                    out Mod thorium))
+                return;
+
+            void AddOre(string name)
+            {
+                if (thorium.TryFind(name, out ModTile tile))
+                {
+                    if (!modOres.Contains(tile.Type))
+                        modOres.Add(tile.Type);
+                }
+            }
+
+            // ------------------------------
+            // Known Thorium resources
+            // ------------------------------
+
+            AddOre("ThoriumOre");
+            AddOre("SmoothCoal");
+            AddOre("LifeQuartz");
+
+            AddOre("Aquaite");
+            AddOre("AquaiteOre");
+
+            AddOre("MossyGold");
+            AddOre("MossyGoldOre");
+
+            AddOre("MossyPlatinum");
+            AddOre("MossyPlatinumOre");
+
+            AddOre("Lodestone");
+            AddOre("LodestoneChunk");
+
+            AddOre("Valadium");
+            AddOre("ValadiumChunk");
+
+            AddOre("Illumite");
+            AddOre("IllumiteChunk");
+
+            // ------------------------------
+            // Automatic Thorium detection
+            // ------------------------------
+
+            foreach (ModTile tile in thorium.GetContent<ModTile>())
+            {
+                string name = tile.Name.ToLowerInvariant();
+
+                bool isResource =
+                    name.Contains("thoriumore") ||
+                    name.Contains("smoothcoal") ||
+                    name.Contains("lifequartz") ||
+                    name.Contains("aquaite") ||
+                    name.Contains("mossygold") ||
+                    name.Contains("mossyplatinum") ||
+                    name.Contains("lodestone") ||
+                    name.Contains("valadium") ||
+                    name.Contains("illumite") ||
+                    name.Contains("ore") ||
+                    name.Contains("chunk");
+
+                if (isResource &&
+                    !modOres.Contains(tile.Type))
+                {
+                    modOres.Add(tile.Type);
+                }
+            }
+        }
+
+        // ------------------------------
+        // ORE DISPLAY NAME
+        // ------------------------------
+
+        private string GetOreName(
+            int tileType)
+        {
+            // ------------------------------
+            // Naturium
+            // ------------------------------
+
+            if (tileType ==
+                ModContent.TileType<NaturiumOreTile>())
+            {
+                return "Naturium Ore";
+            }
+
+            if (tileType ==
+                ModContent.TileType<NibiricCrystalTile>())
+            {
+                return "Nibiric Crystal";
+            }
+
+            // ------------------------------
+            // Calamity
+            // ------------------------------
+
+            if (ModLoader.TryGetMod(
+                    "CalamityMod",
+                    out Mod calamity))
+            {
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "AerialiteOre",
+                        out _))
+                    return "Aerialite Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "DisenchantedAerialiteOre",
+                        out _))
+                    return "Disenchanted Aerialite Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "CryonicOre",
+                        out _))
+                    return "Cryonic Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "PerennialOre",
+                        out _))
+                    return "Perennial Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "ScoriaOre",
+                        out _))
+                    return "Scoria Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "AstralOre",
+                        out _))
+                    return "Astral Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "UelibloomOre",
+                        out _))
+                    return "Uelibloom Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "AuricOre",
+                        out _))
+                    return "Auric Ore";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "ExodiumCluster",
+                        out _))
+                    return "Exodium Cluster";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "ExodiumOre",
+                        out _))
+                    return "Exodium Cluster";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "SeaPrism",
+                        out _))
+                    return "Sea Prism";
+
+                if (TryGetTileName(
+                        calamity,
+                        tileType,
+                        "InfernalSuevite",
+                        out _))
+                    return "Infernal Suevite";
+
+                // Automatic fallback
+                foreach (ModTile tile in calamity.GetContent<ModTile>())
+                {
+                    if (tile.Type != tileType)
+                        continue;
+
+                    string name =
+                        tile.Name.ToLowerInvariant();
+
+                    if (name.Contains("ore") ||
+                        name.Contains("chunk") ||
+                        name.Contains("seaprism") ||
+                        name.Contains("suevite") ||
+                        name.Contains("exodium"))
+                    {
+                        return CleanModOreName(
+                            tile.Name);
+                    }
+                }
+            }
+
+            // ------------------------------
+            // Thorium
+            // ------------------------------
+
+            if (ModLoader.TryGetMod(
+                    "ThoriumMod",
+                    out Mod thorium))
+            {
+                foreach (ModTile tile in thorium.GetContent<ModTile>())
+                {
+                    if (tile.Type != tileType)
+                        continue;
+
+                    string name =
+                        tile.Name.ToLowerInvariant();
+
+                    if (name.Contains("thoriumore"))
+                        return "Thorium Ore";
+
+                    if (name.Contains("smoothcoal"))
+                        return "Smooth Coal";
+
+                    if (name.Contains("lifequartz"))
+                        return "Life Quartz";
+
+                    if (name.Contains("aquaite"))
+                        return "Aquaite";
+
+                    if (name.Contains("mossygold"))
+                        return "Mossy Gold Ore";
+
+                    if (name.Contains("mossyplatinum"))
+                        return "Mossy Platinum Ore";
+
+                    if (name.Contains("lodestone"))
+                        return "Lodestone Chunk";
+
+                    if (name.Contains("valadium"))
+                        return "Valadium Chunk";
+
+                    if (name.Contains("illumite"))
+                        return "Illumite Chunk";
+
+                    // Generic fallback
+                    if (name.Contains("ore") ||
+                        name.Contains("chunk"))
+                    {
+                        return CleanModOreName(tile.Name);
+                    }
+                }
+            }
+
+            // ------------------------------
+            // Vanilla
+            // ------------------------------
+
             return tileType switch
             {
-                // Hardmode
-                TileID.LunarOre => "Luminite",
-                TileID.Chlorophyte => "Chlorophyte",
-                TileID.Adamantite => "Adamantite",
-                TileID.Titanium => "Titanium",
-                TileID.Orichalcum => "Orichalcum",
-                TileID.Mythril => "Mythril",
-                TileID.Palladium => "Palladium",
-                TileID.Cobalt => "Cobalt",
+                TileID.LunarOre =>
+                    "Luminite",
 
-                // Special
-                TileID.LifeFruit => "Life Fruit",
-                TileID.Heart => "Life Crystal",
+                TileID.Chlorophyte =>
+                    "Chlorophyte",
 
-                // Pre-Hardmode rare
-                TileID.Hellstone => "Hellstone",
-                TileID.Meteorite => "Meteorite",
-                TileID.Crimtane => "Crimtane",
-                TileID.Demonite => "Demonite",
+                TileID.Adamantite =>
+                    "Adamantite",
 
-                // Pre-Hardmode common
-                TileID.Platinum => "Platinum",
-                TileID.Gold => "Gold",
-                TileID.Tungsten => "Tungsten",
-                TileID.Silver => "Silver",
-                TileID.Lead => "Lead",
-                TileID.Iron => "Iron",
-                TileID.Tin => "Tin",
-                TileID.Copper => "Copper",
+                TileID.Titanium =>
+                    "Titanium",
 
-                _ => "Unknown Ore"
+                TileID.Orichalcum =>
+                    "Orichalcum",
+
+                TileID.Mythril =>
+                    "Mythril",
+
+                TileID.Palladium =>
+                    "Palladium",
+
+                TileID.Cobalt =>
+                    "Cobalt",
+
+                TileID.LifeFruit =>
+                    "Life Fruit",
+
+                TileID.Heart =>
+                    "Life Crystal",
+
+                TileID.Hellstone =>
+                    "Hellstone",
+
+                TileID.Meteorite =>
+                    "Meteorite",
+
+                TileID.Crimtane =>
+                    "Crimtane",
+
+                TileID.Demonite =>
+                    "Demonite",
+
+                TileID.Platinum =>
+                    "Platinum",
+
+                TileID.Gold =>
+                    "Gold",
+
+                TileID.Tungsten =>
+                    "Tungsten",
+
+                TileID.Silver =>
+                    "Silver",
+
+                TileID.Lead =>
+                    "Lead",
+
+                TileID.Iron =>
+                    "Iron",
+
+                TileID.Tin =>
+                    "Tin",
+
+                TileID.Copper =>
+                    "Copper",
+
+                _ =>
+                    "Unknown Ore"
             };
         }
 
+        // ------------------------------
+        // GET MOD TILE
+        // ------------------------------
 
-        // ------------------------------
-        // GOLDEN DUST BEAM
-        // ------------------------------
-        private void DrawDustBeam(Vector2 start, Vector2 end)
+        private bool TryGetTileName(
+            Mod mod,
+            int tileType,
+            string internalName,
+            out ModTile tile)
         {
-            Vector2 direction = (end - start).SafeNormalize(Vector2.Zero);
-            float distance = Vector2.Distance(start, end);
-
-            for (float i = 0; i < distance; i += 8f)
+            if (mod.TryFind(
+                    internalName,
+                    out tile))
             {
-                Vector2 pos = start + direction * i;
-                Dust d = Dust.NewDustPerfect(pos, DustID.GoldFlame, Vector2.Zero, 150, Color.Yellow, 1.3f);
+                return tile.Type == tileType;
+            }
+
+            tile = null;
+            return false;
+        }
+
+        // ------------------------------
+        // CLEAN MOD ORE NAME
+        // ------------------------------
+
+        private string CleanModOreName(
+            string name)
+        {
+            if (string.IsNullOrEmpty(name))
+                return "Unknown Ore";
+
+            string result = name;
+
+            for (int i = result.Length - 1;
+                 i > 0;
+                 i--)
+            {
+                if (char.IsUpper(result[i]) &&
+                    !char.IsUpper(result[i - 1]))
+                {
+                    result =
+                        result.Insert(i, " ");
+                }
+            }
+
+            return result;
+        }
+
+        // ------------------------------
+        // DRAW BEAM
+        // ------------------------------
+
+        private void DrawDustBeam(
+            Vector2 start,
+            Vector2 end)
+        {
+            Vector2 direction =
+                (end - start)
+                .SafeNormalize(Vector2.Zero);
+
+            float distance =
+                Vector2.Distance(
+                    start,
+                    end);
+
+            for (float i = 0;
+                 i < distance;
+                 i += 8f)
+            {
+                Vector2 pos =
+                    start + direction * i;
+
+                Dust d =
+                    Dust.NewDustPerfect(
+                        pos,
+                        DustID.GoldFlame,
+                        Vector2.Zero,
+                        150,
+                        Color.Yellow,
+                        1.3f);
+
                 d.noGravity = true;
             }
         }
     }
 
     // ------------------------------
-    // PLAYER STORAGE FOR MODE
+    // RING MODE PLAYER
     // ------------------------------
+
     public class RingModePlayer : ModPlayer
     {
         public int Mode = 0;

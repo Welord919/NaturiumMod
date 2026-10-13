@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -24,11 +24,10 @@ public class CharmBase : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<BarkionsBark>(), 15),
-        new(ItemID.IronBar, 10)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 15)
+            .AddIngredient(ItemID.IronBar, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

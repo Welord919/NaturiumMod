@@ -37,17 +37,16 @@ public class CharmPieceMystic : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmBase>(), 1),
-        new(ItemID.MagicPowerPotion, 5),
-        new(ItemID.ManaRegenerationPotion, 5),
-        new(ItemID.NightOwlPotion, 3),
-        new(ItemID.SummoningPotion, 3),
-        new(ItemID.FallenStar, 10),
-        new(ItemID.Amethyst, 5)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ItemID.MagicPowerPotion, 5)
+            .AddIngredient(ItemID.ManaRegenerationPotion, 5)
+            .AddIngredient(ItemID.NightOwlPotion, 3)
+            .AddIngredient(ItemID.SummoningPotion, 3)
+            .AddIngredient(ItemID.FallenStar, 10)
+            .AddIngredient(ItemID.Amethyst, 5)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 
 

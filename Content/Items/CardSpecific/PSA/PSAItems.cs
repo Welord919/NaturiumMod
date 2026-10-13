@@ -1,10 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB.Commons;
-using NaturiumMod.Content.Items.Cards.NPCDrop;
-using NaturiumMod.Content.Items.Cards.PSA;
 using NaturiumMod.Content.Items.Materials;
 using System;
 using System.Collections.Generic;
@@ -33,12 +29,11 @@ namespace NaturiumMod.Content.Items.Cards.PSA
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<NaturiumBar>(), 2),
-                new(ItemID.Glass, 8)
-            ], TileID.WorkBenches);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<NaturiumBar>(), 2)
+                .AddIngredient(ItemID.Glass, 8)
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
     }
     public class PSAPolish : ModItem
@@ -56,17 +51,17 @@ namespace NaturiumMod.Content.Items.Cards.PSA
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe(5);
-            recipe.AddIngredient(ItemID.Gel, 10);
-            recipe.AddIngredient(ItemID.TatteredCloth, 1);
-            recipe.AddTile(TileID.WorkBenches);
-            recipe.Register();
+            CreateRecipe(10)
+                .AddIngredient(ItemID.Gel, 10)
+                .AddIngredient(ItemID.TatteredCloth, 1)
+                .AddTile(TileID.WorkBenches)
+                .Register();
 
-            Recipe recipe2 = CreateRecipe(7);
-            recipe2.AddIngredient(ItemID.PinkGel, 1);
-            recipe2.AddIngredient(ItemID.TatteredCloth, 1);
-            recipe2.AddTile(TileID.WorkBenches);
-            recipe2.Register();
+            CreateRecipe(10)
+                .AddIngredient(ItemID.PinkGel, 1)
+                .AddIngredient(ItemID.TatteredCloth, 1)
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
     }
 
@@ -428,7 +423,7 @@ namespace NaturiumMod.Content.Items.Cards.PSA
             if (grade >= 10f)
                 DrawFoil(spriteBatch, position, frame, origin, scale);
         }
-        
+
         public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
             if (grade < 10f)

@@ -1,9 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Tiles.Ores;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,12 +34,11 @@ public class Helshadium : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<InfusedNaturiumBar>(), 5),
-            new(ModContent.ItemType<Starsteel>(), 3),
-            new(ItemID.Hellstone, 7)
-        ], TileID.Hellforge);
-        recipe.Register();
+        CreateRecipe(3)
+            .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 3)
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 3)
+            .AddIngredient(ItemID.HellstoneBar, 5)
+            .AddTile(TileID.Hellforge)
+            .Register();
     }
 }

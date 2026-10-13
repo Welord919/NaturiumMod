@@ -1,4 +1,5 @@
-﻿using NaturiumMod.Content.Items.Materials;
+﻿using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,10 +36,12 @@ namespace NaturiumMod.Content.Items.Armor
         public override void UpdateArmorSet(Player player)
         {
             player.setBonus = "+10% magic & summon damage\n" +
+                "+15% ice damage\n" +
                               "Immune to Frostburn";
 
             player.GetDamage(DamageClass.Magic) += 0.10f;
             player.GetDamage(DamageClass.Summon) += 0.10f;
+            player.GetModPlayer<IceDamagePlayer>().IceWeaponDamage *= 1.15f;
 
             // IMMUNITY TO FROSTBURN
             player.buffImmune[BuffID.Frostburn] = true;
@@ -46,11 +49,11 @@ namespace NaturiumMod.Content.Items.Armor
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<IceBarrierCore>(), 10);
-            recipe.AddIngredient(ItemID.FlinxFur, 5);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 10)
+                .AddIngredient(ItemID.FlinxFur, 5)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
 
     }

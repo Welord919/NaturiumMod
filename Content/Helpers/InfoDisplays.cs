@@ -4,6 +4,7 @@ using NaturiumMod.Content.Items.Cards.LOB;
 using NaturiumMod.Content.NPCs.TownNPCS;
 using Terraria;
 using Terraria.ModLoader;
+using static NaturiumMod.Content.Items.Cards.LOB.LOBPackDrop;
 
 namespace NaturiumMod.Content.Helpers
 {
@@ -66,9 +67,31 @@ namespace NaturiumMod.Content.Helpers
     }
 
     // ============================================================
-    // INFODISPLAY #2 — CARD KILLS + DROP CHANCES
+    // INFODISPLAY #2 — CARD KILLS
     // ============================================================
     public class MillenniumScarabInfo_CardKills : InfoDisplay
+    {
+        public override string Texture => "NaturiumMod/Assets/UI/ExampleInfoDisplay";
+
+        public override bool Active()
+        {
+            return Main.LocalPlayer.GetModPlayer<MillenniumScarabPlayer>().ScarabEquipped;
+        }
+
+        public override string DisplayValue(ref Color displayColor, ref Color displayShadowColor)
+        {
+            displayColor = Color.LightPink;
+
+            int kills = CardQuestWorld.totalCardDamageKills;
+
+            return $"Card Kills: {kills}";
+        }
+    }
+
+    // ============================================================
+    // INFODISPLAY #2.5 — CARD PACK CHANCES
+    // ============================================================
+    public class MillenniumScarabInfo_CardChances : InfoDisplay
     {
         public override string Texture => "NaturiumMod/Assets/UI/ExampleInfoDisplay";
 
@@ -82,20 +105,26 @@ namespace NaturiumMod.Content.Helpers
             Player player = Main.LocalPlayer;
             var mp = player.GetModPlayer<MillenniumScarabPlayer>();
 
-            displayColor = Color.LightPink;
+            displayColor = Color.LightBlue;
 
-            int kills = CardQuestWorld.totalCardDamageKills;
             string chances = ComputeCardChances(mp.CardDropBoost);
 
-            return $"Card Kills {kills} | {chances}";
+            return $"Card Pack Chances: {chances}";
         }
 
         private string ComputeCardChances(float boost)
         {
-            float common = MathHelper.Clamp(PackDropConstants.CommonBase * (1f + boost), 0f, 1f);
-            float rare = MathHelper.Clamp(PackDropConstants.RareBase * (1f + boost), 0f, 1f);
-            float super = MathHelper.Clamp(PackDropConstants.SuperBase * (1f + boost), 0f, 1f);
-            float ultra = MathHelper.Clamp(PackDropConstants.UltraBase * (1f + boost), 0f, 1f);
+            float common = MathHelper.Clamp(
+                PackDropConstants.CommonBase * (1f + boost), 0f, 1f);
+
+            float rare = MathHelper.Clamp(
+                PackDropConstants.RareBase * (1f + boost), 0f, 1f);
+
+            float super = MathHelper.Clamp(
+                PackDropConstants.SuperBase * (1f + boost), 0f, 1f);
+
+            float ultra = MathHelper.Clamp(
+                PackDropConstants.UltraBase * (1f + boost), 0f, 1f);
 
             return $"{common * 100:0.##}/{rare * 100:0.##}/{super * 100:0.###}/{ultra * 100:0.###}%";
         }
@@ -111,6 +140,8 @@ namespace NaturiumMod.Content.Helpers
 
         public override bool Active()
         {
+            if (!ModContent.GetInstance<NaturiumConfig>().Summons)
+                return false;
             return Main.LocalPlayer.GetModPlayer<MillenniumScarabPlayer>().ScarabEquipped;
         }
 

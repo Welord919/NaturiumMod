@@ -17,28 +17,25 @@ namespace NaturiumMod.Content.Items.Cards.LOB.Commons
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe(3);
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ItemID.HealingPotion, 1),
-                new(ModContent.ItemType<SpellEssence>(), 5),
-            ], ModContent.TileType<FusionAltarTile>());
-            recipe.Register();
+            CreateRecipe(3)
+                .AddIngredient(ItemID.HealingPotion, 1)
+                .AddIngredient(ModContent.ItemType<SpellEssence>(), 5)
+                .AddTile(ModContent.TileType<FusionAltarTile>())
+                .Register();
 
-            Recipe recipe2 = CreateRecipe(3);
-            recipe2 = RecipeHelper.GetNewRecipe(recipe2, [
-                new(ItemID.LesserHealingPotion, 3),
-                new(ModContent.ItemType<SpellEssence>(), 5),
-            ], ModContent.TileType<FusionAltarTile>());
-            recipe2.Register();
+            CreateRecipe(3)
+                .AddIngredient(ItemID.LesserHealingPotion, 3)
+                .AddIngredient(ModContent.ItemType<SpellEssence>(), 5)
+                .AddTile(ModContent.TileType<FusionAltarTile>())
+                .Register();
 
-            Recipe recipe3 = CreateRecipe(6);
-            recipe3 = RecipeHelper.GetNewRecipe(recipe3, [
-                new(ItemID.GreaterHealingPotion, 1),
-                new(ModContent.ItemType<SpellEssence>(), 5),
-            ], ModContent.TileType<FusionAltarTile>());
-            recipe3.Register();
+            CreateRecipe(6)
+                .AddIngredient(ItemID.GreaterHealingPotion, 1)
+                .AddIngredient(ModContent.ItemType<SpellEssence>(), 5)
+                .AddTile(ModContent.TileType<FusionAltarTile>())
+                .Register();
         }
-        
+
         public override bool CanUseItem(Player player)
         {
             if (player.HasBuff(BuffID.PotionSickness)) return false;

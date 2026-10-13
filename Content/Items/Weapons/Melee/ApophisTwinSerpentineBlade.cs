@@ -40,13 +40,12 @@ namespace NaturiumMod.Content.Items.Weapons.Melee
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<ApophisFangblade>(), 1),
-            new(ItemID.MythrilBar, 18),
-            new(ItemID.CursedFlame, 12)
-            ], TileID.MythrilAnvil);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<ApophisFangblade>(), 1)
+                .AddIngredient(ItemID.MythrilBar, 18)
+                .AddIngredient(ItemID.CursedFlame, 12)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source,

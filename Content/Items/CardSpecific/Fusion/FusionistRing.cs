@@ -6,7 +6,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.Fusion
-{ 
+{
     public class FusionistRing : ModItem
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/FusionistRing";
@@ -33,13 +33,12 @@ namespace NaturiumMod.Content.Items.Cards.Fusion
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Fusionist>(), 1),
-        new(ModContent.ItemType<NaturiumBar>(), 5),
-        new(ModContent.ItemType<CharmBase>(), 1)
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Fusionist>(), 1)
+                .AddIngredient(ModContent.ItemType<NaturiumBar>(), 5)
+                .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
     }
 }

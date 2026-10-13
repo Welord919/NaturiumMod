@@ -1,8 +1,8 @@
-using Terraria;
-using Terraria.ModLoader;
-using Terraria.ID;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Accessories;
 
@@ -24,14 +24,11 @@ internal class ExteriosMedallion : ModItem
         boost.activeBoosts["Exterio"] = true;
     }
     public override void AddRecipes()
-    {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<CharmBase>(), 1),
-            new(ModContent.ItemType<InfusedNaturiumBar>(), 15)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
-
-        
-    }
+{
+    CreateRecipe()
+        .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+        .AddIngredient(ModContent.ItemType<Qliphite>(), 10)
+        .AddTile(TileID.MythrilAnvil)
+        .Register();
+}
 }

@@ -33,8 +33,8 @@ namespace NaturiumMod.Content.Items.Cards
             CardPools.AllCards.Add(
                 new CardEntry(Type, CardCategory, CardSubtype, CardAttributes)
             );
+            Item.ResearchUnlockCount = 10;
         }
-
         // ---- Default card behavior ----
         public override void SetDefaults()
         {
@@ -66,6 +66,20 @@ namespace NaturiumMod.Content.Items.Cards
         protected virtual void OnCardUse(Player player) { }
 
         public override bool AltFunctionUse(Player player) => false;
+
+        protected void ConsumeCardManually(Player player, int amount = 1)
+        {
+            if (amount <= 0)
+                return;
+
+            for (int i = 0; i < amount; i++)
+            {
+                if (player.CountItem(Type) <= 0)
+                    break;
+
+                player.ConsumeItem(Type);
+            }
+        }
     }
 
     // =========================================================
@@ -100,8 +114,8 @@ namespace NaturiumMod.Content.Items.Cards
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Item.rare = ItemRarityID.Blue; 
-            Item.value = 750;  
+            Item.rare = ItemRarityID.Blue;
+            Item.value = 750;
         }
     }
     public abstract class BaseCardSuper : BaseCard
@@ -122,21 +136,63 @@ namespace NaturiumMod.Content.Items.Cards
         {
             base.SetDefaults();
             Item.rare = ItemRarityID.Orange;
-            Item.value = 1500;    
+            Item.value = 1500;
         }
     }
     public abstract class BaseCardUltra : BaseCard
     {
         public override Rarity CardRarity => Rarity.UltraRare;
+        public override void SetStaticDefaults()
+        {
+            Item.ResearchUnlockCount = 5;
+        }
         public override void SetDefaults()
         {
             base.SetDefaults();
+
             Item.rare = ItemRarityID.LightRed;
             Item.value = 2000;
         }
+
+        // Shared Monster Reborn effect for ALL Ultra Rare cards.
+        // Returning false prevents the Ultra Rare card from being consumed.
+        public override bool ConsumeItem(Player player)
+        {
+            // Monster Reborn protects this Ultra Rare card.
+            return !CardUtils.TryApplyMonsterReborn(player, Type);
+        }
+
+        public static void ConsumeUltraCard(
+            Player player,
+            int cardType,
+            int amount = 1)
+        {
+            if (amount <= 0)
+                return;
+
+            // If Monster Reborn activates, preserve the card
+            // and consume Monster Reborn instead.
+            if (CardUtils.TryApplyMonsterReborn(player, cardType))
+                return;
+
+            // Use Terraria's consumption method so the shared
+            // ConsumeItem hook is respected.
+            for (int i = 0; i < amount; i++)
+            {
+                if (player.CountItem(cardType) <= 0)
+                    break;
+
+                player.ConsumeItem(cardType);
+            }
+        }
+
+        protected void ConsumeCard(Player player, int amount = 1)
+        {
+            ConsumeUltraCard(player, Type, amount);
+        }
     }
 
-    public abstract class BaseCardFusion : BaseCard
+        public abstract class BaseCardFusion : BaseCard
     {
         public override Rarity CardRarity => Rarity.Fusion;
         public override void SetDefaults()
@@ -159,56 +215,6 @@ namespace NaturiumMod.Content.Items.Cards
             base.SetDefaults();
             Item.rare = ItemRarityID.Cyan;
             Item.value = 1500;
-        }
-    }
-    public abstract class MRUltra : BaseCardUltra
-    {
-        public override void SetDefaults()
-        {
-            base.SetDefaults();
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.consumable = false;
-        }
-
-        protected bool TryApplyMonsterReborn(Player player)
-        {
-            int rebornBuff = ModContent.BuffType<RebornBuff>();
-
-            if (player.HasBuff(rebornBuff))
-            {
-                player.ClearBuff(rebornBuff);
-
-                for (int i = 0; i < player.inventory.Length; i++)
-                {
-                    if (player.inventory[i].type == ModContent.ItemType<MonsterReborn>())
-                    {
-                        player.inventory[i].stack--;
-                        if (player.inventory[i].stack <= 0)
-                            player.inventory[i].TurnToAir();
-                        break;
-                    }
-                }
-
-                return true;
-            }
-
-            return false;
-        }
-
-        protected void ConsumeCard(Player player, int amount)
-        {
-            for (int i = 0; i < player.inventory.Length && amount > 0; i++)
-            {
-                if (player.inventory[i].type == Type)
-                {
-                    int take = Math.Min(player.inventory[i].stack, amount);
-                    player.inventory[i].stack -= take;
-                    amount -= take;
-
-                    if (player.inventory[i].stack <= 0)
-                        player.inventory[i].TurnToAir();
-                }
-            }
         }
     }
 

@@ -1,16 +1,11 @@
-﻿using NaturiumMod.Content.Items.Cards.LOB.Commons;
-using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
+﻿using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
+using NaturiumMod.Content.Items.Cards.LOB.Commons;
 using NaturiumMod.Content.Items.Cards.LOB.Rares;
+using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
 using NaturiumMod.Content.Items.Cards.LOB.SuperRares;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices.JavaScript;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
 
 namespace NaturiumMod.Content.Items.Cards.Fusion.FusionRecipies;
 

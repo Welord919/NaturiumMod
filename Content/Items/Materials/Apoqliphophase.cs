@@ -1,9 +1,8 @@
-﻿using Terraria;
+﻿using NaturiumMod.Content.Helpers;
+using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Tiles.Ores;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,12 +34,11 @@ public class Apoqliphophase : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Apoqliphite>(), 1),
-        new(ItemID.SpectreBar, 5),
-        new(ItemID.ShroomiteBar, 5)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(3)
+            .AddIngredient(ModContent.ItemType<Apoqliphite>(), 3)
+            .AddIngredient(ItemID.SpectreBar, 3)
+            .AddIngredient(ItemID.ShroomiteBar, 3)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

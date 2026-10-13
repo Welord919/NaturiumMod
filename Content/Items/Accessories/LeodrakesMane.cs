@@ -1,21 +1,16 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
 namespace NaturiumMod.Content.Items.Accessories;
+
 public class LeodrakesMane : ModItem
 {
     public override string Texture => "NaturiumMod/Assets/Items/Accessories/LeodrakesMane";
@@ -34,14 +29,12 @@ public class LeodrakesMane : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<CharmBase>(), 1),
-            new(ModContent.ItemType<CameliaPetal>(), 10),
-            new(ModContent.ItemType<RoseIcon>(), 3)
-        ], TileID.Anvils);
-        recipe.Register();
-
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 10)
+            .AddIngredient(ModContent.ItemType<RoseIcon>(), 3)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 public class LeodrakesManePlayer : ModPlayer

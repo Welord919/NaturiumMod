@@ -9,12 +9,12 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.NPCs.TownNPCS.MysteriousGrandpa;
 
 namespace NaturiumMod.Content.NPCs.TownNPCS;
+
 public static class MGHelpers
 {
-    
+
     public static void RewardPack(Player player)
     {
         var weighted = new List<(int type, int weight)>

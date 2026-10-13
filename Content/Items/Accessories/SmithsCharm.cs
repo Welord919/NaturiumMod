@@ -1,6 +1,5 @@
 ﻿using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Accessories.CharmPieces;
-using NaturiumMod.Content.Items.Cards.LOB;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -47,17 +46,15 @@ public class SmithsCharm : ModItem
 
         return true;
     }
-
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmPieceAngler>(), 1),
-        new(ModContent.ItemType<CharmPieceArtisan>(), 1),
-        new(ModContent.ItemType<CharmPieceGuardian>(), 1),
-        new(ModContent.ItemType<CharmPieceMystic>(), 1),
-        new(ModContent.ItemType<CharmPieceWarrior>(), 1)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmPieceAngler>(), 1)
+            .AddIngredient(ModContent.ItemType<CharmPieceArtisan>(), 1)
+            .AddIngredient(ModContent.ItemType<CharmPieceGuardian>(), 1)
+            .AddIngredient(ModContent.ItemType<CharmPieceMystic>(), 1)
+            .AddIngredient(ModContent.ItemType<CharmPieceWarrior>(), 1)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 }

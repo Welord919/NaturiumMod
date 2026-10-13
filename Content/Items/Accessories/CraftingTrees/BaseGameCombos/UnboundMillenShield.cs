@@ -28,22 +28,22 @@ namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<MillenniumShieldPlated>(), 1);
-            recipe.AddIngredient(ModContent.ItemType<HeroicTundraShield>(), 1);
-            recipe.AddIngredient(ItemID.AnkhCharm, 1);
-            recipe.AddIngredient(ItemID.ObsidianShield, 1);
-            recipe.AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 20);
-            recipe.AddTile(TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<MillenniumShieldPlated>(), 1)
+                .AddIngredient(ModContent.ItemType<HeroicTundraShield>(), 1)
+                .AddIngredient(ItemID.AnkhCharm, 1)
+                .AddIngredient(ItemID.ObsidianShield, 1)
+                .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 20)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
 
-            Recipe recipe2 = CreateRecipe();
-            recipe2.AddIngredient(ModContent.ItemType<MillenniumShieldPlated>(), 1);
-            recipe2.AddIngredient(ModContent.ItemType<HeroicTundraShield>(), 1);
-            recipe2.AddIngredient(ItemID.AnkhShield, 1);
-            recipe2.AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 20);
-            recipe2.AddTile(TileID.TinkerersWorkbench);
-            recipe2.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<MillenniumShieldPlated>(), 1)
+                .AddIngredient(ModContent.ItemType<HeroicTundraShield>(), 1)
+                .AddIngredient(ItemID.AnkhShield, 1)
+                .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 20)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
         public override bool CanEquipAccessory(Player player, int slot, bool modded)
         {

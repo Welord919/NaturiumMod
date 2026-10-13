@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
+﻿using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -40,12 +39,12 @@ public class AndwraithsBlade : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ItemID.BladeofGrass);
-        recipe.AddIngredient(ItemID.FieryGreatsword);
-        recipe.AddIngredient(ItemID.Bone, 10);
-        recipe.AddIngredient(ItemID.DemoniteBar, 15);
-        recipe.AddTile(TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.BladeofGrass)
+            .AddIngredient(ItemID.FieryGreatsword)
+            .AddIngredient(ItemID.Bone, 10)
+            .AddIngredient(ItemID.DemoniteBar, 15)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

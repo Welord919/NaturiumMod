@@ -27,13 +27,12 @@ namespace NaturiumMod.Content.Items.Accessories
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<MillenniumShield>(), 1),
-                new(ItemID.SquireShield, 1),
-                new(ModContent.ItemType<TabletoftheKings>(), 1),
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemID.SquireShield, 1)
+                .AddIngredient(ModContent.ItemType<MillenniumShield>(), 1)
+                .AddIngredient(ModContent.ItemType<TabletoftheKings>(), 1)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
         public override bool CanEquipAccessory(Player player, int slot, bool modded)
         {

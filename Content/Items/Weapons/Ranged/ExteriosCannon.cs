@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
@@ -51,11 +51,11 @@ public class ExteriosCannon : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<InfusedNaturiumBar>(), 15),
-            new(ModContent.ItemType<InfusedNaturiumGunParts>(), 1)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<SharkFinBlades>(), 9)
+            .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 21)
+            .AddIngredient(ItemID.WaterGun, 1)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

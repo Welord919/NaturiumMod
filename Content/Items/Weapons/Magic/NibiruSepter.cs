@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Magic;
 using Terraria;
@@ -43,11 +42,11 @@ public class NibiruSepter : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ModContent.ItemType<Starsteel>(), 25);
-        recipe.AddIngredient(ItemID.SpaceGun, 1);
-        recipe.AddTile(TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 25)
+            .AddIngredient(ItemID.SpaceGun, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 

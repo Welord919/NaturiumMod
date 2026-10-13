@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Summoner;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
@@ -34,13 +34,12 @@ public class RoseWhip : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 20),
-            new(ModContent.ItemType<RoseIcon>(), 3),
-            new(ItemID.IvyWhip, 1)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 20)
+            .AddIngredient(ModContent.ItemType<RoseIcon>(), 3)
+            .AddIngredient(ItemID.IvyWhip, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 
     public override bool MeleePrefix() => true;

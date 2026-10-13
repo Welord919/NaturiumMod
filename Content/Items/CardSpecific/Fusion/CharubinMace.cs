@@ -18,31 +18,30 @@ namespace NaturiumMod.Content.Items.Cards.Fusion
             Item.width = 40;
             Item.height = 40;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.useAnimation = 25;       
-            Item.useTime = 25;           
-            Item.knockBack = 7f;         
-            Item.damage = 20;             
-            Item.crit = 8;               
+            Item.useAnimation = 25;
+            Item.useTime = 25;
+            Item.knockBack = 7f;
+            Item.damage = 20;
+            Item.crit = 8;
             Item.DamageType = DamageClass.MeleeNoSpeed;
             Item.noUseGraphic = true;
             Item.noMelee = true;
             Item.channel = true;
             Item.shoot = ModContent.ProjectileType<CharubinMaceProj>();
-            Item.shootSpeed = 14f; 
+            Item.shootSpeed = 14f;
             Item.rare = ItemRarityID.Green;
             Item.value = Item.buyPrice(silver: 75);
         }
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Charubin>(), 1),
-        new(ModContent.ItemType<NaturiumBar>(), 15),
-        new(ItemID.FlamingMace, 1),
-        new(ModContent.ItemType<EarthEssence>(), 25)
-            ], TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Charubin>(), 1)
+                .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+                .AddIngredient(ItemID.FlamingMace, 1)
+                .AddIngredient(ModContent.ItemType<EarthEssence>(), 25)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 

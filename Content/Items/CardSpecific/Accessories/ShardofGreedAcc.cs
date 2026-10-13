@@ -1,5 +1,4 @@
 ﻿using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.Fusion;
 using NaturiumMod.Content.Items.Cards.LOB;
 using NaturiumMod.Content.Items.CardSpecific.Fusion.FusionAltar;
 using NaturiumMod.Content.Items.Materials;
@@ -23,7 +22,7 @@ namespace NaturiumMod.Content.Items.Accessories
         }
         public override void UpdateEquip(Player player)
         {
-            player.GetModPlayer<CardDropPlayer>().CardDropBoost += 0.07f;
+            player.GetModPlayer<CardDropPlayer>().CardDropBoost += 0.1f;
 
         }
         public override void UpdateAccessory(Player player, bool hideVisual)
@@ -33,12 +32,11 @@ namespace NaturiumMod.Content.Items.Accessories
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<ShardofGreed>(), 10),
-                new(ModContent.ItemType<CharmBase>(), 1),
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<ShardofGreed>(), 10)
+                .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
     }
 }

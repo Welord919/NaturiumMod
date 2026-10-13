@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria;
-using Terraria.ID;
+﻿using Terraria;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
@@ -12,7 +6,8 @@ namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
     public class GaiaChampion : BaseCardFusion
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/GaiaChampion";
-
+        public override string CardSubtype => "Warrior";
+        public override string CardAttribute => "Earth";
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -33,10 +33,9 @@ public class ExteriosFang : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(25);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Apoqliphite>(), 1),
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(25)
+            .AddIngredient(ModContent.ItemType<Apoqliphite>(), 1)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

@@ -1,6 +1,7 @@
-using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -19,7 +20,7 @@ public class PlatformCreatorFinal : ModItem
         Item.Size = new(40, 40);
         Item.useTime = 14;
         Item.useAnimation = 14;
-        Item.useStyle = ItemUseStyleID.Swing;
+        Item.useStyle = ItemUseStyleID.Shoot;
         Item.value = Item.buyPrice(0, 0, 180, 0);
         Item.rare = ItemRarityID.LightRed;
         Item.UseSound = SoundID.Item1;
@@ -31,7 +32,8 @@ public class PlatformCreatorFinal : ModItem
         Item.tileBoost = 2;
         Item.attackSpeedOnlyAffectsWeaponAnimation = true;
     }
-
+    public override Vector2? HoldoutOffset()
+            => new Vector2(-5, 0);
     public override bool AltFunctionUse(Player player) => true;
 
     // Block item use at the earliest stage if the wheel is open or if the system requests left-click blocking.
@@ -87,18 +89,18 @@ public class PlatformCreatorFinal : ModItem
             Mod, tooltips
         );
     }
-
+    
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<PlatformCreator>(), 1),
-            new(ModContent.ItemType<PlatformCreator2>(), 1),
-            new(ModContent.ItemType<PlatformCreator3>(), 1),
-            new(ModContent.ItemType<PlatformCreator4>(), 1),
-            new(ItemID.SoulofLight, 5),
-            new(ItemID.SoulofNight, 5),
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<PlatformCreator>(), 1)
+            .AddIngredient(ModContent.ItemType<PlatformCreator2>(), 1)
+            .AddIngredient(ModContent.ItemType<PlatformCreator3>(), 1)
+            .AddIngredient(ModContent.ItemType<PlatformCreator4>(), 1)
+            .AddIngredient(ModContent.ItemType<Helshadium>(), 10)
+            .AddIngredient(ItemID.SoulofLight, 5)
+            .AddIngredient(ItemID.SoulofNight, 5)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

@@ -1,7 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Items.Cards;
-using Terraria;
-using Terraria.Audio;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 

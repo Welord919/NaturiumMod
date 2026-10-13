@@ -13,13 +13,13 @@ public class HiveKeeper : ModItem
     public override void SetDefaults()
     {
         Item.DamageType = DamageClass.Melee;
-        Item.damage = 25;                 
-        Item.knockBack = 5f;            
-        Item.crit = 4;                   
+        Item.damage = 25;
+        Item.knockBack = 5f;
+        Item.crit = 4;
         Item.width = 33;
         Item.height = 530;
 
-        Item.useTime = 28;                
+        Item.useTime = 28;
         Item.useAnimation = 28;
         Item.useStyle = ItemUseStyleID.Swing;
 
@@ -32,8 +32,8 @@ public class HiveKeeper : ModItem
         Item.shoot = ProjectileID.Beenade;
         Item.shootSpeed = 10f;
 
-        Item.noMelee = false;            
-        Item.noUseGraphic = false;      
+        Item.noMelee = false;
+        Item.noUseGraphic = false;
     }
 
     public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
@@ -47,13 +47,12 @@ public class HiveKeeper : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.BeeKeeper, 1),                
-            new(ItemID.Hive, 20),
-            new(ItemID.HoneyBlock, 25),
-            new(ModContent.ItemType<NaturiumBar>(), 8)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.BeeKeeper, 1)
+            .AddIngredient(ItemID.Hive, 20)
+            .AddIngredient(ItemID.HoneyBlock, 25)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 8)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

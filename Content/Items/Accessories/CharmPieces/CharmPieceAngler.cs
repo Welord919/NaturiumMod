@@ -36,16 +36,15 @@ public class CharmPieceAngler : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmBase>(), 1),
-        new(ItemID.CratePotion, 5),
-        new(ItemID.SonarPotion, 5),
-        new(ItemID.GillsPotion, 3),
-        new(ItemID.WaterWalkingPotion, 3),
-        new(ItemID.Coral, 7)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ItemID.CratePotion, 5)
+            .AddIngredient(ItemID.SonarPotion, 5)
+            .AddIngredient(ItemID.GillsPotion, 3)
+            .AddIngredient(ItemID.WaterWalkingPotion, 3)
+            .AddIngredient(ItemID.Coral, 7)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 
 }

@@ -1,10 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
-using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.Items.Cards.LOB.Rares.CurseofDragon;
 
 namespace NaturiumMod.Content.Items.Cards.LOB.SuperShortPrint
 {
@@ -17,13 +14,8 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperShortPrint
         {
             base.SetDefaults();
             Item.buffType = ModContent.BuffType<RebornBuff>();
-            Item.buffTime = 60 * 60 * 10;
+            Item.buffTime = 60 * 60 * 60;
             Item.rare = ItemRarityID.Green;
-        }
-        public override bool? UseItem(Player player)
-        {
-            CombatText.NewText(player.getRect(), Color.Cyan, "Your next card is protected!");
-            return true;
         }
         public static bool TryPreventCardConsumption(Player player)
         {

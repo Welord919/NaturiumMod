@@ -61,13 +61,13 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<IceBarrierCore>(), 20);
-            recipe.AddIngredient(ModContent.ItemType<WaterEssence>(), 8);
-            recipe.AddIngredient(ItemID.Sapphire, 9);
-            recipe.AddIngredient(ModContent.ItemType<TripleWOF>(), 1);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 20)
+                .AddIngredient(ModContent.ItemType<WaterEssence>(), 8)
+                .AddIngredient(ItemID.Sapphire, 9)
+                .AddIngredient(ModContent.ItemType<TripleWOF>(), 1)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
 
     }

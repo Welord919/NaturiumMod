@@ -31,12 +31,11 @@ public class InfusedNaturiumGunParts : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<InfusedNaturiumBar>(), 3),
-                new(ModContent.ItemType<NaturesEssence>(), 2),
-            ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 3)
+            .AddIngredient(ModContent.ItemType<NaturesEssence>(), 2)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 
 }

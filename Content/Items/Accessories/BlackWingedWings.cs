@@ -30,6 +30,7 @@
         public override void AddRecipes()
         {
             CreateRecipe()
+                .AddIngredient(ItemID.DemonWings, 1)
                 .AddIngredient(ItemID.SoulofFlight, 10)
                 .AddIngredient(ItemID.SoulofNight, 8)
                 .AddIngredient(ItemID.GiantHarpyFeather, 1)

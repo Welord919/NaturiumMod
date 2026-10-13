@@ -3,8 +3,6 @@
     using global::NaturiumMod.Content.Helpers;
     using global::NaturiumMod.Content.Items.Cards.Fusion;
     using global::NaturiumMod.Content.Items.Materials;
-    using global::NaturiumMod.Content.Items.Tools;
-    using global::NaturiumMod.Content.Tiles.Furniture;
     using Terraria;
     using Terraria.ID;
     using Terraria.ModLoader;
@@ -35,7 +33,7 @@
                 boost.activeBoosts["Nibiru"] = true;
 
                 // Ice Barrier medallion effects
-                player.GetModPlayer<IceDamagePlayer>().iceMedallionActive = true;
+                player.GetModPlayer<IceDamagePlayer>().IceWeaponDamage *= 1.15f;
                 player.GetModPlayer<FrostburnMinionPlayer>().frostburnMinions = true;
                 player.GetModPlayer<MinionInfoPlayer>().minionDisplayEquipped = true;
             }
@@ -81,7 +79,7 @@
                     .AddIngredient(ModContent.ItemType<IceBarrierMedallion>())
                     .AddIngredient(ModContent.ItemType<LeodrakesMedallion>())
                     .AddIngredient(ModContent.ItemType<NibiruMedallion>())
-                    .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 25)
+                    .AddIngredient(ModContent.ItemType<InfusedNaturiumBar>(), 15)
                     .AddIngredient(ModContent.ItemType<EarthEssence>(), 15)
                     .AddTile(TileID.TinkerersWorkbench)
                     .Register();

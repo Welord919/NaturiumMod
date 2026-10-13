@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
+﻿using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -40,13 +39,13 @@ public class LeviathansBlade : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ModContent.ItemType<AndwraithsBlade>());
-        recipe.AddIngredient(ItemID.SoulofMight, 10);
-        recipe.AddIngredient(ItemID.SoulofSight, 10);
-        recipe.AddIngredient(ItemID.SoulofFright, 10);
-        recipe.AddIngredient(ItemID.HallowedBar, 15);
-        recipe.AddTile(TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<AndwraithsBlade>())
+            .AddIngredient(ItemID.SoulofMight, 10)
+            .AddIngredient(ItemID.SoulofSight, 10)
+            .AddIngredient(ItemID.SoulofFright, 10)
+            .AddIngredient(ItemID.HallowedBar, 15)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

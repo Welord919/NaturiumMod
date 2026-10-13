@@ -26,13 +26,11 @@ internal class LeodrakesMedallion : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<CharmBase>(), 1),
-            new(ModContent.ItemType<NaturiumBar>(), 15),
-            new(ModContent.ItemType<RoseIcon>(), 1)
-        ], TileID.Anvils);
-        recipe.Register();
-
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 15)
+            .AddIngredient(ModContent.ItemType<RoseIcon>(), 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

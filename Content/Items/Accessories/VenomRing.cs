@@ -8,7 +8,8 @@ namespace NaturiumMod.Content.Items.Accessories
 {
     public class VenomRing : ModItem
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Accessories/VenomRing";
+        public override string Texture =>
+            "NaturiumMod/Assets/Items/Accessories/VenomRing";
 
         public override void SetDefaults()
         {
@@ -21,47 +22,21 @@ namespace NaturiumMod.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            var modPlayer = player.GetModPlayer<VenomRingPlayer>();
-            modPlayer.venomRingActive = true;
-        }
+            var venom = player.GetModPlayer<VenomDamagePlayer>();
 
+            venom.VenomStackCap = 10;
+            venom.VenomStackDamageBonus = 0.01f;
+            venom.VenomDamageTypes |= VenomDamageTypes.Melee;
+
+            //venom.BonusDamageVsVenom = 1.10f;
+        }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<CharmBase>(), 1),
-                new(ModContent.ItemType<PoisonBulb>(), 3),
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
-
-
-        }
-    }
-
-    public class VenomRingPlayer : ModPlayer
-    {
-        public bool venomRingActive;
-
-        public override void ResetEffects()
-        {
-            venomRingActive = false;
-        }
-    }
-    public class VenomRingGlobalItem : GlobalItem
-    {
-        public override bool InstancePerEntity => true;
-
-        public override void OnHitNPC(Item item, Player player, NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            if (!player.GetModPlayer<VenomRingPlayer>().venomRingActive)
-                return;
-
-            // Apply Venom
-            target.AddBuff(BuffID.Venom, 180);
-
-            // Bonus damage vs poisoned targets
-            if (target.HasBuff(BuffID.Venom) || target.HasBuff(BuffID.Poisoned))
-                hit.SourceDamage *= (int)1.10f;
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+                .AddIngredient(ModContent.ItemType<PoisonBulb>(), 3)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
     }
 }

@@ -1,8 +1,9 @@
+using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Helpers;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using System.Collections.Generic;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Tools.PlatformCreators;
 
@@ -17,7 +18,7 @@ public class PlatformCreator3 : ModItem
         Item.Size = new(40, 40);
         Item.useTime = 12;
         Item.useAnimation = 12;
-        Item.useStyle = ItemUseStyleID.Swing;
+        Item.useStyle = ItemUseStyleID.Shoot;
         Item.value = Item.buyPrice(0, 0, 140, 0);
         Item.rare = ItemRarityID.Green;
         Item.UseSound = SoundID.Item1;
@@ -29,7 +30,8 @@ public class PlatformCreator3 : ModItem
         Item.tileBoost = 2;
         Item.attackSpeedOnlyAffectsWeaponAnimation = true;
     }
-
+    public override Vector2? HoldoutOffset()
+            => new Vector2(-5, 0);
     // Enable alternate use (right-click).
     public override bool AltFunctionUse(Player player) => true;
 
@@ -65,11 +67,10 @@ public class PlatformCreator3 : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.WoodPlatform, PlatformPlacementCount),
-            new(ItemID.MeteoriteBar, 10)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.WoodPlatform, PlatformPlacementCount)
+            .AddIngredient(ItemID.MeteoriteBar, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

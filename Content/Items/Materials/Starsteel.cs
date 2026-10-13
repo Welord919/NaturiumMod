@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Tiles.Ores;
+using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,12 +35,11 @@ public class Starsteel : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NibiricCrystal>(), 5),
-            new(ItemID.MeteoriteBar, 10),
-            new(ItemID.FallenStar, 1)
-        ], TileID.Hellforge);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NibiricCrystal>(), 10)
+            .AddIngredient(ItemID.MeteoriteBar, 5)
+            .AddIngredient(ItemID.FallenStar, 1)
+            .AddTile(TileID.Hellforge)
+            .Register();
     }
 }

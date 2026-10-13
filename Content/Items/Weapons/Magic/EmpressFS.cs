@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Weapons.Magic;
 
@@ -38,12 +38,11 @@ public class EmpressFS : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.FairyQueenMagicItem, 1),
-            new(ItemID.PiercingStarlight, 1),
-            new(ItemID.RainbowRod, 1)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.FairyQueenMagicItem, 1)
+            .AddIngredient(ItemID.PiercingStarlight, 1)
+            .AddIngredient(ItemID.RainbowRod, 1)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

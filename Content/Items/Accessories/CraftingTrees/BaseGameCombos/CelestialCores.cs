@@ -43,8 +43,8 @@ namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
             // Merfolk while in water
             if (player.wet)
                 player.merman = true;
-                player.gills = true;
-                player.accFlipper = true;
+            player.gills = true;
+            player.accFlipper = true;
 
         }
 

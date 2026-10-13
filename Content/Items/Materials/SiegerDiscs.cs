@@ -1,8 +1,7 @@
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -15,7 +14,7 @@ public class SiegerDiscs : ModItem
     {
         CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[Type] = 10;
     }
-   
+
     public override void SetDefaults()
     {
         Item.Size = new(12, 12);

@@ -23,16 +23,16 @@ namespace NaturiumMod.Content.Items.Armor
         {
             player.GetAttackSpeed(DamageClass.Melee) += 0.08f;
             player.GetDamage(DamageClass.Melee) += 0.04f;
-            player.moveSpeed += 0.5f;
+            player.moveSpeed += 0.05f;
             player.fireWalk = true;
         }
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<Helshadium>(), 12);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Helshadium>(), 12)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 }

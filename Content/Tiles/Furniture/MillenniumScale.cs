@@ -34,12 +34,12 @@ namespace NaturiumMod.Content.Tiles.Furniture
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<MillenniumPiece>(), 15);
-            recipe.AddIngredient(ItemID.Bone, 10);
-            recipe.AddIngredient(ItemID.GoldBar, 5);
-            recipe.AddTile(TileID.WorkBenches);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 15)
+                .AddIngredient(ItemID.Bone, 10)
+                .AddIngredient(ItemID.GoldBar, 5)
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
     }
     public class MillenniumScaleTile : ModTile

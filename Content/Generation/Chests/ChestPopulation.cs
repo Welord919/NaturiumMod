@@ -1,5 +1,5 @@
-using System.Collections.Generic;
 using NaturiumMod.Content.Items.Materials;
+using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

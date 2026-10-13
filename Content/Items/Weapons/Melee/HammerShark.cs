@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using NaturiumMod.Content.BuffsDebuffs;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.BuffsDebuffs;
 
 namespace NaturiumMod.Content.Items.Weapons.Melee
 {

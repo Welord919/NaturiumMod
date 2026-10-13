@@ -1,9 +1,8 @@
-﻿using Terraria;
+﻿using NaturiumMod.Content.Helpers;
+using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Tiles.Ores;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,24 +34,20 @@ public class Qliphite : ModItem
 
     public override void AddRecipes()
     {
-        // Cobalt → Mythril → Adamantite path
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Helshadium>(), 1),
-        new(ItemID.CobaltBar, 5),
-        new(ItemID.MythrilBar, 5),
-        new(ItemID.AdamantiteBar, 5)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(3)
+            .AddIngredient(ModContent.ItemType<Helshadium>(), 3)
+            .AddIngredient(ItemID.CobaltBar, 5)
+            .AddIngredient(ItemID.MythrilBar, 3)
+            .AddIngredient(ItemID.AdamantiteBar, 2)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
 
-        // Palladium → Orichalcum → Titanium path
-        recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Helshadium>(), 1),
-        new(ItemID.PalladiumBar, 5),
-        new(ItemID.OrichalcumBar, 5),
-        new(ItemID.TitaniumBar, 5)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(3)
+            .AddIngredient(ModContent.ItemType<Helshadium>(), 3)
+            .AddIngredient(ItemID.PalladiumBar, 5)
+            .AddIngredient(ItemID.OrichalcumBar, 3)
+            .AddIngredient(ItemID.TitaniumBar, 2)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

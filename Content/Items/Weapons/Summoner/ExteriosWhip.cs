@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Summoner;
+using Terraria;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
@@ -21,12 +21,11 @@ public class ExteriosWhip : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<ExteriosFang>(), 8),
-            new(ModContent.ItemType<Apoqliphite>(), 15)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<ExteriosFang>(), 8)
+            .AddIngredient(ModContent.ItemType<Apoqliphite>(), 15)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 
     public override bool MeleePrefix() => true;

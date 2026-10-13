@@ -1,7 +1,7 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Weapons.Melee;
 
@@ -70,13 +70,12 @@ public class FlameRocketSword : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.IronBar, 25),
-            new(ItemID.Wire, 10),
-            new(ItemID.ExplosivePowder, 15)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.IronBar, 25)
+            .AddIngredient(ItemID.Wire, 10)
+            .AddIngredient(ItemID.ExplosivePowder, 15)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 

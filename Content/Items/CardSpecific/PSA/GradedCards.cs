@@ -25,11 +25,11 @@ namespace NaturiumMod.Content.Items.Cards.PSA
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<PSACase>());
-            recipe.AddIngredient(ModContent.ItemType<TOriginal>());
-            recipe.AddTile(TileID.WorkBenches);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<PSACase>())
+                .AddIngredient(ModContent.ItemType<TOriginal>())
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
     }
     public class GradedPlaguespreaderCard : BaseSimpleGradedCard<PlaguespreaderCard>

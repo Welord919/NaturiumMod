@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -33,11 +33,10 @@ public class BarkionsBark : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(15);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.Wood, 25),
-            new(ItemID.Acorn, 3)
-        ], TileID.LivingLoom);
-        recipe.Register();
+        CreateRecipe(15)
+            .AddIngredient(ItemID.Wood, 25)
+            .AddIngredient(ItemID.Acorn, 3)
+            .AddTile(TileID.LivingLoom)
+            .Register();
     }
 }

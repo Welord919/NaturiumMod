@@ -265,7 +265,7 @@ namespace NaturiumMod.Content.NPCs.TownNPCS
         // COMBAT
         // ============================================================
 
-        
+
 
         public override void ModifyNPCLoot(NPCLoot npcLoot)
         {

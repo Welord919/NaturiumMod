@@ -1,6 +1,7 @@
 ﻿using NaturiumMod.Content.Items.Weapons.Magic;
 using NaturiumMod.Content.Items.Weapons.Summoner;
 using System.Collections.Generic;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -16,16 +17,15 @@ namespace NaturiumMod.Content.Helpers
             ItemID.FrostStaff,
             ItemID.FlowerofFrost,
             ItemID.FrostDaggerfish,
-            ItemID.FrostHelmet,
-            ItemID.FrostBreastplate,
-            ItemID.FrostLeggings,
-            ItemID.FrostCore,
             ItemID.IceBow,
             ItemID.IceSickle,
             ItemID.StaffoftheFrostHydra,
             ItemID.SnowballCannon,
             ItemID.SnowballLauncher,
             ItemID.WandofFrosting,
+            ItemID.FrostHelmet,
+            ItemID.FrostBreastplate,
+            ItemID.FrostLeggings,
         };
 
         public static readonly HashSet<int> IceProjectiles = new()
@@ -52,17 +52,107 @@ namespace NaturiumMod.Content.Helpers
         {
             IceProjectiles.Add(projType);
         }
+
+        public static bool IsIceItem(Item item)
+        {
+            if (IceItems.Contains(item.type))
+                return true;
+
+            return WeaponTag.ItemTags.TryGetValue(item.type, out var tags) &&
+                   tags.Contains("Ice");
+        }
+
+        public static bool IsIceProjectile(Projectile projectile)
+        {
+            if (IceProjectiles.Contains(projectile.type))
+                return true;
+
+            return WeaponTagProj.ProjTags.TryGetValue(projectile.type, out var tags) &&
+                   tags.Contains("Ice");
+        }
     }
+
+    public class IceDamagePlayer : ModPlayer
+    {
+        public float IceWeaponDamage;
+        public float IceCardDamage;
+
+        public override void ResetEffects()
+        {
+            IceWeaponDamage = 1f;
+            IceCardDamage = 1f;
+        }
+
+        public override void ModifyWeaponDamage(
+            Item item,
+            ref StatModifier damage)
+        {
+            if (IceWeaponRegistry.IsIceItem(item))
+            {
+                damage *= IceWeaponDamage;
+            }
+
+            if (IsIceCard(item))
+            {
+                damage *= IceCardDamage;
+            }
+        }
+
+        public override void ModifyHitNPCWithProj(
+            Projectile proj,
+            NPC target,
+            ref NPC.HitModifiers modifiers)
+        {
+            if (IceWeaponRegistry.IsIceProjectile(proj))
+            {
+                modifiers.SourceDamage *= IceWeaponDamage;
+            }
+
+            if (IsIceCardProjectile(proj))
+            {
+                modifiers.SourceDamage *= IceCardDamage;
+            }
+        }
+
+        private static bool IsIceCard(Item item)
+        {
+            return item.DamageType == ModContent.GetInstance<CardDamage>() &&
+                   WeaponTag.ItemTags.TryGetValue(item.type, out var tags) &&
+                   tags.Contains("Ice");
+        }
+
+        private static bool IsIceCardProjectile(Projectile projectile)
+        {
+            return projectile.DamageType == ModContent.GetInstance<CardDamage>() &&
+                   WeaponTagProj.ProjTags.TryGetValue(projectile.type, out var tags) &&
+                   tags.Contains("Ice");
+        }
+    }
+
     public class ModdedIceWeaponSystem : ModSystem
     {
         public override void PostSetupContent()
         {
-            IceWeaponRegistry.RegisterModdedIceItem(ModContent.ItemType<TrishulaWeapon>());
-            IceWeaponRegistry.RegisterModdedIceProjectile(ModContent.ProjectileType<TrishulaProj>());
-            IceWeaponRegistry.RegisterModdedIceItem(ModContent.ItemType<IceBarrierWhip>());
-            IceWeaponRegistry.RegisterModdedIceProjectile(ModContent.ProjectileType<IceBarrierWhipProj>());
-            IceWeaponRegistry.RegisterModdedIceItem(ModContent.ItemType<TripleWOF>());
+            IceWeaponRegistry.RegisterModdedIceItem(
+                ModContent.ItemType<TrishulaWeapon>());
+
+            IceWeaponRegistry.RegisterModdedIceProjectile(
+                ModContent.ProjectileType<TrishulaProj>());
+
+            IceWeaponRegistry.RegisterModdedIceItem(
+                ModContent.ItemType<TrishulaZeroWeapon>());
+
+            IceWeaponRegistry.RegisterModdedIceProjectile(
+                ModContent.ProjectileType<TrishulaZeroProj>());
+
+            IceWeaponRegistry.RegisterModdedIceItem(
+                ModContent.ItemType<IceBarrierWhip>());
+
+            IceWeaponRegistry.RegisterModdedIceProjectile(
+                ModContent.ProjectileType<IceBarrierWhipProj>());
+
+            IceWeaponRegistry.RegisterModdedIceItem(
+                ModContent.ItemType<TripleWOF>());
         }
     }
-
 }

@@ -12,7 +12,7 @@ public readonly struct ChestInfo(Chest chest, int dropItemID)
     public readonly ChestType? Type = Enum.IsDefined(typeof(ChestType), dropItemID)
         ? (ChestType)dropItemID : null;
 
-    public bool IsType (ChestType type) =>
+    public bool IsType(ChestType type) =>
         DropItemID == (int)type;
 
     public void TryAddItem<T>(int minimum, int maximum, float chance) where T : ModItem

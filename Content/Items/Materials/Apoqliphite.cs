@@ -1,9 +1,8 @@
-﻿using Terraria;
+﻿using NaturiumMod.Content.Helpers;
+using Terraria;
+using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Tiles.Ores;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,11 +34,10 @@ public class Apoqliphite : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<Qliphite>(), 1),
-        new(ItemID.ChlorophyteBar, 8)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(3)
+            .AddIngredient(ModContent.ItemType<Qliphite>(), 3)
+            .AddIngredient(ItemID.ChlorophyteBar, 5)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

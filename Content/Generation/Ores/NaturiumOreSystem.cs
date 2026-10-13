@@ -1,7 +1,7 @@
 using System.Collections.Generic;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
-using Terraria.Localization;
 
 namespace NaturiumMod.Content.Generation.Ores;
 

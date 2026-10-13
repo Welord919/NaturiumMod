@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
@@ -41,19 +41,17 @@ public class BarkionsSS : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<BarkionsBark>(), 50),
-            new(ItemID.IronBar, 5)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 50)
+            .AddIngredient(ItemID.IronBar, 5)
+            .AddTile(TileID.Anvils)
+            .Register();
 
-        Recipe recipe1 = CreateRecipe();
-        recipe1 = RecipeHelper.GetNewRecipe(recipe1, [
-            new(ModContent.ItemType<BarkionsBark>(), 50),
-            new(ItemID.LeadBar, 5)
-        ], TileID.Anvils);
-        recipe1.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 50)
+            .AddIngredient(ItemID.LeadBar, 5)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 

@@ -46,15 +46,12 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<MillenniumPiece>(), 15),
-            new(ItemID.CrimsonRod, 1),
-            new(ItemID.Amber, 10),
-        ], TileID.Anvils);
-
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 15)
+                .AddIngredient(ItemID.CrimsonRod, 1)
+                .AddIngredient(ItemID.Amber, 10)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
 
         public override bool AltFunctionUse(Player player) => true;

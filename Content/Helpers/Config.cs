@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel;
 using Terraria.ModLoader.Config;
 
 namespace NaturiumMod.Content.Helpers
@@ -14,6 +9,15 @@ namespace NaturiumMod.Content.Helpers
 
         [DefaultValue(true)]
         public bool Structures { get; set; }
+
+        [DefaultValue(true)]
+        public bool Summons { get; set; }
+
+        [DefaultValue(true)]
+        public bool StarterBag { get; set; }
+
+        [DefaultValue(false)]
+        public bool InstantRespawn;
     }
 
 }

@@ -113,12 +113,12 @@ public class StarsteelStarburst : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe.AddIngredient(ModContent.ItemType<Starsteel>(), 25);
-        recipe.AddIngredient(ItemID.IllegalGunParts, 1);
-        recipe.AddIngredient(ItemID.StarCannon, 1);
-        recipe.AddTile(TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 25)
+            .AddIngredient(ItemID.IllegalGunParts, 1)
+            .AddIngredient(ItemID.StarCannon, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 

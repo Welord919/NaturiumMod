@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Terraria.ModLoader;
-using Terraria.Localization;
+﻿using Terraria.ModLoader;
 
 
 namespace NaturiumMod.Content.Helpers
@@ -13,7 +7,7 @@ namespace NaturiumMod.Content.Helpers
     {
         public override void SetStaticDefaults()
         {
-          
+
         }
 
         public override StatInheritanceData GetModifierInheritance(DamageClass damageClass)

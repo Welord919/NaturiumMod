@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards;
 using NaturiumMod.Content.Items.Cards.Fusion;
 using Terraria;
 using Terraria.DataStructures;
@@ -75,13 +74,12 @@ namespace NaturiumMod.Content.Items.Cards.LOB.Commons
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe(4);
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<Hinotama>(), 4),
-                new(ModContent.ItemType<FireEssence>(), 4),
-                new(ModContent.ItemType<SpellEssence>(), 5),
-            ], ModContent.TileType<FusionAltarTile>());
-            recipe.Register();
+            CreateRecipe(4)
+                .AddIngredient(ModContent.ItemType<Hinotama>(), 4)
+                .AddIngredient(ModContent.ItemType<FireEssence>(), 4)
+                .AddIngredient(ModContent.ItemType<SpellEssence>(), 5)
+                .AddTile(ModContent.TileType<FusionAltarTile>())
+                .Register();
         }
         public override bool CanUseItem(Player player)
         {

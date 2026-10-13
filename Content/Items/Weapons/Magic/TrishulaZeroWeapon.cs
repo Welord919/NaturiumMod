@@ -1,10 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Items.Materials;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -64,13 +59,13 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<TrishulaWeapon>(), 1);
-            recipe.AddIngredient(ModContent.ItemType<IceBarrierCore>(), 30);
-            recipe.AddIngredient(ItemID.SoulofNight, 12);
-            recipe.AddIngredient(ItemID.Sapphire, 15);
-            recipe.AddTile(TileID.MythrilAnvil);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<TrishulaWeapon>(), 1)
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 30)
+                .AddIngredient(ItemID.SoulofNight, 12)
+                .AddIngredient(ItemID.Sapphire, 15)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
         }
     }
     public class TrishulaZeroProj : ModProjectile

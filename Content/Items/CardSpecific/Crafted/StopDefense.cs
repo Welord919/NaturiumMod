@@ -29,12 +29,11 @@ namespace NaturiumMod.Content.Items.Cards.Crafted
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.ObsidianShield, 1),
-            new(ModContent.ItemType<SpellEssence>(), 5)
-            ], ModContent.TileType<FusionAltarTile>());
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemID.ObsidianShield, 1)
+                .AddIngredient(ModContent.ItemType<SpellEssence>(), 5)
+                .AddTile(ModContent.TileType<FusionAltarTile>())
+                .Register();
         }
     }
     public class StopDefenseBuff : ModBuff

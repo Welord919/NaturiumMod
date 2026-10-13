@@ -1,11 +1,10 @@
-﻿using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Materials;
+﻿using NaturiumMod.Content.Items.Materials;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using System;
-using System.Linq;
-using System.Collections.Generic;
 
 namespace NaturiumMod.Content.Items.Cards.Fusion
 {

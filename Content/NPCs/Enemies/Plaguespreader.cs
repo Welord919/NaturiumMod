@@ -77,7 +77,7 @@ internal class Plaguespreader : ModNPC
         bestiaryEntry.Info.AddRange([
             BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.CorruptDesert,
             BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.CorruptUndergroundDesert,
-			new FlavorTextBestiaryInfoElement("Once an ordinary zombie, now infected by a plague that spreads to any nearby creature")
+            new FlavorTextBestiaryInfoElement("Once an ordinary zombie, now infected by a plague that spreads to any nearby creature")
         ]);
     }
 

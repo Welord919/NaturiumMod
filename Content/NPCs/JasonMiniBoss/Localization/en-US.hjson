@@ -1,0 +1,31 @@
+Mods: {
+	NaturiumMod: {
+		NPCs: {
+			Jason: {
+				DisplayName: Jason
+				Bestiary.Flavor: A relentless slasher that hunts during the Blood Moon and Solar Eclipse. He advances slowly, throws a spear, and can vanish into smoke before striking from behind.
+			}
+		}
+
+		Items: {
+			SlashersMachete: {
+				DisplayName: Slasher's Machete
+				Tooltip:
+					'''
+					Hold left click to charge, then release to lunge forward
+					Hits inflict your mod's existing bleed effect
+					'''
+			}
+
+			TornFlannel: {
+				DisplayName: Torn Flannel
+				Tooltip:
+					'''
+					10% damage resistance, increased life regeneration, and +15% melee damage and attack speed
+					+10% melee critical strike chance
+					Bonuses are halved in direct sunlight
+					'''
+			}
+		}
+	}
+}

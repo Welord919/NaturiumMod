@@ -1,7 +1,7 @@
-﻿using System;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using NaturiumMod.Content.Items.Materials;
+using System;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

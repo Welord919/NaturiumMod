@@ -1,11 +1,11 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using Microsoft.Xna.Framework;
-using Terraria.DataStructures;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Magic;
 
@@ -62,13 +62,12 @@ public class TripleWOS : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.WandofSparking, 3),
-            new(ModContent.ItemType<BarkionsBark>(), 15),
-            new(ItemID.Topaz, 3)
-        ], TileID.Anvils);
-        recipe.AddRecipeGroup("Wood", 30);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.WandofSparking, 3)
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 15)
+            .AddIngredient(ItemID.Topaz, 3)
+            .AddRecipeGroup("Wood", 30)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

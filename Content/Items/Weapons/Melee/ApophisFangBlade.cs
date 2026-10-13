@@ -1,5 +1,4 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
+﻿using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Melee;
 using Terraria;
@@ -38,13 +37,12 @@ public class ApophisFangblade : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<ApophisSword>(), 1),
-            new(ModContent.ItemType<PoisonBulb>(), 6),
-            new(ItemID.SpiderFang, 12)
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<ApophisSword>(), 1)
+            .AddIngredient(ModContent.ItemType<PoisonBulb>(), 6)
+            .AddIngredient(ItemID.SpiderFang, 12)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
     public override void ModifyItemScale(Player player, ref float scale)
     {

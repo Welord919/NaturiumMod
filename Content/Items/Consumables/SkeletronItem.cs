@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Items.Consumables;
 
@@ -53,7 +53,7 @@ public class SkeletronItem : ModItem
         // If the player using the item is the client
         // (explicitly excluded server-side here)
         SoundEngine.PlaySound(SoundID.Roar, player.position);
-        
+
         int type = NPCID.SkeletronHead;
 
         if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -73,11 +73,10 @@ public class SkeletronItem : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.ClothierVoodooDoll, 1),
-            new(ItemID.Bone, 99)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.ClothierVoodooDoll, 1)
+            .AddIngredient(ItemID.Bone, 99)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

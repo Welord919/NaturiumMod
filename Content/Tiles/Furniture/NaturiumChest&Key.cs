@@ -1,10 +1,10 @@
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Tiles.Furniture;
+
 public class NaturiumChestLocked : ModItem
 {
     public override string Texture => "NaturiumMod/Assets/Tiles/NaturiumChestTileLocked";

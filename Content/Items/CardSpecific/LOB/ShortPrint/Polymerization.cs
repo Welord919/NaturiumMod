@@ -2,6 +2,7 @@
 using Terraria.ID;
 
 namespace NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
+
 public class Polymerization : BaseCardShortPrint
 {
     public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/Polymerization";

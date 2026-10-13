@@ -39,17 +39,16 @@ public class CharmPieceArtisan : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmBase>(), 1),
-        new(ItemID.MiningPotion, 5),
-        new(ItemID.TrapsightPotion, 3),
-        new(ItemID.ShinePotion, 3),
-        new(ItemID.SpelunkerPotion, 3),
-        new(ItemID.StoneBlock, 25),
-        new(ItemID.IronBar, 5)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ItemID.MiningPotion, 5)
+            .AddIngredient(ItemID.TrapsightPotion, 3)
+            .AddIngredient(ItemID.ShinePotion, 3)
+            .AddIngredient(ItemID.SpelunkerPotion, 3)
+            .AddIngredient(ItemID.StoneBlock, 25)
+            .AddIngredient(ItemID.IronBar, 5)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 
 }

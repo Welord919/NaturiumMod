@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Ammo;
 
@@ -35,8 +35,9 @@ public class NaturiumClump : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(15);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ModContent.ItemType<NaturiumBar>(), 1)], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe(15)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

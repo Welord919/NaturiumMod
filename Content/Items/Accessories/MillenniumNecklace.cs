@@ -1,11 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -49,12 +44,11 @@ namespace NaturiumMod.Content.Items.Accessories
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<MillenniumPiece>(), 20),
-            new(ItemID.Vilethorn, 1)
-            ], TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemID.Vilethorn, 1)
+                .AddIngredient(ModContent.ItemType<MillenniumPiece>(), 20)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
     public class MillenniumVileEyeBuff : ModBuff

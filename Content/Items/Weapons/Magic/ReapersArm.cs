@@ -1,13 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
-using System;
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Cards.Fusion;
+using NaturiumMod.Content.Items.Cards.LOB.Commons;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB.Commons;
 using static Terraria.ModLoader.ModContent;
 
 namespace NaturiumMod.Content.Items.Weapons.Magic
@@ -39,14 +38,13 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ItemType<SkullServant>(), 10),
-                new(ItemType<DarkEssence>(), 5),
-                new(ItemID.ZombieArm, 1),
-                new(ItemID.Bone, 20)
-            ], TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ItemType<SkullServant>(), 10)
+                .AddIngredient(ItemType<DarkEssence>(), 5)
+                .AddIngredient(ItemID.ZombieArm, 1)
+                .AddIngredient(ItemID.Bone, 20)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 

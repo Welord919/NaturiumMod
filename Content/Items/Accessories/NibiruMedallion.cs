@@ -26,13 +26,11 @@ internal class NibiruMedallion : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<CharmBase>(), 1),
-            new(ModContent.ItemType<Starsteel>(), 5),
-            new(ItemID.SoulofNight, 10)
-        ], TileID.Anvils);
-        recipe.Register();
-
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 5)
+            .AddIngredient(ItemID.SoulofNight, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

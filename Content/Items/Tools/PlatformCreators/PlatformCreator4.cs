@@ -1,8 +1,8 @@
-using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
+using System.Collections.Generic;
 using Terraria;
-using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -19,7 +19,7 @@ public class PlatformCreator4 : ModItem
         Item.Size = new(40, 40);
         Item.useTime = 12;
         Item.useAnimation = 12;
-        Item.useStyle = ItemUseStyleID.Swing;
+        Item.useStyle = ItemUseStyleID.Shoot;
         Item.value = Item.buyPrice(0, 0, 180, 0);
         Item.rare = ItemRarityID.Orange;
         Item.UseSound = SoundID.Item1;
@@ -31,7 +31,8 @@ public class PlatformCreator4 : ModItem
         Item.tileBoost = 2;
         Item.attackSpeedOnlyAffectsWeaponAnimation = true;
     }
-
+    public override Vector2? HoldoutOffset()
+            => new Vector2(-5, 0);
     // Enable alternate use (right-click).
     public override bool AltFunctionUse(Player player) => true;
 
@@ -67,13 +68,12 @@ public class PlatformCreator4 : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new (ItemID.WoodPlatform, PlatformPlacementCount),
-            new (ItemID.HellstoneBar, 10),
-            new (ItemID.Obsidian, 8),
-            new (ModContent.ItemType<NibiricCrystal>(), 10)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.WoodPlatform, PlatformPlacementCount)
+            .AddIngredient(ItemID.HellstoneBar, 10)
+            .AddIngredient(ItemID.Obsidian, 8)
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

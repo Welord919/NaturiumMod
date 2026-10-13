@@ -26,12 +26,10 @@ internal class BarkionsMedallion : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<CharmBase>(), 1),
-            new(ModContent.ItemType<NaturiumBar>(), 5)
-        ], TileID.Anvils);
-        recipe.Register();
-
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 5)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

@@ -1,6 +1,6 @@
+using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -42,12 +42,28 @@ public class PlatformWheelSystem : ModSystem
         BlockLeftClick = false;
     }
 
+
     public override void Unload()
     {
-        Instance = null;
-        _UserInterface = null;
+        _Visible = false;
+        BlockLeftClick = false;
+
+        // Detach the UI before releasing its resources.
+        _UserInterface?.SetState(null);
+
         _WheelState = null;
+        _UserInterface = null;
+        Instance = null;
+
+        // Graphics resources must be disposed on the main thread.
+        if (!Main.dedServ)
+        {
+            Main.QueueMainThreadAction(
+                PlatformWheelState.DisposeTextures
+            );
+        }
     }
+
 
     // Center the wheel using UI alignment (HAlign/VAlign).
     public void ToggleOpen()

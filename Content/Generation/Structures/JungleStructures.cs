@@ -1,19 +1,12 @@
-﻿using System.Collections.Generic;
-using Terraria;
-using Terraria.DataStructures;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Generator = StructureHelper.API.Generator;
+﻿using Generator = StructureHelper.API.Generator;
 
 namespace NaturiumMod.Content.Generation.Structures;
 
 using global::NaturiumMod.Content.Helpers;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
 public class JungleStructures : ModSystem
 {

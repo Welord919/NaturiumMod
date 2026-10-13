@@ -1,8 +1,4 @@
-﻿using Terraria;
-using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
-namespace NaturiumMod.Content.Items.FishingQuests
+﻿namespace NaturiumMod.Content.Items.FishingQuests
 {
     /* Not sure how to make the player catch the fish in correct biome, its not on example mod IDK
     public class GreatWhite : ModItem

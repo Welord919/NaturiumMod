@@ -26,16 +26,15 @@ namespace NaturiumMod.Content.Items.Accessories
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<WaterEssence>(), 3),
-        new(ItemID.Ruby, 13),
-        new(ModContent.ItemType<IceBarrierCore>(), 25),
-        new(ItemID.Rope, 50)
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<WaterEssence>(), 3)
+                .AddIngredient(ItemID.Ruby, 13)
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 25)
+                .AddIngredient(ItemID.Rope, 50)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
-        
+
     }
     public class FrostburnMinionPlayer : ModPlayer
     {

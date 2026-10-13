@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.CardSpecific.Accessories;
+
 [AutoloadEquip(EquipType.Body)]
 
 public class KaibasCloak : ModItem
@@ -48,14 +49,13 @@ public class KaibasCloak : ModItem
     }
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<BEWD>(), 3),
-        new(ModContent.ItemType<LightEssence>(), 15),
-        new(ModContent.ItemType<Starsteel>(), 10),
-        new(ModContent.ItemType<CharmBase>(), 1)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BEWD>(), 3)
+            .AddIngredient(ModContent.ItemType<LightEssence>(), 15)
+            .AddIngredient(ModContent.ItemType<Starsteel>(), 10)
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 }
 public class KaibaPlayer : ModPlayer

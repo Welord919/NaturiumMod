@@ -1,8 +1,6 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
+﻿using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Cards.Fusion;
 using NaturiumMod.Content.Items.Cards.LOB;
-using NaturiumMod.Content.Items.CardSpecific.Accessories;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -29,17 +27,16 @@ namespace NaturiumMod.Content.Items.Accessories
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-                new(ModContent.ItemType<DarkEssence>(), 13),
-                new(ModContent.ItemType<LightEssence>(), 13),
-                new(ModContent.ItemType<WindEssence>(), 13),
-                new(ModContent.ItemType<EarthEssence>(), 13),
-                new(ModContent.ItemType<WaterEssence>(), 13),
-                new(ModContent.ItemType<FireEssence>(), 13),
-            new(ItemID.RedHat, 1)
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<DarkEssence>(), 13)
+                .AddIngredient(ModContent.ItemType<LightEssence>(), 13)
+                .AddIngredient(ModContent.ItemType<WindEssence>(), 13)
+                .AddIngredient(ModContent.ItemType<EarthEssence>(), 13)
+                .AddIngredient(ModContent.ItemType<WaterEssence>(), 13)
+                .AddIngredient(ModContent.ItemType<FireEssence>(), 13)
+                .AddIngredient(ItemID.RedHat, 1)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
     }
 }

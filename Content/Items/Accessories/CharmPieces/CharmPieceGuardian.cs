@@ -38,16 +38,15 @@ public class CharmPieceGuardian : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<CharmBase>(), 1),
-        new(ItemID.EndurancePotion, 5),
-        new(ItemID.RegenerationPotion, 5),
-        new(ItemID.HeartreachPotion, 3),
-        new(ItemID.ObsidianSkinPotion, 3),
-        new(ItemID.Obsidian, 15)
-        ], TileID.TinkerersWorkbench);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<CharmBase>(), 1)
+            .AddIngredient(ItemID.EndurancePotion, 5)
+            .AddIngredient(ItemID.RegenerationPotion, 5)
+            .AddIngredient(ItemID.HeartreachPotion, 3)
+            .AddIngredient(ItemID.ObsidianSkinPotion, 3)
+            .AddIngredient(ItemID.Obsidian, 15)
+            .AddTile(TileID.TinkerersWorkbench)
+            .Register();
     }
 
 }

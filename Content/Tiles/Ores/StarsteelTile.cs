@@ -1,8 +1,8 @@
-﻿using Terraria;
-using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Terraria.ObjectData;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ObjectData;
 
 namespace NaturiumMod.Content.Tiles.Ores;
 

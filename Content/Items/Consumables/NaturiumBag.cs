@@ -1,9 +1,6 @@
 ﻿using NaturiumMod.Content.Items.Materials;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
@@ -108,7 +105,7 @@ namespace NaturiumMod.Content.Items.Consumables
 
 
         public override bool InstancePerEntity => false;
-        
+
         // -----------------------------
         // BOSS TIERS
         // -----------------------------
@@ -160,7 +157,7 @@ namespace NaturiumMod.Content.Items.Consumables
         // -----------------------------
         // LOOT LOGIC
         // -----------------------------
-        
+
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             if (!npc.boss)

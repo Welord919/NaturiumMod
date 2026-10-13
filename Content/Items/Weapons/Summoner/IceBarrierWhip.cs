@@ -43,12 +43,12 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<IceBarrierCore>(), 15);
-            recipe.AddIngredient(ItemID.FrostburnArrow, 25);
-            recipe.AddIngredient(ItemID.Sapphire, 8);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 15)
+                .AddIngredient(ItemID.FrostburnArrow, 25)
+                .AddIngredient(ItemID.Sapphire, 8)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
 
     }

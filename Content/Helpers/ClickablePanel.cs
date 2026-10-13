@@ -6,7 +6,7 @@ namespace NaturiumMod.Content.Helpers;
 
 public class ClickablePanel : UIPanel
 {
-    public event Action<UIMouseEvent, UIElement> OnClick;   
+    public event Action<UIMouseEvent, UIElement> OnClick;
 
     public override void LeftMouseDown(UIMouseEvent evt)
     {

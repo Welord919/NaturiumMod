@@ -28,10 +28,10 @@ namespace NaturiumMod.Content.Items.Armor
 
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<Helshadium>(), 15);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<Helshadium>(), 15)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
     }
 }

@@ -41,7 +41,7 @@ public class ManyGlobalNPC : GlobalNPC
             _ => []
         };
     }
-    
+
     public class NaturesEssenceDrop : GlobalNPC
 
     {

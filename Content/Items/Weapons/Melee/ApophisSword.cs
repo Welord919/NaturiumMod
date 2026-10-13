@@ -1,4 +1,3 @@
-using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Projectiles.Melee;
 using Terraria;
@@ -6,9 +5,10 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Weapons.Melee;
+
 public class ApophisSword : ModItem
 {
-  
+
     public override string Texture => "NaturiumMod/Assets/Items/Weapons/ApophisSword";
 
     public override void SetDefaults()
@@ -16,7 +16,7 @@ public class ApophisSword : ModItem
         Item.width = 40;
         Item.height = 40;
 
-        Item.damage = 16; 
+        Item.damage = 16;
         Item.DamageType = DamageClass.Melee;
         Item.knockBack = 4.5f;
         Item.crit = 4;
@@ -27,7 +27,7 @@ public class ApophisSword : ModItem
         Item.useTurn = true;
 
         Item.autoReuse = true;
-        Item.UseSound = SoundID.Item20; 
+        Item.UseSound = SoundID.Item20;
 
         Item.shoot = ModContent.ProjectileType<ApophisProj>();
         Item.shootSpeed = 8f;
@@ -41,13 +41,12 @@ public class ApophisSword : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ItemID.EnchantedSword, 1),
-            new(ItemID.Amber, 15),
-            new(ItemID.GoldBar, 10)
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.EnchantedSword, 1)
+            .AddIngredient(ItemID.Amber, 15)
+            .AddIngredient(ItemID.GoldBar, 10)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }
 

@@ -1,10 +1,11 @@
-﻿using Terraria;
+﻿using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
 
 namespace NaturiumMod.Content.Items.Accessories
 {
+    // NOT WORKING!!!
     public class VanitySwitch : ModItem
     {
         public override string Texture => "NaturiumMod/Assets/Items/Accessories/VanitySwitch";

@@ -148,7 +148,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
 
             if (t == 220)
             {
-                
+
                 KillAllPieces();
                 SpawnFinalHands(p);
                 beamDelay = 60; // delay in frames (20 = 1/3 second)
@@ -394,7 +394,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
                 p.Center,
                 Vector2.Zero,
                 ModContent.ProjectileType<ExodiaBlast>(),
-                300,
+                450,
                 0.3f,
                 p.whoAmI,
                 -MathHelper.PiOver2
@@ -405,7 +405,7 @@ namespace NaturiumMod.Content.Items.Cards.LOB.SuperRares
                 p.Center,
                 Vector2.Zero,
                 ModContent.ProjectileType<ExodiaBlast>(),
-                300,
+                450,
                 0.3f,
                 p.whoAmI,
                 MathHelper.PiOver2

@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
@@ -38,20 +38,18 @@ public class BarkionsBlaster : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 25),
-            new(ItemID.IllegalGunParts, 1),
-            new(ItemID.Musket, 1)
-        ], TileID.Anvils);
-        recipe.Register();
-        Recipe recipe2 = CreateRecipe();
-        recipe2 = RecipeHelper.GetNewRecipe(recipe2, [
-            new(ModContent.ItemType<NaturiumBar>(), 25),
-            new(ItemID.IllegalGunParts, 1),
-            new(ItemID.TheUndertaker, 1)
-        ], TileID.Anvils);
-        recipe2.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
+            .AddIngredient(ItemID.IllegalGunParts, 1)
+            .AddIngredient(ItemID.Musket, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
 
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
+            .AddIngredient(ItemID.IllegalGunParts, 1)
+            .AddIngredient(ItemID.TheUndertaker, 1)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

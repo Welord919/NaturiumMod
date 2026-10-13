@@ -92,6 +92,14 @@ Mods: {
 			GoddessBarrageController.DisplayName: Goddess Barrage Controller
 			ApophisEyeMinion.DisplayName: Apophis Eye Minion
 			ApophisObeliskSentry.DisplayName: Apophis Obelisk Sentry
+			MagiciansRodProj.DisplayName: Magicians Rod Proj
+			BEWDCrystalBeam.DisplayName: B E W D Crystal Beam
+			SummonedSkullLightning.DisplayName: Summoned Skull Lightning
+			BlackSkullDragonFireBurst.DisplayName: Black Skull Dragon Fire Burst
+			BlackSkullDragonLightning.DisplayName: Black Skull Dragon Lightning
+			ArchfiendLightning.DisplayName: Archfiend Lightning
+			JasonsSpearProjectile.DisplayName: Jasons Spear Projectile
+			SlashersMacheteChargeProjectile.DisplayName: Slashers Machete Charge Projectile
 		}
 
 		NPCs: {
@@ -352,7 +360,7 @@ Mods: {
 			}
 
 			PlatformCreator: {
-				DisplayName: Platform Creator
+				DisplayName: Platform Creator Alpha
 				Tooltip:
 					'''
 					Creates 25 platforms at the players cursor 
@@ -361,7 +369,7 @@ Mods: {
 			}
 
 			PlatformCreator2: {
-				DisplayName: Platform Creator +1
+				DisplayName: Platform Creator Beta
 				Tooltip:
 					'''
 					Creates 50 platforms at the players cursor 
@@ -370,7 +378,7 @@ Mods: {
 			}
 
 			PlatformCreator3: {
-				DisplayName: Platform Creator +2
+				DisplayName: Platform Creator Gamma
 				Tooltip:
 					'''
 					Creates 100 platforms at the players cursor 
@@ -379,7 +387,7 @@ Mods: {
 			}
 
 			PlatformCreator4: {
-				DisplayName: Platform Creator +3
+				DisplayName: Platform Creator Delta
 				Tooltip:
 					'''
 					Creates 200 platforms at the players cursor 
@@ -388,11 +396,11 @@ Mods: {
 			}
 
 			PlatformCreatorFinal: {
-				DisplayName: Platform Creator Final
+				DisplayName: Platform Creator Omega
 				Tooltip:
 					'''
-					Right click to enter a menu to choose 25-400 platforms
-					Change from Safe or Replace by clicking the center
+					Right click to enter a circle menu to choose desired number of platforms depicted on each slice
+					Change from Safe or Replace by clicking the center circle
 					'''
 			}
 
@@ -673,7 +681,7 @@ Mods: {
 			}
 
 			BEWD: {
-				DisplayName: Blue Eyes White Dragon
+				DisplayName: Blue-Eyes White Dragon
 				Tooltip:
 					'''
 					Dragon, Light
@@ -826,9 +834,10 @@ Mods: {
 			}
 
 			REBD: {
-				DisplayName: Red Eyes Black Dragon
+				DisplayName: Red-Eyes Black Dragon
 				Tooltip:
 					'''
+					Dragon, Dark
 					Charges: 3
 					Shoots out 3 flame orbs that fly towards the cusror and expolde when they reach end of lifespawn that do increased damage
 					'A ferocious dragon with a deadly attack.'
@@ -850,7 +859,7 @@ Mods: {
 				Tooltip:
 					'''
 					Spellcaster, Fire
-					Gain the Fire Damage Buff, which buffs all forms of fire damage by 5%
+					Gain the Fire Damage Buff, which buffs all forms of fire damage by 10%
 					'This Spellcaster attacks enemies with fire-related spells such as "Sea of Flames" and "Wall of Fire"'
 					'''
 			}
@@ -879,7 +888,7 @@ Mods: {
 			DarkfireDragon: {
 				Tooltip:
 					'''
-					Dragon, Fire, Fusion
+					Dragon, Dark/Fire, Fusion
 					Create a large firey orb that shoots out projectiles and summons a huge dragon the devastates enemies that stand in its path
 					'Those two creatures created this!?'
 					'''
@@ -1182,7 +1191,7 @@ Mods: {
 				DisplayName: Red Eyes Black Dragon Ring
 				Tooltip:
 					'''
-					Increases Fire damage by 5%
+					Increases Fire damage by 10%
 					Increases Red Eyes Black Dragon's damage by 15%
 					Reduces Summoning Sickness for Red Eyes Black Dragon by 5% per kill (No Max)
 					Reduces Summoning Sickness of all Cards by the 3% per kill (Max 50%)
@@ -1193,8 +1202,8 @@ Mods: {
 				DisplayName: Red Eyes Black Dragon Fang
 				Tooltip:
 					'''
-					Increases Fire damage by 3%
-					Increases Red Eyes Black Dragon's damage by 15%
+					Increases Fire damage by 5%
+					Increases Red Eyes Black Dragon's damage by 25%
 					Reduces Summoning Sickness for Red Eyes Black Dragon by 5% per kill (No Max)
 					'''
 			}
@@ -1538,7 +1547,7 @@ Mods: {
 			IceBarrierMedallion: {
 				Tooltip:
 					'''
-					Increases Ice damage by 5%
+					Increases Ice damage by 15%
 					Minions and Sentries apply the Frostburn debuff
 					Displays number of minions you can have.
 					'''
@@ -1547,7 +1556,7 @@ Mods: {
 
 			IceBarrierIcon: {
 				DisplayName: Ice Barrier Icon
-				Tooltip: Increases Ice damage by 5%
+				Tooltip: Increases Ice damage by 10%
 			}
 
 			RedBeads: {
@@ -1651,8 +1660,12 @@ Mods: {
 			}
 
 			TrueMagiciansRod: {
-				Tooltip: ""
-				DisplayName: True Magicians Rod
+				DisplayName: True Dark Magician's Rod
+				Tooltip:
+					'''
+					Fire a burst of 3 magic orbs that get stronger, but lose pierce, the longer it is charged for
+					'Does the same damage as the card!'
+					'''
 			}
 
 			DuelistHat: {
@@ -1667,30 +1680,35 @@ Mods: {
 
 			VenomRing: {
 				DisplayName: Venom Ring
-				Tooltip: Apply Venom debuff to enemies on hit with Melee
+				Tooltip:
+					'''
+					Applies 1 Venom stack on hit with Melee attacks, up to 10 stacks.
+					Each Venom stack increases damage taken by 1%.
+					'''
 			}
 
 			VenomFusionDragonRing: {
+				DisplayName: Venom Fusion Dragon Ring
 				Tooltip:
 					'''
-					Applies Venom on hit while in Venom Mode (swap by right‑clicking in inventory).  
-					Each hit adds a Predator Counter (up to 10), increasing damage on that target by 3% per stack.  
-					Increases placement range by 2. 
-					Increased movement speed and acceleration.  
-					+5% Card damage +10% Fusion Card damage.
+					Applies 1 Venom stack on hit with Melee attacks or Cards, up to 15 stacks.
+					Each Venom stack increases damage taken by 2%.
+					Increases placement range by 2.
+					Increased movement speed and acceleration.
+					Inherits Fusionist Ring effects.
 					'''
-				DisplayName: Venom Fusion Dragon Ring
 			}
 
 			GreedyVenomFusionDragonRing: {
 				DisplayName: Greedy Venom Fusion Dragon Ring
 				Tooltip:
 					'''
-					Applies Venom on hit while in Venom Mode (swap by right-clicking in inventory), now with extra modes.  
-					Each hit adds a Predator Counter (up to 10), increasing damage on that target by 5% per stack.  
+					Applies 1 Venom stack on hit with any damage type, up to 20 stacks.
+					Each Venom stack increases damage taken by 3%.
 					Increases placement range by 3.
-					Increased movement speed and acceleration.  
-					+5% Card damage, +10% Fusion Card damage, +5% luck, and 20% shop discount.  
+					Increased movement speed and acceleration.
+					Inherits Fusionist Ring effects.
+					Allows purchases at a discount and increases luck.
 					Enemies drop more coins.
 					'''
 			}
@@ -1819,10 +1837,10 @@ Mods: {
 				Tooltip:
 					'''
 					+25% ranged damage, +15% ranged crit, and +5% extra crit at night.
-					Grants scope zoom and reduces aggro.
 					+10% arrow damage and Molten Quiver effects.
 					20% chance not to consume ammo plus extra ammo conservation.
-					Slightly increased movement speed.
+					Slightly increased movement speed and reduces aggro.
+					Grants toggle between scope zoom and all weapon scope zoom.
 					Increases the attack of Apollousa, Bow of the Goddess.
 					'''
 			}
@@ -1903,9 +1921,9 @@ Mods: {
 					Improves mana, life regen, defense, and mining speed.
 					Grants Werewolf and Merfolk forms when appropriate.
 					Provides auto-paint, extended placement range, and faster building.
-					Enables scope zoom with right-click toggle.
+					Grants toggle between scope zoom and all weapon scope zoom.
 					Activates all special weapon synergies.
-					Discovers more info statistics
+					Discovers more info statistics.
 					'''
 			}
 
@@ -1924,7 +1942,7 @@ Mods: {
 			}
 
 			DragonScale: {
-				Tooltip: ""
+				Tooltip: A scale extracted from the creatures trapped in the cards
 				DisplayName: Dragon Scale
 			}
 
@@ -1940,12 +1958,11 @@ Mods: {
 
 			ShardofGreed: {
 				DisplayName: Shard of Greed
-				Tooltip: Spell
-			}
-
-			BorrelRocketLauncher: {
-				DisplayName: Borrel Rocket Launcher
-				Tooltip: Shoots rockets!
+				Tooltip:
+					'''
+					Spell
+					Create 1 card pack with a better chance of getting a high rarity pack compared to Pot of Greed.
+					'''
 			}
 
 			Helshadium: {
@@ -1977,7 +1994,7 @@ Mods: {
 				DisplayName: The Shard of Greed
 				Tooltip:
 					'''
-					Increases your card pack drop chance by 7%
+					Increases your card pack drop chance by 10%
 					Increases your luck and coin luck by 5%
 					'''
 			}
@@ -2010,6 +2027,251 @@ Mods: {
 					Grants immunity to fire blocks
 					'''
 			}
+
+			MelodyAwakeningDragon: {
+				DisplayName: The Melody of Awakening Dragon
+				Tooltip: Increases Dragon card damage and cast speed by 25% for 1 minute.
+			}
+
+			DMCircle: {
+				DisplayName: Dark Magic Circle
+				Tooltip:
+					'''
+					Increases Dark Magician's damage by 15%.
+					Increases Magic and Card damage by 10%.
+					Increases Dark Magic projectiles' pierce by 1.
+					'''
+			}
+
+			TournamentPack1: {
+				DisplayName: Tournament Pack 1
+				Tooltip: A pack that contains high rarity cards, but is only obtainable through boss battles.
+			}
+
+			TournamentPack2: {
+				Tooltip: A pack that contains high rarity cards, but is only obtainable through boss battles, version 2!
+				DisplayName: Tournament Pack 2
+			}
+
+			TournamentPack3: {
+				Tooltip: A pack that contains high rarity cards, but is only obtainable through boss battles, version 3!
+				DisplayName: Tournament Pack 3
+			}
+
+			AxeRaider: {
+				DisplayName: Axe Raider
+				Tooltip:
+					'''
+					Earth, Warrior
+					Increases Melee damage and attack speed by 10%.
+					'''
+			}
+
+			BeanSoldier: {
+				DisplayName: Bean Soldier
+				Tooltip:
+					'''
+					Earth, Plant
+					Increases defense by 3 and knockback resistance by 25%.
+					'''
+			}
+
+			BlueMedicine: {
+				DisplayName: Blue Medicine
+				Tooltip:
+					'''
+					Spell
+					Restores 100 health and 100 mana.
+					'''
+			}
+
+			HerculesB: {
+				DisplayName: Hercules B
+				Tooltip:
+					'''
+					Earth, Insect
+					Increases defense by 5 and damage by 7%.
+					'''
+			}
+
+			KawagarHercules: {
+				DisplayName: Kawagar Hercules
+				Tooltip:
+					'''
+					Earth, Insect
+					Increases defense by 7, damage by 10%, and crit chance by 15%.
+					'''
+			}
+
+			Kuwagata: {
+				DisplayName: Kuwagata
+				Tooltip:
+					'''
+					Earth, Insect
+					10% increased crit chance.
+					'''
+			}
+
+			MechanicalChaser: {
+				DisplayName: Mechanical Chaser
+				Tooltip:
+					'''
+					Earth, Machine
+					All attacks will do 5 more damage.
+					'''
+			}
+
+			SkyDragon: {
+				DisplayName: Sky Dragon
+				Tooltip:
+					'''
+					Wind, Dragon
+					Increases jump height, gain a cloud in a bottle jump, and gain thorns.
+					'''
+			}
+
+			SoulofthePure: {
+				DisplayName: Soul of the Pure
+				Tooltip:
+					'''
+					Spell
+					Heal for 200 health.
+					'''
+			}
+
+			SummonedSkull: {
+				DisplayName: Summoned Skull
+				Tooltip:
+					'''
+					Dark, Fiend
+					10 Charges
+					Rain down lighting bolts where the player points that pierce through enemies and has increased damage on the cursor position.
+					When killing enemies, have a 25% chance to gain Archfiend I that increases Magin & Card damage by 10%, up to Archfiend V. Each tier will decay after 5 seconds.
+					Gain an empowered state	once reaching tier 5 for 15 seconds that increases Summoned Skull's damage by 50% and has a small chance of confusing enemies for 3 seconds.
+					'''
+			}
+
+			MorphingJar: {
+				DisplayName: Morphing Jar
+				Tooltip:
+					'''
+					Rock, Earth
+					Create 5 LOB Packs, creating commons will hurt the user
+					'''
+			}
+
+			SummonedSkullPainting: {
+				Tooltip: Player gets Archfiend I while near the painting.
+				DisplayName: Summoned Skull Painting
+			}
+
+			BlackSkullDragon: {
+				DisplayName: Black Skull Dragon
+				Tooltip:
+					'''
+					Dark/Fire, Dragon
+					10 Charges
+					Rain down firey lighting bolts where the player points that pierce through enemies and has increased damage on the cursor position.
+					When firing, 2 other firey lighting bolts will spawn and auto target enemies while near the player.
+					After killing an enemy, have a 25% chance to gain Archfiend I that increases Magin & Card damage by 10%, up to Archfiend V. Each tier will decay after 10 seconds.
+					Gain an empowered state once reaching tier 5 for 15 seconds that increases Black Skull Dragon's damage by 50% and has a small chance of confusing enemies for 3 seconds.
+					Gain another 2 auto-targeting firey lighting bolts while in the empowered state.
+					'''
+			}
+
+			SSNecronomicon: {
+				DisplayName: Summoned Skull Necronomicon
+				Tooltip:
+					'''
+					Rain down lighting bolts where the player points that pierce through enemies and has increased damage on the cursor position.
+					When killing enemies, have a 25% chance to gain Archfiend I that increases Magin & Card damage by 10%, up to Archfiend V. Each tier will decay after 5 seconds.
+					Gain an empowered state	once reaching tier 5 for 15 seconds that increases the weapon's damage by 50% and has a small chance of confusing enemies for 3 seconds.
+					'''
+			}
+
+			BlackSkullDragonBook: {
+				Tooltip:
+					'''
+					Rain down firey lighting bolts where the player points that pierce through enemies and has increased damage on the cursor position.
+					When firing, 2 other firey lighting bolts will spawn and auto target enemies while near the player.
+					After killing an enemy, have a 25% chance to gain Archfiend I that increases Magin & Card damage by 10%, up to Archfiend V. Each tier will decay after 10 seconds.
+					Gain an empowered state once reaching tier 5 for 15 seconds that increases the weapon's damage by 50% and has a small chance of confusing enemies for 3 seconds.
+					Gain another 2 auto-targeting firey lighting bolts while in the empowered state.
+					'''
+				DisplayName: Black Skull Dragon Book
+			}
+
+			TheBinder: {
+				DisplayName: The Binder
+				Tooltip:
+					'''
+					Use or right click to open the binder and view all the cards you have stored.
+					Shift + right clicking cards in your inventory allows you to store cards quickly while the binder is open.
+					Auto-store automatically places cards opened from card packs into the binder, and can be toggled on or off.
+					'''
+			}
+
+			StarterBag: {
+				Tooltip: Gives the player a few packs of cards and items to skip a bit of the early game grinding.
+				DisplayName: Starter Bag
+			}
+
+			RokketRecharger: {
+				DisplayName: Rokket Recharger
+				Tooltip: Increases ranged attack speed and Borrel/Rokket damage while also increasing their attack speed even more.
+			}
+
+			BorrelRokketLauncher: {
+				DisplayName: Borrel Rokket Launcher
+				Tooltip: Shoots Rokkets!
+			}
+
+			RettimeReviver: {
+				DisplayName: Ret-time Reviver Emit-ter
+				Tooltip:
+					'''
+					Dark, Fairy
+					Permanently reduces your respawn time by 5 seconds.
+					'''
+			}
+
+			ReturnZombie: {
+				DisplayName: Return Zombie
+				Tooltip:
+					'''
+					Dark, Zombie
+					Returns you to the location of your last death
+					Grants 5 seconds of invulnerability, but your life is fixed at 50 and you cannot heal during this time.
+					'''
+			}
+
+			Drillago: {
+				DisplayName: Drillago
+				Tooltip:
+					'''
+					Dark, Machine
+					Increases mining speed by 25% and attack speed by 10% for 4 minutes.
+					'''
+			}
+
+			MineMole: {
+				DisplayName: Mine Mole
+				Tooltip:
+					'''
+					Earth, Beast
+					Increases mining speed by 20% for 2 minutes.
+					'''
+			}
+
+			SkyScout: {
+				DisplayName: Sky Scout
+				Tooltip: Permanently unlocks a dedicated equipment slot for wings.
+			}
+
+			SpeedWarrior: {
+				Tooltip: ""
+				DisplayName: Speed Warrior
+			}
 		}
 
 		Buffs: {
@@ -2030,7 +2292,7 @@ Mods: {
 
 			SmithsBuff: {
 				DisplayName: Smith's Buff
-				Description: Includes almost every buff in the game
+				Description: Includes almost every vanilla accessory buff in the game
 			}
 
 			AntiGravDebuff: {
@@ -2149,23 +2411,103 @@ Mods: {
 			}
 
 			StopDefenseBuff: {
-				Description: Mods.NaturiumMod.Buffs.StopDefenseBuff.Description
+				Description: Increased Armor Penetration by 8
 				DisplayName: Stop Defense Buff
 			}
 
 			ApophisDominionBuff: {
-				Description: Mods.NaturiumMod.Buffs.ApophisDominionBuff.Description
+				Description: Lets you kill evil doers with the power of Apophis
 				DisplayName: Apophis Dominion Buff
 			}
 
 			ApophisEyeBuff: {
-				Description: Mods.NaturiumMod.Buffs.ApophisEyeBuff.Description
+				Description: Lets you kill evil doers with the power of Apophis
 				DisplayName: Apophis Eye Buff
 			}
 
 			AnubisJudgeBuff: {
-				Description: Mods.NaturiumMod.Buffs.AnubisJudgeBuff.Description
+				Description: Lets you kill evil doers with the power of Apophis
 				DisplayName: Anubis Judge Buff
+			}
+
+			MelodyAwakeningDragonBuff: {
+				DisplayName: Melody of Awakening Dragon Buff
+				Description: Increases Dragon card damage and attack speed by 25%
+			}
+
+			AxeRaiderBuff: {
+				DisplayName: Axe Raider Buff
+				Description: Increases Melee damage and attack speed by 10%
+			}
+
+			BeanSoldierBuff: {
+				DisplayName: Bean Soldier Buff
+				Description: Increases defense by 3 and knockback resistance by 25%
+			}
+
+			HerculesBuff: {
+				DisplayName: Hercules Buff
+				Description: Increases defense and damage.
+			}
+
+			KawagarHerculesBuff: {
+				DisplayName: Kawagar Hercules Buff
+				Description: Increases defense, damage, and crit chance.
+			}
+
+			KuwagataBuff: {
+				DisplayName: Kuwagata Buff
+				Description: 10% increased crit chance.
+			}
+
+			MechanicalChaserBuff: {
+				DisplayName: Mechanical Chaser Buff
+				Description: All attacks do 5 more damage.
+			}
+
+			SkyDragonBuff: {
+				DisplayName: Sky Dragon Buff
+				Description: Increases jump hight, gives a double jump as well as thorns.
+			}
+
+			SummonedSkullBuff1: {
+				DisplayName: Archfiend I
+				Description: +10% Magic damage and Card damage.
+			}
+
+			SummonedSkullBuff2: {
+				DisplayName: Archfiend II
+				Description: +20% Magic damage and Card damage.
+			}
+
+			SummonedSkullBuff3: {
+				DisplayName: Archfiend III
+				Description: +30% Magic damage and Card damage.
+			}
+
+			SummonedSkullBuff4: {
+				DisplayName: Archfiend IV
+				Description: +40% Magic damage and Card damage.
+			}
+
+			SummonedSkullBuff5: {
+				DisplayName: Archfiend V
+				Description: +50% Magic damage and Card damage, boots Summoned Skull's attack power.
+			}
+
+			ReturnZombieBuff: {
+				DisplayName: Return Zombie Buff
+				Description: Invulnerable, but your life is fixed at 50 and you cannot heal.
+			}
+
+			MineMoleBuff: {
+				Description: Increases mining speed by 20%.
+				DisplayName: Mine Mole Buff
+			}
+
+			DrillagoBuff: {
+				Description: Increases mining speed by 25% and attack speed by 10%.
+				DisplayName: Drillago Buff
 			}
 		}
 
@@ -2184,7 +2526,8 @@ Mods: {
 
 			NatSlimeStatueTile.MapEntry: Naturium Slime Statue
 			PlaguespreaderBannerTile.MapEntry: Plaguespreader Banner
-			FusionAltarTile.MapEntry: Fusion Altar Tile
+			FusionAltarTile.MapEntry: Fusion Altar
+			SummonedSkullPaintingTile.MapEntry: Summoned Skull Painting
 		}
 
 		Configs: {
@@ -2193,12 +2536,22 @@ Mods: {
 
 				Structures: {
 					Label: Custom Structures
-					Tooltip: If disabled, all custom Naturium mod structures will not generate when making a new world.
+					Tooltip: If disabled, all custom Naturium Mod structures will not generate when making a new world.
 				}
 
-				CardDrops: {
-					Label: Card Drops
-					Tooltip: If diasbled, no card packs will drop from enemies.
+				Summons: {
+					Label: Summons Display
+					Tooltip: If diasbled, removes the display of summons and sentries on the player from items that display them.
+				}
+
+				StarterBag: {
+					Tooltip: If disabled, the starter bag will not be given to new players.
+					Label: Starter Bag
+				}
+
+				InstantRespawn: {
+					Label: Instant Respawn
+					Tooltip: If enabled, players will instantly respawn after death, instead of waiting for the respawn timer to finish.
 				}
 			}
 		}
@@ -2216,6 +2569,7 @@ Mods: {
 			MillenniumScarabInfo_CardKills.DisplayName: Millennium Scarab Info_ Card Kills
 			MillenniumScarabInfo_CardBoost.DisplayName: Millennium Scarab Info_ Card Boost
 			MillenniumScarabInfo_Minions.DisplayName: Millennium Scarab Info_ Minions
+			MillenniumScarabInfo_CardChances.DisplayName: Millennium Scarab Info_ Card Chances
 		}
 	}
 }

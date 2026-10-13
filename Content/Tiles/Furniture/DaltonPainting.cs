@@ -1,8 +1,8 @@
+using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
 
 namespace NaturiumMod.Content.Tiles.Furniture;
 
@@ -36,8 +36,9 @@ internal class DaltonPainting : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ItemID.SpookyWood, 69)], TileID.WorkBenches);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ItemID.SpookyWood, 69)
+            .AddTile(TileID.WorkBenches)
+            .Register();
     }
 }

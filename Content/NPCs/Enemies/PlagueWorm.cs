@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 namespace NaturiumMod.Content.NPCs.Enemies
 {
     // These three class showcase usage of the WormHead, WormBody and WormTail classes from Worm.cs
-    
+
     internal class PlagueWormHead : WormHead
     {
         public override string Texture => "NaturiumMod/Assets/NPCs/ExampleWormHead";

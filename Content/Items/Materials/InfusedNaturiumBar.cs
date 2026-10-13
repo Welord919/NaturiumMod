@@ -1,9 +1,9 @@
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-using Terraria.GameContent.Creative;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Tiles.Ores;
+using Terraria;
+using Terraria.GameContent.Creative;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Materials;
 
@@ -35,11 +35,10 @@ public class InfusedNaturiumBar : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 3),
-            new(ModContent.ItemType<NaturesEssence>(), 2),
-        ], TileID.MythrilAnvil);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 3)
+            .AddIngredient(ModContent.ItemType<NaturesEssence>(), 2)
+            .AddTile(TileID.MythrilAnvil)
+            .Register();
     }
 }

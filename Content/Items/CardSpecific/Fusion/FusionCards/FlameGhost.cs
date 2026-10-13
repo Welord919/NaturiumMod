@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
@@ -12,7 +7,8 @@ namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
     public class FlameGhost : BaseCardFusion
     {
         public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/FlameGhost";
-
+        public override string CardSubtype => "Zombie";
+        public override IEnumerable<string> CardAttributes => new[] { "Dark", "Fire" };
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -40,7 +36,7 @@ namespace NaturiumMod.Content.Items.Cards.Fusion.FusionCards
             player.lavaImmune = true;
             player.ignoreWater = false;
             player.accFlipper = true;
-            player.gills = true;     
+            player.gills = true;
 
             // Smooth movement in lava
             if (player.lavaWet)

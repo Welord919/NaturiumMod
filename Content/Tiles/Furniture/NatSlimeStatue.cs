@@ -20,10 +20,9 @@ public class NatSlimeStatue : ModItem
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe(1);
-        recipe = RecipeHelper.GetNewRecipe(recipe, [
-            new(ModContent.ItemType<NaturiumBar>(), 50),
-        ], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe(1)
+            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 50)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

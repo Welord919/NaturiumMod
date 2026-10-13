@@ -1,12 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Items.Weapons.Magic;
+using NaturiumMod.Content.Tiles.Furniture;
 using Terraria;
 using Terraria.Enums;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Tiles.Furniture;
-using NaturiumMod.Content.Items.Weapons.Magic;
 
 namespace NaturiumMod.Content.NPCs.Enemies
 {

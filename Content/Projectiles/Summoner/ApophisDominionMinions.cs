@@ -7,7 +7,6 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.Projectiles.Melee.ApophisProj;
 
 namespace NaturiumMod.Content.Projectiles.Summoner
 {

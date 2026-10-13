@@ -1,14 +1,9 @@
-﻿using NaturiumMod.Content.Helpers;
-using Terraria;
-using Terraria.ID;
-using Terraria.ModLoader;
-
-namespace NaturiumMod.Content.Items.Cards.LOB.Commons;
+﻿namespace NaturiumMod.Content.Items.Cards.LOB.Commons;
 
 
 public class SkullServant : NoEffectCommon
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/SkullServant"; 
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/SkullServant";
     public override string CardSubtype => "Zombie";
     public override string CardAttribute => "Dark";
 }
@@ -21,7 +16,7 @@ public class Armaill : NoEffectCommon
 
 public class DarkworldThorns : NoEffectCommon
 {
-public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/DarkworldThorns";
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/DarkworldThorns";
     public override string CardSubtype => "Plant";
     public override string CardAttribute => "Dark";
 }
@@ -47,7 +42,7 @@ public class MonsterEgg : NoEffectCommon
 }
 public class MWarrior1 : NoEffectCommon
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/MWarrior1"; 
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/MWarrior1";
     public override string CardSubtype => "Warrior";
     public override string CardAttribute => "Earth";
 
@@ -70,7 +65,7 @@ public class MysticalSheep2 : NoEffectCommon
 }
 
 public class OneEyedSD : NoEffectCommon
-    {
+{
     public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/OneEyedSD";
     public override string CardSubtype => "Dragon";
     public override string CardAttribute => "Wind";
@@ -78,7 +73,7 @@ public class OneEyedSD : NoEffectCommon
 }
 
 public class SteelOgre : NoEffectCommon
-    {
+{
     public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/SteelOgre";
     public override string CardSubtype => "Machine";
     public override string CardAttribute => "Earth";

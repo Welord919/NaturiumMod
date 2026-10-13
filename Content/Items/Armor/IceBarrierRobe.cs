@@ -27,12 +27,12 @@ namespace NaturiumMod.Content.Items.Armor
         }
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe.AddIngredient(ModContent.ItemType<IceBarrierCore>(), 12);
-            recipe.AddIngredient(ItemID.FlinxFur, 10);
-            recipe.AddIngredient(ItemID.Sapphire, 3);
-            recipe.AddTile(TileID.Anvils);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 12)
+                .AddIngredient(ItemID.FlinxFur, 10)
+                .AddIngredient(ItemID.Sapphire, 3)
+                .AddTile(TileID.Anvils)
+                .Register();
         }
 
     }

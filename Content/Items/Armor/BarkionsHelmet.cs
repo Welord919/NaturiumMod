@@ -1,9 +1,8 @@
-using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
 
 namespace NaturiumMod.Content.Items.Armor;
 
@@ -30,13 +29,14 @@ public class BarkionsHelmet : ModItem
 
     public override void UpdateArmorSet(Player player)
     {
-        
+
     }
 
     public override void AddRecipes()
     {
-        Recipe recipe = CreateRecipe();
-        recipe = RecipeHelper.GetNewRecipe(recipe, [new(ModContent.ItemType<BarkionsBark>(), 75)], TileID.Anvils);
-        recipe.Register();
+        CreateRecipe()
+            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 75)
+            .AddTile(TileID.Anvils)
+            .Register();
     }
 }

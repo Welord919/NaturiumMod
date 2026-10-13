@@ -10,7 +10,8 @@ namespace NaturiumMod.Content.Items.Accessories
     [AutoloadEquip(EquipType.Neck)]
     public class IceBarrierMedallion : ModItem
     {
-        public override string Texture => "NaturiumMod/Assets/Items/IceBarrier/IceBarrierMedallion";
+        public override string Texture =>
+            "NaturiumMod/Assets/Items/IceBarrier/IceBarrierMedallion";
 
         public override void SetDefaults()
         {
@@ -23,28 +24,32 @@ namespace NaturiumMod.Content.Items.Accessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            player.GetModPlayer<IceDamagePlayer>().iceMedallionActive = true;
+            player.GetModPlayer<IceDamagePlayer>().IceWeaponDamage *= 1.15f;
             player.GetModPlayer<FrostburnMinionPlayer>().frostburnMinions = true;
             player.GetModPlayer<MinionInfoPlayer>().minionDisplayEquipped = true;
         }
+
         public override void AddRecipes()
         {
-            Recipe recipe = CreateRecipe();
-            recipe = RecipeHelper.GetNewRecipe(recipe, [
-        new(ModContent.ItemType<RedBeads>(), 1),
-        new(ModContent.ItemType<IceBarrierIcon>(), 1),
-        new(ModContent.ItemType<WaterEssence>(), 10),
-        new(ModContent.ItemType<IceBarrierCore>(), 50)
-            ], TileID.TinkerersWorkbench);
-            recipe.Register();
+            CreateRecipe()
+                .AddIngredient(ModContent.ItemType<RedBeads>(), 1)
+                .AddIngredient(ModContent.ItemType<IceBarrierIcon>(), 1)
+                .AddIngredient(ModContent.ItemType<WaterEssence>(), 10)
+                .AddIngredient(ModContent.ItemType<IceBarrierCore>(), 50)
+                .AddTile(TileID.TinkerersWorkbench)
+                .Register();
         }
-        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
+
+        public override bool CanAccessoryBeEquippedWith(
+            Item equippedItem,
+            Item incomingItem,
+            Player player)
         {
             int ice = ModContent.ItemType<IceBarrierIcon>();
             int beads = ModContent.ItemType<RedBeads>();
 
-            return incomingItem.type != ice && incomingItem.type != beads;
+            return incomingItem.type != ice &&
+                   incomingItem.type != beads;
         }
     }
-
 }
