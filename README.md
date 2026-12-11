@@ -1,6 +1,8 @@
 Naturium
 Naturium is a Terraria content mod built with tModLoader. It expands the game with hundreds of items, new materials and crafting paths, themed equipment, world-generation structures, quality-of-life tools, and a Yu-Gi-Oh!-inspired card system.
 
+> \*\*For players:\*\* This is the source-code repository. For the full mod description, screenshots, release information, and player-facing instructions, visit the \[Steam Workshop page](https://steamcommunity.com/sharedfiles/filedetails/?id=3391432347).
+> 
 The mod's progression uses custom materials such as Barkion's Bark, Naturium Bars, and Millennium Pieces, alongside Terraria materials and themed item systems. Naturium includes content for different stages of the game, with much of its equipment and crafting progression centered around its custom materials and Archetype system.
 
 For the complete player-facing description, screenshots, and installation information, see the Naturium Mod Steam Workshop listing.
