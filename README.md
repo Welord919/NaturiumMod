@@ -1,34 +1,58 @@
-Craft Everything
-Ever wanted an item in Terraria but hated grinding for hours to get it from a random enemy? Craft Everything aims to change that!
+Naturium
+Naturium is a Terraria content mod built with tModLoader. It expands the game with hundreds of items, new materials and crafting paths, themed equipment, world-generation structures, quality-of-life tools, and a Yu-Gi-Oh!-inspired card system.
 
-Almost every item you can think of now has a crafting recipe! From rare weapons and powerful accessories to NPC-exclusive items, vanity sets, pets, tools, furniture, and more.
+The mod's progression uses custom materials such as Barkion's Bark, Naturium Bars, and Millennium Pieces, alongside Terraria materials and themed item systems. Naturium includes content for different stages of the game, with much of its equipment and crafting progression centered around its custom materials and Archetype system.
 
-This is like the extra recipe mods you know and love, but with the number of items given recipes blown out of the water!
+For the complete player-facing description, screenshots, and installation information, see the Naturium Mod Steam Workshop listing.
 Features
-- Weapons: Craft many boss, dungeon, event, and enemy weapons with progression-appropriate materials.
-- Accessories: Craft basically every accessory without needing to find a certain enemy.
-- Tools & Equipment: Craft exploration tools, hooks, special buckets, and other useful equipment.
-- NPC Items: Get access to NPC shop items, exclusive drops, and clothing sets through crafting.
-- Consumables: Craft bombs, dynamite, ammunition, event items, and many others!
-- Portable Stations: Use the Altar Icon for Demon/Crimson Altar recipes or the Crafting Crystal for all tile-based crafting stations while the item is carried or equipped.
-- Custom Items: Includes the Altar Icon, Crafting Crystal, and Ore-Reclamation items.
-- Ore and Bar Transmutation: Convert ores and bars through progression tiers. Luminite conversions unlock after Moon Lord.
-Recipes use vanilla Terraria items, with ingredient costs designed to keep rarer and more powerful items appropriately challenging to craft. This is not the final release version, so balancing may continue to change.
+New Items and Crafting Progression
+- Hundreds of new items across multiple stages of the game.
+- New materials and crafting paths, including Barkion's Bark, Naturium Bars, and Millennium Pieces.
+- Custom equipment and recipes that build on Terraria's existing progression.
+- Expanded multi-item crafting trees that combine high-tier Terraria items with custom late-game accessories and gear.
+Archetype System
+The Archetype system classifies weapons and armor by their names and themes. Equipping the matching Medallion grants bonuses to items belonging to that Archetype. Medallions can be obtained and upgraded as the player progresses.
+Yu-Gi-Oh!-Inspired Card System
+Naturium includes a card system featuring card packs, card damage, Fusion crafting, and PSA grading. Some cards can become collectible graded items, while Fusion crafting provides another way to create cards.
+World-Generation Structures
+New structures can appear throughout the world and contain unique loot, including useful early-game resources and equipment.
+Quality-of-Life Content
+- Platform Creators and other utility items.
+- Charm-based buff systems and items that provide ongoing potion-style benefits.
+- A Mysterious Grandpa NPC with quests, progression, and a card-focused shop.
+Notable Crafting Trees
+The expanded crafting-tree update adds multi-item recipes that combine high-tier Terraria equipment with Naturium's custom accessories and gear. Examples include:
+- Utopic Helm
+- Wicked Wind Wings
+- Greedy Venom Fusion Dragon Ring
+These are examples of the larger crafting-tree system; consult the in-game recipes and the Steam Workshop description for the complete player-facing details.
+Requirements and Compatibility
+- Terraria and tModLoader are required to play the mod.
+- StructureHelper is a required mod reference for this project.
+- Thorium Mod is declared as an optional/weak reference. Naturium is configured to load after Thorium when Thorium is present.
+Other compatibility can depend on the versions of Naturium, tModLoader, and the other installed mods.
+Using This Repository
+This repository contains the Naturium mod's source project and development assets. It is intended for source review and development; players looking for the released mod should use the Steam Workshop version.
 
-Recipe Browser is recommended to help find the recipes added by the mod.
-Version 0.3.4 Updates
-- Rebalanced powerful weapons, including Bubble Gun, Kaleidoscope, Razorblade Typhoon, Tsunami, and Terraprisma, with harder recipes and appropriate boss progression requirements.
-- Added crafting recipes for numerous pets, light pets, and mounts, with progression-based boss and event unlocks.
-- Added boss progression requirements to multiple items, ore, and bar transmutations.
-- Reworked ore transmutation to require converting through successive ore tiers instead of allowing early-game ores to become Luminite directly.
-- Restricted Luminite drops from the Celestial Ore Reclamation system until at least three Lunar Pillars have been defeated. The final pillar may still allow substantial farming; this restriction may be adjusted if needed.
-- Added recipes to exchange Demonite and Crimtane Bars, as well as Shadow Scales and Tissue Samples.
-- Added renewable Wood crafting using Acorns and Dirt Blocks for skyblock and resource-limited worlds.
-- Added restrictions to prevent early Luminite Shimmer exploits.
-- Added additional boss progression and Shimmer decrafting restrictions to balance recipes for many items.
-Notes
-Craft Everything is intended to reduce reliance on random drops while keeping recipes tied to Terraria's progression. Recipe costs and progression restrictions may be adjusted in future updates as balancing continues.
+The project includes the main source folders and files:
+Path	Purpose
+Assets/	Mod assets such as textures and other resources.
+Content/	Mod content and gameplay code.
+Localization/	Localized names and text.
+Properties/	Project properties and metadata.
+libs/	Referenced libraries used by the project.
+build.txt	tModLoader mod metadata and dependency declarations.
+NaturiumMod.csproj / NaturiumMod.sln	.NET project and solution files.
+description.txt	Steam Workshop-facing mod description.
 
-Less grinding. More crafting.
 
-Developed by Welord.
+Development
+The repository includes a Visual Studio solution and project file. Open NaturiumMod.sln in a compatible Visual Studio setup with the tModLoader development environment configured to work on the mod. Keep the required StructureHelper reference available when building.
+Development Status
+Naturium is actively developed. New crafting trees, items, enemies, and a boss are listed as planned content in the current mod description. Some sprites, crafting trees, and weapon balance may change as the mod is updated.
+
+Suggestions and bug reports are welcome through the repository's Issues page. When reporting a problem, include the tModLoader version, Naturium version, relevant mod list, and the full log or error message when possible.
+Credits
+Developed by Welord and I SpiTfire U.
+License
+Naturium is distributed under the GPL-2.0 license. See [LICENSE.txt](LICENSE.txt) for the license text.
