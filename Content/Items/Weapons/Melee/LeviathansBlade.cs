@@ -20,6 +20,8 @@ public class LeviathansBlade : ModItem
         Item.useTime = 21;
         Item.useAnimation = 21;
         Item.useStyle = ItemUseStyleID.Swing;
+        Item.useTurn = true;
+
 
         Item.autoReuse = true;
         Item.UseSound = SoundID.Item1;

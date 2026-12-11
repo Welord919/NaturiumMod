@@ -1,11 +1,12 @@
-﻿namespace NaturiumMod.Content.Items.Accessories
+namespace NaturiumMod.Content.Items.Accessories
 {
     using global::NaturiumMod.Content.Helpers;
-    using global::NaturiumMod.Content.Items.Cards.Fusion;
+    using global::NaturiumMod.Content.Cards.Fusion;
     using global::NaturiumMod.Content.Items.Materials;
     using Terraria;
     using Terraria.ID;
     using Terraria.ModLoader;
+    using global::NaturiumMod.Content.Cards.Systems;
 
     namespace NaturiumMod.Content.Items.Accessories
     {

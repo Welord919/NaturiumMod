@@ -1,26 +1,44 @@
 ﻿Naturium is a large content mod that expands Terraria with hundreds of new items, new progression paths, new structures, and a full Yu‑Gi‑Oh‑inspired card system. The mod adds new materials, weapons, accessories, archetypes, world‑gen, and multiple new crafting systems while staying compatible with major content mods and multiplayer. 
 
-Major Features
 Hundreds of new items across all stages of the game
 
-New materials & crafting paths including Barkion’s Bark, Naturium Bars, and Millennium Pieces
+New materials & crafting paths that start with Barkion’s Bark and Naturium Bars, all the way to endgame with Apoqliphase.
 
-Yu-Gi-Oh-style card system with card packs, card damage, fusion crafting, and PSA grading
+Yu-Gi-Oh! card system with Legend of Blue-eyes White Dragon card packs that drop from enemies and special Tournament packs that drop from bosses.
 
-Archetype system that empowers themed weapons and armor
+2 New bosses, including Nibiru the Primal Being and Jason.
 
-New world-gen structures with unique loot and early-game boosts
+Lets the player engage in fusion crafting to create powerful cards, and PSA grading to make a few cards into rare collector’s items.
 
-Quality-of-life tools like Platform Creators and charm-based buff systems
+Archetype system that empowers themed weapons and armor baed on the named archetypes, including the Naturium, Barkion, Millennium, and many others.
 
-Mysterious Grandpa NPC with quests, progression, and a card-focused shop
-	
-Craft Tree Update (New)
-The latest update expands multi‑item crafting trees that combine most of terraria's highest tier items with my custom late‑game accessories and gear.
-A few notable ones are Utopic Helm, Wicked Wind Wings, and the Greedy Venom Fusion Dragon Ring.
+New world-gen structures with unique loot that spawn in many differnet places around the world.
 
-More crafting trees, items, enemies, and a boss are planned for future updates.
-Added more screenshots to try to capture the different parts of the mod.
-Note that some sprites, crafting trees, and weapon balancing are not in their final version and might be change with future updates. Hope you Enjoy!
+Quality-of-life tools like Platform Creators, Items that give the player continuous potion buffs, Configs for a Starter Bag and instant respawn, and many others.
+
+Mysterious Grandpa NPC with quests, progression, and a card-focused shop.
+
+[h1] Update 1.4! [/h1]
+Huge update with new content, including new bosses, enemies, expanded crafting trees, even cross-mod content + items.
+4 New Ores that upgrade from each other in hardmode. These are the main upgrades for the Naturium progression and needed in most hardmode recipes.
+2 New Bosses, one is called Nibiru the Primal Being that is a late prehardmode boss that drops items and materieals that can help with the wall of flesh fight.
+The other is called Jason that spawns during blood moons and solar eclipses and drops a weapon and equipment.
+New Drops called Tournament Packs 1, 2, and 3 that give different and unique cards compard to the normal Legend packs. These drop from bosses, different bosses drop different packs tiers.
+Updated Crafting Recipes, mostly now using the new materials, but also some balance changes to pre-existing items.
+New Combo Modded Items from Calamity, Thorium, and Consolaria. These include Slifer the Sky Dragon, Toon World card & themed Weapon, and the Borrel Rokket Launcher respectfully.
+New Config toggles including the Starter Bag and instant respawn. 
+Cards that can give permanent buffs to the player like reducing the respawn timer or even giving extra slots! 
+Older items with new updated textures to make them look better.
+
+[h2] Planned [/h2]
+Combatablity with Fargo's items
+More God Cards like Obelisk & Ra
+Armor Updates, including Sprite changes, balance tweaks, and in general more armor sets.
+
+[h3] Author Notes [/h3]
+We hope you enjoy the mod! I (Welord) like Yu-Gi-Oh! a lot and wanted to see more of it in Terraria, another game that I like.
+If you have any suggestions leave it down in the comments of even DM me if you would rather do that. 
+I am not personally very good any complex modding with big flashy effect and stuff like for Bosses and Weapons, and only still starting to get into better pixel art, so sorry if some things looks a bit Jank.
+Weapon balancing, crafting trees, and pixel art are not in their final versions and might/will be change with future updates.
 [quote=tModLoader NaturiumMod]
 Developed By Welord, I SpiTfire U[/quote]

@@ -1,5 +1,5 @@
-﻿using System;
-using NaturiumMod.Content.Items.Cards;
+using System;
+using NaturiumMod.Content.Cards;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

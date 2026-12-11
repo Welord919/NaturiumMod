@@ -1,7 +1,9 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB.Commons;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.LOB;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;

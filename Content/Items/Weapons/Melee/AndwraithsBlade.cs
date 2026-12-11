@@ -20,6 +20,7 @@ public class AndwraithsBlade : ModItem
         Item.useTime = 25;
         Item.useAnimation = 25;
         Item.useStyle = ItemUseStyleID.Swing;
+        Item.useTurn = true;
 
         Item.autoReuse = true;
         Item.UseSound = SoundID.Item1;

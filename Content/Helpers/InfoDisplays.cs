@@ -1,10 +1,11 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Items.Accessories.CraftingTrees;
-using NaturiumMod.Content.Items.Cards.LOB;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.NPCs.TownNPCS;
 using Terraria;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.Items.Cards.LOB.LOBPackDrop;
+using static NaturiumMod.Content.Cards.Systems.PackDrops;
 
 namespace NaturiumMod.Content.Helpers
 {

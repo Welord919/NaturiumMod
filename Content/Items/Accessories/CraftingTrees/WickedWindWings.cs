@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos;
-using NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos.NaturiumMod.Content.Items.Accessories.ShiinaCharms;
 using NaturiumMod.Content.Items.Accessories.LizardBalloon;
 using System;
 using Terraria;

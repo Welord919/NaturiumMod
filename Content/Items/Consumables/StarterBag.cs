@@ -1,7 +1,8 @@
-﻿
+
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Accessories.CraftingTrees;
-using NaturiumMod.Content.Items.Cards.LOB;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.Items.Materials;
 using System;
 using System.Collections.Generic;

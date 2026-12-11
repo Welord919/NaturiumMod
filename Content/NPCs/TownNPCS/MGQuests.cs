@@ -1,9 +1,8 @@
-﻿using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
-using NaturiumMod.Content.Items.Cards.LOB.UltraRares;
-using NaturiumMod.Content.Items.Cards.NPCDrop;
-using NaturiumMod.Content.Items.Cards.PSA;
+using NaturiumMod.Content.Cards;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Drops;
+using NaturiumMod.Content.Cards.Systems;
 using Terraria;
 using Terraria.ModLoader;
 using static NaturiumMod.Content.NPCs.TownNPCS.MGHelpers;

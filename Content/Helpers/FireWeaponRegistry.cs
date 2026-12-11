@@ -1,8 +1,8 @@
-﻿using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.Fusion.FusionCards;
-using NaturiumMod.Content.Items.Cards.LOB.UltraRares;
-using NaturiumMod.Content.Items.CardSpecific.Accessories;
+using NaturiumMod.Content.Cards;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.LOB;
 using NaturiumMod.Content.Items.Weapons.Magic;
 using System;
 using System.Collections.Generic;

@@ -16,6 +16,7 @@ namespace NaturiumMod.Content.Items.Weapons.Melee
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useTime = 23;
             Item.useAnimation = 23;
+            Item.useTurn = true;
 
             Item.damage = 18; // slightly stronger than Zombie Arm
             Item.knockBack = 5f;

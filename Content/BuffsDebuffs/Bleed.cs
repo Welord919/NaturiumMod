@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -7,17 +8,23 @@ namespace NaturiumMod.Content.BuffsDebuffs
 {
     public class BleedDebuff : ModBuff
     {
-        public override string Texture => "NaturiumMod/Assets/BuffsDebuffs/DecayDebuff";
+        public override string Texture =>
+            "NaturiumMod/Assets/BuffsDebuffs/BleedDebuff";
+
         public override void SetStaticDefaults()
         {
-            Main.debuff[Type] = true;          // It's a debuff
-            Main.buffNoSave[Type] = true;      // Doesn't persist on reload
+            Main.debuff[Type] = true;
+            Main.buffNoSave[Type] = true;
             Main.buffNoTimeDisplay[Type] = false;
-            BuffID.Sets.IsATagBuff[Type] = true; // Allows minions to benefit
+
+            BuffID.Sets.IsATagBuff[Type] = true;
         }
     }
+
     public class BleedDebuffNPC : GlobalNPC
     {
+        private const int BleedDamage = 20;
+
         public override bool InstancePerEntity => true;
 
         public bool hasBleed;
@@ -30,34 +37,34 @@ namespace NaturiumMod.Content.BuffsDebuffs
             }
         }
 
-        public override void UpdateLifeRegen(NPC npc, ref int damage)
+        public override void UpdateLifeRegen(
+            NPC npc,
+            ref int damage)
         {
             if (hasBleed)
             {
-                // 1% max HP damage per second
-                int percentDamage = (int)(npc.lifeMax * 0.01f);
-                if (percentDamage < 1)
-                    percentDamage = 1;
+                // Fixed bleed damage instead of percentage-based damage.
+                npc.lifeRegen -= BleedDamage * 2;
 
-                // Terraria regen is per second * 2
-                npc.lifeRegen -= percentDamage * 2;
-
-                // Ensures the damage actually applies
-                if (damage < percentDamage)
-                    damage = percentDamage;
+                // Ensure the damage value is at least 20.
+                if (damage < BleedDamage)
+                {
+                    damage = BleedDamage;
+                }
             }
         }
 
         public override void ResetEffects(NPC npc)
         {
-            // FIXED: check for BleedDebuff, not DecayDebuff
             if (!npc.HasBuff(ModContent.BuffType<BleedDebuff>()))
             {
                 hasBleed = false;
             }
         }
 
-        public override void DrawEffects(NPC npc, ref Color drawColor)
+        public override void DrawEffects(
+            NPC npc,
+            ref Color drawColor)
         {
             if (hasBleed)
             {
@@ -79,8 +86,36 @@ namespace NaturiumMod.Content.BuffsDebuffs
                     Main.dust[dust].noGravity = false;
                 }
 
-                drawColor = Color.Lerp(drawColor, new Color(200, 40, 40), 0.45f);
+                drawColor = Color.Lerp(
+                    drawColor,
+                    new Color(200, 40, 40),
+                    0.45f
+                );
             }
+        }
+    }
+
+    public class BleedProcPlayer : ModPlayer
+    {
+        public bool TornShirtEquipped;
+
+        public override void ResetEffects()
+        {
+            TornShirtEquipped = false;
+        }
+
+        public int GetBleedChance(int baseChance)
+        {
+            int bonus = TornShirtEquipped ? 25 : 0;
+
+            return Math.Min(100, baseChance + bonus);
+        }
+
+        public bool RollBleedChance(int baseChance)
+        {
+            int chance = GetBleedChance(baseChance);
+
+            return Main.rand.Next(100) < chance;
         }
     }
 }

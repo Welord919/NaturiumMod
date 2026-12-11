@@ -15,7 +15,6 @@ public class ExteriosWhipProj : ModProjectile
 
     public override void SetStaticDefaults()
     {
-        // This makes the projectile use whip collision detection and allows flasks to be applied to it.
         ProjectileID.Sets.IsAWhip[Type] = true;
     }
 
@@ -63,64 +62,76 @@ public class ExteriosWhipProj : ModProjectile
         Main.player[Projectile.owner].MinionAttackTargetNPC = target.whoAmI;
     }
 
-    private void DrawLine(List<Vector2> list)
-    {
-        Texture2D texture = TextureAssets.FishingLine.Value;
-        Rectangle frame = texture.Frame();
-        Vector2 origin = new(frame.Width / 2, 2);
-
-        Vector2 pos = list[0];
-        for (int i = 0; i < list.Count - 1; i++)
-        {
-            Vector2 element = list[i];
-            Vector2 diff = list[i + 1] - element;
-
-            float rotation = diff.ToRotation() - MathHelper.PiOver2;
-            Color color = Lighting.GetColor(element.ToTileCoordinates(), Color.White);
-            Vector2 scale = new(1, (diff.Length() + 2) / frame.Height);
-
-            Main.EntitySpriteDraw(texture, pos - Main.screenPosition, frame, color, rotation, origin, scale, SpriteEffects.None, 0);
-
-            pos += diff;
-        }
-    }
     public override bool PreDraw(ref Color lightColor)
     {
         List<Vector2> points = new();
         Projectile.FillWhipControlPoints(Projectile, points);
 
-        DrawLine(points);
-
         SpriteEffects flip = Projectile.spriteDirection < 0
-            ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+            ? SpriteEffects.None
+            : SpriteEffects.FlipHorizontally;
 
         Texture2D texture = TextureAssets.Projectile[Type].Value;
-
-        const int frameWidth = 4;
-        const int frameHeight = 23;
-        const int frameCount = 4;
 
         Vector2 pos = points[0];
 
         for (int i = 0; i < points.Count - 1; i++)
         {
-            // Always use one of the 4 frames
-            int frameIndex = Math.Min(i, frameCount - 1);
+            // Default Terraria whip spritesheet layout.
+            Rectangle frame = new Rectangle(0, 0, 10, 26);
+            Vector2 origin = new Vector2(5f, 8f);
 
-            Rectangle frame = new Rectangle(
-                0,
-                frameIndex * frameHeight,
-                frameWidth,
-                frameHeight
-            );
+            float scale = 1f;
 
-            Vector2 origin = new Vector2(frameWidth / 2f, frameHeight / 2f);
+            if (i == points.Count - 2)
+            {
+                // Whip tip.
+                frame.Y = 74;
+                frame.Height = 18;
+
+                Projectile.GetWhipSettings(
+                    Projectile,
+                    out float timeToFlyOut,
+                    out int segments,
+                    out float rangeMultiplier
+                );
+
+                float t = Timer / Math.Max(timeToFlyOut, 1f);
+
+                scale = MathHelper.Lerp(
+                    0.5f,
+                    1.5f,
+                    Utils.GetLerpValue(0.1f, 0.7f, t, true) *
+                    Utils.GetLerpValue(0.9f, 0.7f, t, true)
+                );
+            }
+            else if (i > 10)
+            {
+                // Outer whip segments.
+                frame.Y = 58;
+                frame.Height = 16;
+            }
+            else if (i > 5)
+            {
+                // Middle whip segments.
+                frame.Y = 42;
+                frame.Height = 16;
+            }
+            else if (i > 0)
+            {
+                // Inner whip segments.
+                frame.Y = 26;
+                frame.Height = 16;
+            }
 
             Vector2 element = points[i];
             Vector2 diff = points[i + 1] - element;
 
             float rotation = diff.ToRotation() - MathHelper.PiOver2;
-            Color color = Lighting.GetColor(element.ToTileCoordinates());
+
+            Color color = Lighting.GetColor(
+                element.ToTileCoordinates()
+            );
 
             Main.EntitySpriteDraw(
                 texture,
@@ -129,7 +140,7 @@ public class ExteriosWhipProj : ModProjectile
                 color,
                 rotation,
                 origin,
-                1f,
+                scale,
                 flip,
                 0
             );
@@ -139,62 +150,4 @@ public class ExteriosWhipProj : ModProjectile
 
         return false;
     }
-    /*
-    public override bool PreDraw(ref Color lightColor)
-    {
-        List<Vector2> list = [];
-        Projectile.FillWhipControlPoints(Projectile, list);
-
-        DrawLine(list);
-        SpriteEffects flip = Projectile.spriteDirection < 0 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-
-        Main.instance.LoadProjectile(Type);
-        Texture2D texture = TextureAssets.Projectile[Type].Value;
-
-        Vector2 pos = list[0];
-
-        for (int i = 0; i < list.Count - 1; i++)
-        {
-            Rectangle frame = new(0, 0, 10, 26);
-            Vector2 origin = new(5, 8);
-            float scale = 1;
-
-            if (i == list.Count - 2)
-            {
-                frame.Y = 74;
-                frame.Height = 18;
-
-                Projectile.GetWhipSettings(Projectile, out float timeToFlyOut, out int _, out float _);
-                float t = Timer / timeToFlyOut;
-                scale = MathHelper.Lerp(0.5f, 1.5f, Utils.GetLerpValue(0.1f, 0.7f, t, true) * Utils.GetLerpValue(0.9f, 0.7f, t, true));
-            }
-            else if (i > 10)
-            {
-                frame.Y = 58;
-                frame.Height = 16;
-            }
-            else if (i > 5)
-            {
-                frame.Y = 42;
-                frame.Height = 16;
-            }
-            else if (i > 0)
-            {
-                frame.Y = 26;
-                frame.Height = 16;
-            }
-
-            Vector2 element = list[i];
-            Vector2 diff = list[i + 1] - element;
-
-            float rotation = diff.ToRotation() - MathHelper.PiOver2;
-            Color color = Lighting.GetColor(element.ToTileCoordinates());
-
-            Main.EntitySpriteDraw(texture, pos - Main.screenPosition, frame, color, rotation, origin, scale, flip, 0);
-
-            pos += diff;
-        }
-
-        return false;
-    }*/
 }

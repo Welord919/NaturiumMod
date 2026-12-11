@@ -1,5 +1,7 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Items.Cards.Fusion;
+using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;

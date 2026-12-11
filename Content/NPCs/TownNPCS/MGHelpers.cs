@@ -1,7 +1,7 @@
-﻿using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Cards.LOB;
-using NaturiumMod.Content.Items.Cards.PSA;
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Cards;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
 using System;
 using System.Collections.Generic;
 using System.Linq;

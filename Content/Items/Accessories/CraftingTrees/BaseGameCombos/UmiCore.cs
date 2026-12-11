@@ -1,14 +1,12 @@
-﻿namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
-{
-    using global::NaturiumMod.Content.Items.Cards.Fusion;
+    using global::NaturiumMod.Content.Cards.Systems;
     using global::NaturiumMod.Content.Items.Materials;
     using Terraria;
     using Terraria.ID;
     using Terraria.ModLoader;
 
-    namespace NaturiumMod.Content.Items.Accessories.ShiinaCharms
-    {
-        public class UmiCore : ModItem
+namespace NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos
+{
+    public class UmiCore : ModItem
         {
             public override string Texture => "NaturiumMod/Assets/Items/Accessories/UmiCore";
 
@@ -74,6 +72,5 @@
                     .AddTile(TileID.TinkerersWorkbench)
                     .Register();
             }
-        }
     }
 }

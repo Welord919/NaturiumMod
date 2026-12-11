@@ -17,6 +17,7 @@ public class ExteriosWhip : ModItem
         Item.shootSpeed = 4;
         Item.rare = ItemRarityID.LightRed;
         Item.channel = true;
+        Item.value = Item.buyPrice(gold: 5);
     }
 
     public override void AddRecipes()

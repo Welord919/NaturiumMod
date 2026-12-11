@@ -1,5 +1,7 @@
-﻿using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.LOB;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Items.Tools;
 using NaturiumMod.Content.Tiles.Furniture;

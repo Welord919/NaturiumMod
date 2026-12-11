@@ -1,11 +1,12 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards.LOB;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static NaturiumMod.Content.Items.Cards.LOB.LOBPackDrop;
+using static NaturiumMod.Content.Cards.Systems.PackDrops;
 
 namespace NaturiumMod.Content.Items.Tools
 {

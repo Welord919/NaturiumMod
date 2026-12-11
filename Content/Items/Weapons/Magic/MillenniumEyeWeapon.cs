@@ -1,7 +1,7 @@
-﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Items.Cards.LOB;
-using NaturiumMod.Content.Items.Cards.LOB.Commons;
-using NaturiumMod.Content.Items.Cards.NPCDrop;
+using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.Drops;
 using NaturiumMod.Content.NPCs.Enemies;
 using System.Collections.Generic;
 using Terraria;
@@ -242,57 +242,17 @@ namespace NaturiumMod.Content.Items.Weapons.Magic
     {
         public override void OnKill(NPC npc)
         {
-            Player player = Main.player[npc.lastInteraction];
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                return;
 
-            if (npc.GetGlobalNPC<MillenniumEyeGlobalNPC>().hitByMillenniumEye)
+            // All cards using this system require a Millennium Eye hit.
+            if (!npc.GetGlobalNPC<MillenniumEyeGlobalNPC>()
+                    .hitByMillenniumEye)
             {
-                //Skull Servant Card
-                if (npc.GetGlobalNPC<MillenniumEyeGlobalNPC>().hitByMillenniumEye)
-                {
-                    if (npc.type == NPCID.Skeleton ||
-                        npc.type == NPCID.HeadacheSkeleton ||
-                        npc.type == NPCID.UndeadMiner ||
-                        npc.type == NPCID.SkeletonArcher ||
-                        npc.type == NPCID.AngryBones ||
-                        npc.type == NPCID.AngryBonesBig ||
-                        npc.type == NPCID.AngryBonesBigHelmet ||
-                        npc.type == NPCID.AngryBonesBigMuscle ||
-                        npc.type == NPCID.DungeonSlime ||
-                        npc.type == NPCID.CursedSkull ||
-                        npc.type == NPCID.DarkCaster ||
-                        npc.type == NPCID.ArmoredSkeleton)
-                    {
-                        if (Main.rand.NextFloat() < 0.2f)
-                        {
-                            Item.NewItem(npc.GetSource_Loot(), npc.getRect(), ModContent.ItemType<SkullServant>());
-                        }
-                    }
-                }
-                //Plaguespreader Card
-                if (npc.type == ModContent.NPCType<Plaguespreader>())
-                {
-                    if (Main.rand.NextFloat() < 0.25f)
-                    {
-                        Item.NewItem(npc.GetSource_Loot(), npc.getRect(), ModContent.ItemType<PlaguespreaderCard>());
-                    }
-                }
-                //Spirit Reaper Card
-                if (npc.type == ModContent.NPCType<SpiritReaper>())
-                {
-                    if (Main.rand.NextFloat() < 0.25f)
-                    {
-                        Item.NewItem(npc.GetSource_Loot(), npc.getRect(), ModContent.ItemType<SpiritReaperCard>());
-                    }
-                }
-                //Spirit Reaper Card
-                if (npc.type == ModContent.NPCType<BalloonLizard>())
-                {
-                    if (Main.rand.NextFloat() < 0.25f)
-                    {
-                        Item.NewItem(npc.GetSource_Loot(), npc.getRect(), ModContent.ItemType<BalloonLizardCard>());
-                    }
-                }
+                return;
             }
+
+            MillenniumEyeWeaponDropSystem.TryDropCards(npc);
         }
     }
 

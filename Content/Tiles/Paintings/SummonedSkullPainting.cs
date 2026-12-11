@@ -1,8 +1,10 @@
-﻿
+
 using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
-using NaturiumMod.Content.Items.Cards.TournamentPacks.TournamentCards;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Tournament;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;

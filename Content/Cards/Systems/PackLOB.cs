@@ -1,0 +1,466 @@
+using Microsoft.Xna.Framework;
+
+
+using NaturiumMod.Content.Helpers;
+
+
+using System.Collections.Generic;
+
+
+using System.Linq;
+
+
+using Terraria;
+
+
+using Terraria.GameContent.ItemDropRules;
+
+
+using Terraria.ID;
+
+
+using Terraria.ModLoader;
+
+
+
+
+
+namespace NaturiumMod.Content.Cards.Systems
+
+
+{
+
+
+    public class CardDropPlayer : ModPlayer
+
+
+    {
+
+
+        public float CardDropBoost;
+
+
+
+
+
+        public override void ResetEffects()
+
+
+        {
+
+
+            CardDropBoost = 0f; // reset every tick
+
+
+        }
+
+
+    }
+
+
+    // ============================================================
+
+
+    //  PACK BUILDER (UNIVERSAL)
+
+
+    // ============================================================
+
+
+    public static class PackBuilder
+
+
+    {
+
+
+        public static List<int> GetPool(Rarity rarity)
+
+
+        {
+
+
+            return CardPools.GetPool(rarity)
+
+
+                .Where(itemType =>
+
+
+                    !TournamentPackPools.IsExclusiveCard(itemType))
+
+
+                .ToList();
+
+
+        }
+
+
+
+
+
+        public static void GiveRandomFromPool(Player player, List<int> pool, Rarity rarity, int source)
+
+
+        {
+
+
+            int item = pool[Main.rand.Next(pool.Count)];
+
+
+            player.QuickSpawnItem(player.GetSource_OpenItem(source), item);
+
+
+            CardRarityHelper.AnnounceCard(player, Lang.GetItemNameValue(item), rarity);
+
+
+        }
+
+
+
+
+
+        public static void RollWeighted(Player player, int source,
+
+
+            params (int weight, List<int> pool, Rarity rarity)[] entries)
+
+
+        {
+
+
+            int total = 0;
+
+
+            foreach (var e in entries) total += e.weight;
+
+
+
+
+
+            int roll = Main.rand.Next(total);
+
+
+            int sum = 0;
+
+
+
+
+
+            foreach (var e in entries)
+
+
+            {
+
+
+                sum += e.weight;
+
+
+                if (roll < sum)
+
+
+                {
+
+
+                    GiveRandomFromPool(player, e.pool, e.rarity, source);
+
+
+                    return;
+
+
+                }
+
+
+            }
+
+
+        }
+
+
+    }
+
+
+    // ============================================================
+
+
+    //  BASE PACK CLASS (ALL PACKS INHERIT THIS)
+
+
+    // ============================================================
+
+
+    public abstract class BasePackLOB : ModItem
+
+
+    {
+
+
+        public abstract (int weight, List<int> pool, Rarity rarity)[] Rolls { get; }
+
+
+        public abstract int PackValue { get; }
+
+
+        public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/PackLOB";
+
+
+        public override void SetDefaults()
+
+
+        {
+
+
+            Item.width = 28;
+
+
+            Item.height = 28;
+
+
+            Item.maxStack = 999;
+
+
+            Item.consumable = true;
+
+
+            Item.useStyle = ItemUseStyleID.HoldUp;
+
+
+            Item.noUseGraphic = true;
+
+
+            Item.useAnimation = 20;
+
+
+            Item.useTime = 20;
+
+
+            Item.UseSound = SoundID.Grab;
+
+
+            Item.value = Item.buyPrice(silver: PackValue);
+
+
+            ItemTags.AddTagToItem(Type, "Card");
+
+
+        }
+
+
+
+
+
+        public override bool CanRightClick() => true;
+
+
+
+
+
+        public override void RightClick(Player player)
+
+
+        {
+
+
+            PackBuilder.RollWeighted(player, Item.type, Rolls);
+
+
+        }
+
+
+    }
+
+
+
+
+
+    // ============================================================
+
+
+    //  PACK TYPES
+
+
+    // ============================================================
+
+
+
+
+
+    // COMMON PACK
+
+
+    public class PackLOB_Common : BasePackLOB
+
+
+    {
+
+
+        public override int PackValue => 50;
+
+
+
+
+
+        public override (int weight, List<int> pool, Rarity rarity)[] Rolls => new[]
+
+
+        {
+
+
+        (1,    PackBuilder.GetPool(Rarity.UltraRare).ToList(),    Rarity.UltraRare),
+
+
+        (100,  PackBuilder.GetPool(Rarity.SuperRare).ToList(),    Rarity.SuperRare),
+
+
+        (400,  PackBuilder.GetPool(Rarity.Exodia).ToList(),       Rarity.Exodia),
+
+
+        (800,  PackBuilder.GetPool(Rarity.ShortPrint).ToList(),   Rarity.ShortPrint),
+
+
+        (1700, PackBuilder.GetPool(Rarity.Rare).ToList(),         Rarity.Rare),
+
+
+        (6999, PackBuilder.GetPool(Rarity.Common).ToList(),       Rarity.Common)
+
+
+    };
+
+
+    }
+
+
+
+
+
+    // RARE PACK
+
+
+    public class PackLOB_Rare : BasePackLOB
+
+
+    {
+
+
+        public override int PackValue => 75;
+
+
+
+
+
+        public override (int weight, List<int> pool, Rarity rarity)[] Rolls => new[]
+
+
+        {
+
+
+        (100,  PackBuilder.GetPool(Rarity.UltraRare).ToList(),    Rarity.UltraRare),
+
+
+        (400,  PackBuilder.GetPool(Rarity.Exodia).ToList(),       Rarity.Exodia),
+
+
+        (700,  PackBuilder.GetPool(Rarity.SuperRare).ToList(),    Rarity.SuperRare),
+
+
+        (1400, PackBuilder.GetPool(Rarity.ShortPrint).ToList(),   Rarity.ShortPrint),
+
+
+        (5000, PackBuilder.GetPool(Rarity.Rare).ToList(),         Rarity.Rare),
+
+
+        (2400, PackBuilder.GetPool(Rarity.Common).ToList(),       Rarity.Common)
+
+
+    };
+
+
+    }
+
+
+
+
+
+    // SUPER PACK
+
+
+    public class PackLOB_Super : BasePackLOB
+
+
+    {
+
+
+        public override int PackValue => 150;
+
+
+
+
+
+        public override (int weight, List<int> pool, Rarity rarity)[] Rolls => new[]
+
+
+        {
+
+
+        (500,  PackBuilder.GetPool(Rarity.UltraRare).ToList(),    Rarity.UltraRare),
+
+
+        (6000, PackBuilder.GetPool(Rarity.SuperRare).ToList(),    Rarity.SuperRare),
+
+
+        (1500, PackBuilder.GetPool(Rarity.Rare).ToList(),         Rarity.Rare),
+
+
+        (1000, PackBuilder.GetPool(Rarity.ShortPrint).ToList(),   Rarity.ShortPrint),
+
+
+        (1000, PackBuilder.GetPool(Rarity.SuperShortPrint).ToList(), Rarity.SuperShortPrint)
+
+
+    };
+
+
+    }
+
+
+
+
+
+    // ULTRA PACK
+
+
+    public class PackLOB_Ultra : BasePackLOB
+
+
+    {
+
+
+        public override int PackValue => 300;
+
+
+
+
+
+        public override (int weight, List<int> pool, Rarity rarity)[] Rolls => new[]
+
+
+        {
+
+
+        (75,  PackBuilder.GetPool(Rarity.UltraRare).ToList(),        Rarity.UltraRare),
+
+
+        (19,  PackBuilder.GetPool(Rarity.SuperRare).ToList(),       Rarity.SuperRare),
+
+
+        (6,   PackBuilder.GetPool(Rarity.SuperShortPrint).ToList(), Rarity.SuperShortPrint)
+
+
+    };
+
+
+    }
+
+
+    
+
+
+}

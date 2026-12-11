@@ -1,6 +1,8 @@
-﻿using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Accessories.CraftingTrees;
-using NaturiumMod.Content.Items.Cards.Fusion;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.Gear;
+using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.Items.Consumables;
 using Terraria;
 using Terraria.ID;

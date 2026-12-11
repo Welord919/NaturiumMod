@@ -33,10 +33,10 @@ Mods: {
 			CelticGuardianSlash.DisplayName: Celtic Guardian Slash
 			GaiaChargeProjectile.DisplayName: Gaia Charge Projectile
 			PlagueBlobProj.DisplayName: Plague Blob Proj
-			DMAttack.DisplayName: D M Attack
-			DMCharge.DisplayName: D M Charge
-			RedEyesBlast.DisplayName: Red Eyes Blast
-			RedEyesCharge.DisplayName: Red Eyes Charge
+			DMAttack.DisplayName: Dark Magic Attack
+			DMCharge.DisplayName: Dark Magic Charge
+			RedEyesBlast.DisplayName: Red-Eyes Blast
+			RedEyesCharge.DisplayName: Red-Eyes Charge
 			PetiteDragonMinion.DisplayName: Petite Dragon Minion
 			PetiteDragonShot.DisplayName: Petite Dragon Shot
 			SwordsProj.DisplayName: Swords Proj
@@ -44,8 +44,8 @@ Mods: {
 			MasakiChargeProj.DisplayName: Masaki Charge Proj
 			MasakiSheathed.DisplayName: Masaki Sheathed
 			DragonHorn.DisplayName: Dragon Horn
-			RedEyesFireball.DisplayName: Red Eyes Fireball
-			RedEyesExplosion.DisplayName: Red Eyes Explosion
+			RedEyesFireball.DisplayName: Red-Eyes Fireball
+			RedEyesExplosion.DisplayName: Red-Eyes Explosion
 			DarkMagicBolt3.DisplayName: Dark Magic Bolt3
 			DarkMagicBolt2.DisplayName: Dark Magic Bolt2
 			DarkMagicBolt1.DisplayName: Dark Magic Bolt1
@@ -93,13 +93,26 @@ Mods: {
 			ApophisEyeMinion.DisplayName: Apophis Eye Minion
 			ApophisObeliskSentry.DisplayName: Apophis Obelisk Sentry
 			MagiciansRodProj.DisplayName: Magicians Rod Proj
-			BEWDCrystalBeam.DisplayName: B E W D Crystal Beam
 			SummonedSkullLightning.DisplayName: Summoned Skull Lightning
 			BlackSkullDragonFireBurst.DisplayName: Black Skull Dragon Fire Burst
 			BlackSkullDragonLightning.DisplayName: Black Skull Dragon Lightning
 			ArchfiendLightning.DisplayName: Archfiend Lightning
 			JasonsSpearProjectile.DisplayName: Jasons Spear Projectile
 			SlashersMacheteChargeProjectile.DisplayName: Slashers Machete Charge Projectile
+			SpikeProjectile.DisplayName: Spike Projectile
+			SlashersMachetePlayerChargeProjectile.DisplayName: Slashers Machete Player Charge Projectile
+			NibiruRockProj.DisplayName: Nibiru Rock Proj
+			NibiruRockProjectile.DisplayName: Nibiru Rock Projectile
+			SliferSkyDragonBeam.DisplayName: Slifer Sky Dragon Beam
+			ToonNoteProjectile.DisplayName: Toon Note Projectile
+			ToonWorldBounceProjectile.DisplayName: Toon World Bounce Projectile
+			ToonWorldBurstProjectile.DisplayName: Toon World Burst Projectile
+			UltimateBurstOverloadStream.DisplayName: Ultimate Burst Overload Stream
+			UltimateBurstOverloadCharge.DisplayName: Ultimate Burst Overload Charge
+			NibiruMiniProjectile.DisplayName: Nibiru Mini Projectile
+			NibiruSummonProjectile.DisplayName: Nibiru Summon Projectile
+			NibiruSummonRockProjectile.DisplayName: Nibiru Summon Rock Projectile
+			TheiaSpiral.DisplayName: Theia Spiral
 		}
 
 		NPCs: {
@@ -123,12 +136,17 @@ Mods: {
 					LikeNPC_Princess: I like the Princess.
 					Princess_LovesNPC: I like the Grandpa.
 				}
+
+				Census.SpawnCondition: Conditions unknown
 			}
 
 			SpiritReaper.DisplayName: Spirit Reaper
 			BalloonLizard.DisplayName: Balloon Lizard
 			DiamondCrabKing.DisplayName: Diamond Crab King
 			RightHandSharkNPC.DisplayName: Right Hand Shark
+			Jason.DisplayName: Jason
+			Nibiru.DisplayName: Nibiru
+			NibiruHead.DisplayName: Nibiru Head
 		}
 
 		Items: {
@@ -695,8 +713,8 @@ Mods: {
 				Tooltip:
 					'''
 					Increase damage of all cards by 10%
-					Reduce Summoning Sickenness duration from Blue Eyes cards by 50%
-					Uses a secret move when 3 Blue Eyes White Dragon cards are used together
+					Reduce Summoning Sickenness duration from Blue-Eyes cards by 50%
+					Gives bonuses to Blue-Eyes cards' attacks, either by changing the attack or adding new ones.
 					Increases card pack drop chance by 5%
 					'You fight me with fruit? Don't mock me!'
 					'''
@@ -714,7 +732,7 @@ Mods: {
 			}
 
 			PackLOB: {
-				DisplayName: Legend of Blue Eyes White Dragon
+				DisplayName: Legend of Blue-Eyes White Dragon
 				Tooltip: Right click to open the pack and receive a random card with varying rarities
 			}
 
@@ -1107,22 +1125,22 @@ Mods: {
 			}
 
 			PackLOB_Common: {
-				DisplayName: Legend of Blue Eyes White Dragon (Common)
+				DisplayName: Legend of Blue-Eyes White Dragon (Common)
 				Tooltip: Right click to open the pack to get a random card
 			}
 
 			PackLOB_Rare: {
-				DisplayName: Legend of Blue Eyes White Dragon (Rare)
+				DisplayName: Legend of Blue-Eyes White Dragon (Rare)
 				Tooltip: Right click to open the pack to get a random card
 			}
 
 			PackLOB_Super: {
-				DisplayName: Legend of Blue Eyes White Dragon (Super Rare)
+				DisplayName: Legend of Blue-Eyes White Dragon (Super Rare)
 				Tooltip: Right click to open the pack to get a random card
 			}
 
 			PackLOB_Ultra: {
-				DisplayName: Legend of Blue Eyes White Dragon (Ultra Rare)
+				DisplayName: Legend of Blue-Eyes White Dragon (Ultra Rare)
 				Tooltip: Right click to open the pack to get a random card
 			}
 
@@ -1188,23 +1206,23 @@ Mods: {
 			}
 
 			REBDRing: {
-				DisplayName: Red Eyes Black Dragon Ring
+				DisplayName: Red-Eyes Black Dragon Ring
 				Tooltip:
 					'''
 					Increases Fire damage by 10%
-					Increases Red Eyes Black Dragon's damage by 15%
-					Reduces Summoning Sickness for Red Eyes Black Dragon by 5% per kill (No Max)
+					Increases Red-Eyes Black Dragon's damage by 15%
+					Reduces Summoning Sickness for Red-Eyes Black Dragon by 5% per kill (No Max)
 					Reduces Summoning Sickness of all Cards by the 3% per kill (Max 50%)
 					'''
 			}
 
 			REBDFang: {
-				DisplayName: Red Eyes Black Dragon Fang
+				DisplayName: Red-Eyes Black Dragon Fang
 				Tooltip:
 					'''
 					Increases Fire damage by 5%
-					Increases Red Eyes Black Dragon's damage by 25%
-					Reduces Summoning Sickness for Red Eyes Black Dragon by 5% per kill (No Max)
+					Increases Red-Eyes Black Dragon's damage by 25%
+					Reduces Summoning Sickness for Red-Eyes Black Dragon by 5% per kill (No Max)
 					'''
 			}
 
@@ -1405,7 +1423,7 @@ Mods: {
 				Tooltip:
 					'''
 					Spell
-					The next Blue Eyes White Dragon, Dark Magician, or Red Eyes Black Dragon you use will not be
+					The next Ultra-Rare card used will not be consumed
 					'''
 			}
 
@@ -1419,7 +1437,7 @@ Mods: {
 			}
 
 			GradedBEWD: {
-				DisplayName: Graded Blue Eyes White Dragon
+				DisplayName: Graded Blue-Eyes White Dragon
 				Tooltip: ""
 			}
 
@@ -1449,7 +1467,7 @@ Mods: {
 			}
 
 			GradedREBD: {
-				DisplayName: Graded Red Eyes Black Dragon
+				DisplayName: Graded Red-Eyes Black Dragon
 				Tooltip: ""
 			}
 
@@ -1565,12 +1583,12 @@ Mods: {
 			}
 
 			SharkFinBladesDamaged: {
-				Tooltip: Broken blades of certin shark, still somewhat usable
+				Tooltip: Blades of certain shark, a bit broken but still usable
 				DisplayName: Shark Fin Blades Damaged
 			}
 
 			SharkFinBlades: {
-				Tooltip: Blades made from the fins of a shark, can be used to craft some shark weapons
+				Tooltip: Blades of certain shark, can be used to craft shark weapons
 				DisplayName: Shark Fin Blades
 			}
 
@@ -2218,7 +2236,7 @@ Mods: {
 
 			RokketRecharger: {
 				DisplayName: Rokket Recharger
-				Tooltip: Increases ranged attack speed and Borrel/Rokket damage while also increasing their attack speed even more.
+				Tooltip: Increases ranged attack speed and Borrel/Rokket damage, while also increasing their attack speed even more.
 			}
 
 			BorrelRokketLauncher: {
@@ -2259,18 +2277,112 @@ Mods: {
 				Tooltip:
 					'''
 					Earth, Beast
-					Increases mining speed by 20% for 2 minutes.
+					Increases mining speed by 20% for 2 minutes
 					'''
 			}
 
 			SkyScout: {
 				DisplayName: Sky Scout
-				Tooltip: Permanently unlocks a dedicated equipment slot for wings.
+				Tooltip: Permanently unlocks a dedicated equipment slot for wings
 			}
 
 			SpeedWarrior: {
-				Tooltip: ""
+				Tooltip: Permanently unlocks a dedicated equipment slot for boots
 				DisplayName: Speed Warrior
+			}
+
+			TornShirt: {
+				Tooltip:
+					'''
+					Increases base endurance, life regen, melee damage, attack speed, and crit chance
+					Reduces these buffs by 50% in sunlight
+					Slasher's Machete gains 25% better bleed proc
+					'''
+				DisplayName: Torn Shirt
+			}
+
+			SlashersMachete: {
+				Tooltip:
+					'''
+					Hold right click for 1 second to charge up a spear attack with increased damage.
+					10% chance to cause bleeding on hit with melee, or 50% with spear.
+					'An old blood-rusted machete that has been used to kill many people, ready to give it's user evil power.'
+					'''
+				DisplayName: Slasher's Machete
+			}
+
+			Theiamaterial: {
+				Tooltip: Used for Nibiric Crafting, obtained from the Nibiru Boss.
+				DisplayName: Theiamaterial
+			}
+
+			NibiruThePrimalBeing: {
+				Tooltip: Summons Nibiru the Primal Being
+				DisplayName: Nibiru the Primal Being
+			}
+
+			SliferTheSkyDragon: {
+				Tooltip:
+					'''
+					Divine, Divine-Beast
+					30 charges
+					Channel a large beam of energy that will arc lighting to any enemies that get near
+					The longer it is held, the more charges it will consume
+					'''
+				DisplayName: Slifer the Sky Dragon
+			}
+
+			ToonWorldWeapon: {
+				Tooltip:
+					'''
+					Shoot music notes that damage enemies and bounce off tiles
+					Continuous shooting gives the Toon World buff, which increases your damage and attack speed
+					Getting kills will spawn a large note that will bounce multiple times and does more damage
+					'''
+				DisplayName: Tune World
+			}
+
+			ToonWorldCard: {
+				DisplayName: Toon World
+				Tooltip:
+					'''
+					Spell
+					Pay 100 life to gain the Toon World buff, which buffs your damage and movement speed.
+					'''
+			}
+
+			BEUltimateDragon: {
+				Tooltip:
+					'''
+					Light, Dragon
+					Fires a trio of lazers that decimate any enemies in their path while piercing through all enemies and tiles.
+					Fires a special projectile when Kaiba's Cloak is equiped
+					'''
+				DisplayName: Blue-Eyes Ultimate Dragon
+			}
+
+			NibiruSummon: {
+				Tooltip:
+					'''
+					Summon a orbiting Nibiru projectile that has contact damage and will knockback enemies.
+					If any more are summoned, they will orbit the main Nibiru, up to 3, which then a new larger Nibiru will be summoned.
+					'''
+				DisplayName: Nibiru Staff
+			}
+
+			EmergencyTeleport: {
+				DisplayName: Emergency Teleport
+				Tooltip: ""
+			}
+
+			TheiaThePrimalBeing: {
+				DisplayName: Theia The Primal Being
+				Tooltip: ""
+			}
+
+			BarkionsHamaxe: {
+				DisplayName: Barkions Hamaxe
+				Tooltip: ""
 			}
 		}
 
@@ -2362,7 +2474,7 @@ Mods: {
 
 			BleedDebuff: {
 				DisplayName: Bleed Debuff
-				Description: Take 1% of max health as damage
+				Description: Take 1% of max health as damage per second, up to 20 damage.
 			}
 
 			CurseOfDragonBuff: {
@@ -2508,6 +2620,16 @@ Mods: {
 			DrillagoBuff: {
 				Description: Increases mining speed by 25% and attack speed by 10%.
 				DisplayName: Drillago Buff
+			}
+
+			ToonEncoreBuff: {
+				Description: Increases damage and movement speed.
+				DisplayName: Toon Encore Buff
+			}
+
+			NibiruSummonBuff: {
+				Description: Mods.NaturiumMod.Buffs.NibiruSummonBuff.Description
+				DisplayName: Nibiru Summon Buff
 			}
 		}
 

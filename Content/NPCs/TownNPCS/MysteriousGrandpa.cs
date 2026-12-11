@@ -1,11 +1,9 @@
-﻿using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Cards;
-using NaturiumMod.Content.Items.Cards.Fusion;
-using NaturiumMod.Content.Items.Cards.LOB;
-using NaturiumMod.Content.Items.Cards.LOB.ShortPrint;
-using NaturiumMod.Content.Items.Cards.LOB.UltraRares;
-using NaturiumMod.Content.Items.Cards.PSA;
-using NaturiumMod.Content.Items.CardSpecific.Accessories;
+using NaturiumMod.Content.Helpers;
+using NaturiumMod.Content.Cards;
+using NaturiumMod.Content.Cards.Fusion;
+using NaturiumMod.Content.Cards.LOB;
+using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Cards.Gear;
 using NaturiumMod.Content.Projectiles.Melee;
 using System;
 using System.Collections.Generic;
