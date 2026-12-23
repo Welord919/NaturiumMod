@@ -9,21 +9,17 @@
       <None Include="Content\Tiles\Ores\NibiricCrystalTile.cs" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Aspose.PDF" Version="26.5.0" />
-        <PackageReference Include="CloudinaryDotNet" Version="1.26.2" />
-    </ItemGroup>
-    <ItemGroup>
         <Reference Include="Consolaria">
-          <HintPath>..\ModAssemblies\Consolaria_v2.2.3.dll</HintPath>
+          <HintPath>libs/Consolaria_v2.2.3.dll</HintPath>
         </Reference>
         <Reference Include="ExampleMod">
-          <HintPath>..\ModAssemblies\ExampleMod_v2026.1.3.1.dll</HintPath>
+          <HintPath>libs/ExampleMod_v2026.1.3.1.dll</HintPath>
         </Reference>
         <Reference Include="StructureHelper">
             <HintPath>libs/StructureHelper_v3.1.0.dll</HintPath>
         </Reference>
         <Reference Include="ThoriumMod">
-          <HintPath>..\ModAssemblies\ThoriumMod_v1.7.2.8.dll</HintPath>
+          <HintPath>libs\ThoriumMod_v1.7.2.8.dll</HintPath>
         </Reference>
     </ItemGroup>
     <ItemGroup>

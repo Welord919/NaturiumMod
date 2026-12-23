@@ -11,16 +11,14 @@ public class ManyGlobalNPC : GlobalNPC
 {
     public override void ModifyShop(NPCShop shop)
     {
-        int[] itemsToAdd = GetItemsToAdd(shop.NpcType);
-        foreach (int item in itemsToAdd)
+        foreach (int item in GetItemsToAdd(shop.NpcType))
         {
             shop.Add(item);
         }
     }
 
-    private static int[] GetItemsToAdd(int npcID)
-    {
-        return npcID switch
+    private static int[] GetItemsToAdd(int npcID) =>
+        npcID switch
         {
             NPCID.Dryad =>
             [
@@ -40,28 +38,34 @@ public class ManyGlobalNPC : GlobalNPC
             ],
             _ => []
         };
-    }
 
     public class NaturesEssenceDrop : GlobalNPC
-
     {
         public override void OnKill(NPC npc)
         {
+            if (!Main.hardMode)
+            {
+                return;
+            }
+
             Player player = Main.player[npc.lastInteraction];
 
-            if (!Main.hardMode)
-                return;
-
             if (!player.ZoneJungle || !player.ZoneRockLayerHeight)
+            {
                 return;
+            }
 
             // Exclude statue-spawned NPCs
             if (npc.SpawnedFromStatue)
+            {
                 return;
+            }
 
             // Exclude critters and town NPCs
             if (npc.friendly || npc.lifeMax <= 5)
+            {
                 return;
+            }
 
             // Drop chance, 1/20
             if (Main.rand.NextBool(20))
@@ -73,7 +77,6 @@ public class ManyGlobalNPC : GlobalNPC
                 );
             }
         }
-
     }
     public class AntiGravityGlobalNPC : GlobalNPC
     {
@@ -95,14 +98,10 @@ public class ManyGlobalNPC : GlobalNPC
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
             // Exclude town NPCs, critters, statues, and dummies
-            if (npc.friendly || npc.lifeMax <= 5 || npc.SpawnedFromStatue)
-                return;
-
-            // 1/1000 drop chance for all valid enemies
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DuelistHat>(), 1000));
+            if (!npc.friendly && npc.lifeMax > 5 && !npc.SpawnedFromStatue)
+            {
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DuelistHat>(), 1000)); // 1/1000 drop chance for all valid enemies
+            }
         }
     }
-
-
-
 }

@@ -121,8 +121,8 @@ namespace NaturiumMod.Content.NPCs.Enemies
         internal static void CommonWormInit(Worm worm)
         {
             // These two properties handle the movement of the worm
-            worm.MoveSpeed = 5.5f;
-            worm.Acceleration = 0.045f;
+            worm.MovementSpeed = 5.5f;
+            worm.MovementAcceleration = 0.045f;
         }
 
         private int attackCounter;
