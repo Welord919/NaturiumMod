@@ -19,7 +19,7 @@
             <HintPath>libs/StructureHelper_v3.1.0.dll</HintPath>
         </Reference>
         <Reference Include="ThoriumMod">
-          <HintPath>libs\ThoriumMod_v1.7.2.8.dll</HintPath>
+          <HintPath>libs/ThoriumMod_v1.7.2.8.dll</HintPath>
         </Reference>
     </ItemGroup>
     <ItemGroup>
