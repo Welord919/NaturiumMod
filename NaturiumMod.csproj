@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
     <!-- Import tModLoader mod properties -->
-    <Import Project="..\tModLoader.targets" />
+    <Import Project="../tModLoader.targets" />
     <!-- General -->
     <PropertyGroup />
     <ItemGroup>
-      <None Include="Content\Items\Tools\StarsteelPickaxe.cs" />
-      <None Include="Content\Tiles\Ores\NibiricCrystalTile.cs" />
+      <None Include="Content/Items/Tools/StarsteelPickaxe.cs" />
+      <None Include="Content/Tiles/Ores/NibiricCrystalTile.cs" />
     </ItemGroup>
     <ItemGroup>
         <Reference Include="Consolaria">
@@ -23,8 +23,8 @@
         </Reference>
     </ItemGroup>
     <ItemGroup>
-      <Folder Include="Content\Items\Weapons\Special\" />
-      <Folder Include="Content\Tiles\CraftingStations\" />
+      <Folder Include="Content/Items/Weapons/Special/" />
+      <Folder Include="Content/Tiles/CraftingStations/" />
     </ItemGroup>
     <!-- References -->
 	
