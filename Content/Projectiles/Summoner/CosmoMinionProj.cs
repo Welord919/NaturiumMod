@@ -8,7 +8,8 @@ namespace NaturiumMod.Content.Projectiles.Summoner;
 
 public class CosmoMinionProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/CosmoMinionProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/CosmoMinionProj";
 
     public override void SetStaticDefaults()
     {
@@ -68,11 +69,11 @@ public class CosmoMinionProj : ModProjectile
     {
         if (owner.dead || !owner.active)
         {
-            owner.ClearBuff(ModContent.BuffType<Buffs.CosmoMinionBuff>());
+            owner.ClearBuff(ModContent.BuffType<StatusEffects.CosmoMinionEffect>());
             return false;
         }
 
-        if (owner.HasBuff(ModContent.BuffType<Buffs.CosmoMinionBuff>()))
+        if (owner.HasBuff(ModContent.BuffType<StatusEffects.CosmoMinionEffect>()))
         {
             Projectile.timeLeft = 2;
         }
@@ -109,7 +110,7 @@ public class CosmoMinionProj : ModProjectile
         float overlapVelocity = 0.04f;
 
         // Fix overlap with other minions
-        foreach (var other in Main.ActiveProjectiles)
+        foreach (Projectile other in Main.ActiveProjectiles)
         {
             if (other.whoAmI != Projectile.whoAmI && other.owner == Projectile.owner && Math.Abs(Projectile.position.X - other.position.X) + Math.Abs(Projectile.position.Y - other.position.Y) < Projectile.width)
             {
@@ -201,8 +202,7 @@ public class CosmoMinionProj : ModProjectile
         }
 
         // Minion doesn't have a target: return to player and idle
-        (speed, inertia) = distanceToIdlePosition > 600f
-            ? (12f, 60f) : (4f, 80f);
+        (speed, inertia) = distanceToIdlePosition > 600f ? (12f, 60f) : (4f, 80f);
 
         if (distanceToIdlePosition > 20f)
         {
@@ -211,8 +211,10 @@ public class CosmoMinionProj : ModProjectile
             vectorToIdlePosition.Normalize();
             vectorToIdlePosition *= speed;
             Projectile.velocity = (Projectile.velocity * (inertia - 1) + vectorToIdlePosition) / inertia;
+            return;
         }
-        else if (Projectile.velocity == Vector2.Zero)
+        
+        if (Projectile.velocity == Vector2.Zero)
         {
             // If there is a case where it's not moving at all, give it a little "poke"
             Projectile.velocity.X = -0.15f;

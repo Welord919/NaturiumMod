@@ -589,15 +589,9 @@ namespace NaturiumMod.Content.Cards.Systems
             );
             if (!leftover.IsAir)
             {
-                player.QuickSpawnClonedItem(
-                    player.GetSource_Misc("TheBinderWithdraw"),
-                    leftover
-                );
+                player.QuickSpawnItem(player.GetSource_Misc("TheBinderWithdraw"), leftover);
             }
-            SoundEngine.PlaySound(
-                SoundID.MenuTick,
-                player.Center
-            );
+            SoundEngine.PlaySound(SoundID.MenuTick, player.Center);
             RefreshRows();
         }
     }
@@ -607,9 +601,7 @@ namespace NaturiumMod.Content.Cards.Systems
         private readonly Item _item;
         private readonly Action<Item, bool> _retrieve;
 
-        public BinderCardRow(
-            Item item,
-            Action<Item, bool> retrieve)
+        public BinderCardRow(Item item, Action<Item, bool> retrieve)
         {
             _item = item;
             _retrieve = retrieve;
@@ -623,13 +615,8 @@ namespace NaturiumMod.Content.Cards.Systems
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            CalculatedStyle d = GetDimensions();
-            Rectangle bounds = new Rectangle(
-                (int)d.X,
-                (int)d.Y,
-                (int)d.Width,
-                (int)d.Height
-            );
+            CalculatedStyle dimensions = GetDimensions();
+            Rectangle bounds = new((int)dimensions.X, (int)dimensions.Y, (int)dimensions.Width, (int)dimensions.Height);
             spriteBatch.Draw(
                 TextureAssets.MagicPixel.Value,
                 bounds,
@@ -638,37 +625,18 @@ namespace NaturiumMod.Content.Cards.Systems
                     : new Color(45, 45, 60, 190)
             );
             if (_item == null || _item.IsAir)
+            {
                 return;
-            Main.DrawItemIcon(
-                spriteBatch,
-                _item,
-                new Vector2(d.X + 25f, d.Y + 22f),
-                Color.White,
-                32f
-            );
-            string displayName = _item.stack > 1
-                ? $"{_item.Name} (x{_item.stack:N0})"
-                : _item.Name;
-            Utils.DrawBorderString(
-                spriteBatch,
-                displayName,
-                new Vector2(d.X + 48f, d.Y + 12f),
-                Color.White,
-                0.8f
-            );
-            Utils.DrawBorderString(
-                spriteBatch,
-                "Left: One   Right: All",
-                new Vector2(d.X + d.Width - 140f, d.Y + 13f),
-                Color.LightGray,
-                0.65f
-            );
+            }
+            Main.DrawItemIcon(spriteBatch, _item, new Vector2(dimensions.X + 25f, dimensions.Y + 22f), Color.White, 32f);
+            string displayName = _item.stack > 1 ? $"{_item.Name} (x{_item.stack:N0})" : _item.Name;
+            Utils.DrawBorderString(spriteBatch, displayName, new Vector2(dimensions.X + 48f, dimensions.Y + 12f), Color.White, 0.8f);
+            Utils.DrawBorderString(spriteBatch, "Left: One   Right: All", new Vector2(dimensions.X + dimensions.Width - 140f, dimensions.Y + 13f), Color.LightGray, 0.65f);
         }
     }
 
     internal class BinderEmptyRow : UIElement
     {
-
         public BinderEmptyRow()
         {
             Height.Set(44f, 0f);
@@ -678,13 +646,7 @@ namespace NaturiumMod.Content.Cards.Systems
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             CalculatedStyle d = GetDimensions();
-            Utils.DrawBorderString(
-                spriteBatch,
-                "No cards stored yet. Drag a card onto The Binder or drop one above.",
-                new Vector2(d.X + 8f, d.Y + 12f),
-                Color.LightGray,
-                0.75f
-            );
+            Utils.DrawBorderString(spriteBatch, "No cards stored yet. Drag a card onto The Binder or drop one above.", new Vector2(d.X + 8f, d.Y + 12f), Color.LightGray, 0.75f);
         }
     }
 
@@ -693,17 +655,18 @@ namespace NaturiumMod.Content.Cards.Systems
     // individual inventory item being right-clicked, not every card of that type.
     public class BinderShiftRightClickGlobalItem : GlobalItem
     {
-        private bool _storedByBinderRightClick;
+        private bool _StoredByBinderRightClick;
 
         public override bool InstancePerEntity => true;
 
         public override bool CanRightClick(Item item)
         {
             if (item == null || item.IsAir || item.ModItem == null)
+            {
                 return false;
+            }
 
-            return TheBinder.IsCard(item) &&
-                BinderStorageSystem.CanShiftRightClickStore(Main.LocalPlayer);
+            return TheBinder.IsCard(item) && BinderStorageSystem.CanShiftRightClickStore(Main.LocalPlayer);
         }
 
         public override void RightClick(Item item, Player player)
@@ -711,18 +674,20 @@ namespace NaturiumMod.Content.Cards.Systems
             // Preserve a card's own right-click ability. Shift-deposit is only
             // supplied for cards which do not already define a right-click action.
             if (item?.ModItem != null && item.ModItem.CanRightClick())
+            {
                 return;
-
-            _storedByBinderRightClick =
-                BinderStorageSystem.TryShiftRightClickStore(player, item);
+            }
+            _StoredByBinderRightClick = BinderStorageSystem.TryShiftRightClickStore(player, item);
         }
 
         public override bool ConsumeItem(Item item, Player player)
         {
-            if (!_storedByBinderRightClick)
+            if (!_StoredByBinderRightClick)
+            {
                 return true;
+            }
 
-            _storedByBinderRightClick = false;
+            _StoredByBinderRightClick = false;
             item.TurnToAir();
 
             // The whole stack has already been copied into the Binder.

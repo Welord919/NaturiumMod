@@ -6,9 +6,10 @@ using Terraria.ObjectData;
 
 namespace NaturiumMod.Content.Tiles.Ores;
 
-internal class StarsteelTile : ModTile
+public class StarsteelTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NibiricStarsteelTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NibiricStarsteelTile";
 
     public override void SetStaticDefaults()
     {

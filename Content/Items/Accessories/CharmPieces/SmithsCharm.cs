@@ -21,12 +21,12 @@ public class SmithsCharm : ModItem
 
     public override void UpdateInventory(Player player)
     {
-        player.AddBuff(ModContent.BuffType<Buffs.SmithsBuff>(), 2);
+        player.AddBuff(ModContent.BuffType<StatusEffects.SmithsEffect>(), 2);
     }
 
     public override void UpdateAccessory(Player player, bool hideVisual)
     {
-        player.AddBuff(ModContent.BuffType<Buffs.SmithsBuff>(), 2);
+        player.AddBuff(ModContent.BuffType<StatusEffects.SmithsEffect>(), 2);
     }
     public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
     {

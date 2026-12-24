@@ -6,11 +6,10 @@ namespace NaturiumMod.Content.NPCs.Critters;
 
 public class AntjawCritter : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/NPCs/AntjawCritter";
+    public override string Texture =>
+        "NaturiumMod/Assets/NPCs/AntjawCritter";
 
-    public override void SetStaticDefaults()
-    {
-    }
+    public override void SetStaticDefaults() {}
 
     public override void SetDefaults()
     {

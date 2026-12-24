@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Cards.Fusion;
 using NaturiumMod.Content.Cards.Gear;
 using NaturiumMod.Content.Cards.Systems;
+using NaturiumMod.Content.Projectiles.Melee;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

@@ -6,7 +6,8 @@ namespace NaturiumMod.Content.Projectiles.Ranged;
 
 public class ExteriosFangProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/ExteriosFangProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/ExteriosFangProj";
 
     public override void SetDefaults()
     {

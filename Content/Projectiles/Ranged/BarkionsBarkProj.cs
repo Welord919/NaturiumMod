@@ -6,7 +6,8 @@ namespace NaturiumMod.Content.Projectiles.Ranged;
 
 public class BarkionsBarkProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/BarkionsBarkProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/BarkionsBarkProj";
 
     public override void SetDefaults()
     {

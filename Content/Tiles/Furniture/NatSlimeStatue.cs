@@ -1,5 +1,4 @@
-﻿using NaturiumMod.Content.Helpers;
-using NaturiumMod.Content.Items.Materials;
+﻿using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -8,7 +7,8 @@ namespace NaturiumMod.Content.Tiles.Furniture;
 
 public class NatSlimeStatue : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NatSlimeStatue";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NatSlimeStatue";
 
     public override void SetDefaults()
     {
@@ -21,8 +21,8 @@ public class NatSlimeStatue : ModItem
     public override void AddRecipes()
     {
         CreateRecipe(1)
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 50)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 50)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }

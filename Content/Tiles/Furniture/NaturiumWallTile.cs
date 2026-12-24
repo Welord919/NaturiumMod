@@ -7,7 +7,9 @@ namespace NaturiumMod.Content.Tiles.Furniture;
 
 public class NaturiumWallTile : ModWall
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NaturiumWallTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NaturiumWallTile";
+    
     public override void SetStaticDefaults()
     {
         Main.wallHouse[Type] = true;

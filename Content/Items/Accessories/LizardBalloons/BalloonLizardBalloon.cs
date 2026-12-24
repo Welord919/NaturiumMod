@@ -1,4 +1,4 @@
-﻿using NaturiumMod.Content.NPCs.Enemies;
+﻿using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

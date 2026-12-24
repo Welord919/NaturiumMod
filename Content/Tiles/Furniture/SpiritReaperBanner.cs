@@ -1,0 +1,18 @@
+using Terraria;
+using Terraria.Enums;
+using Terraria.ModLoader;
+
+namespace NaturiumMod.Content.Tiles.Furniture;
+
+public class SpiritReaperBanner : ModItem
+{
+  public override string Texture => "NaturiumMod/Assets/Tiles/SpiritReaperBanner";
+
+  public override void SetDefaults()
+  {
+    Item.DefaultToPlaceableTile(ModContent.TileType<EnemyBanner>(), (int)EnemyBanner.StyleID.SpiritReaper);
+    Item.width = 10;
+    Item.height = 24;
+    Item.SetShopValues(ItemRarityColor.Blue1, Item.buyPrice(silver: 10));
+  }
+}

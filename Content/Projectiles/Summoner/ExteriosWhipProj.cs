@@ -11,7 +11,8 @@ namespace NaturiumMod.Content.Projectiles.Summoner;
 
 public class ExteriosWhipProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/ExteriosWhipProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/ExteriosWhipProj";
 
     public override void SetStaticDefaults()
     {
@@ -64,12 +65,10 @@ public class ExteriosWhipProj : ModProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
-        List<Vector2> points = new();
+        List<Vector2> points = [];
         Projectile.FillWhipControlPoints(Projectile, points);
 
-        SpriteEffects flip = Projectile.spriteDirection < 0
-            ? SpriteEffects.None
-            : SpriteEffects.FlipHorizontally;
+        SpriteEffects flip = Projectile.spriteDirection < 0 ? SpriteEffects.None :  SpriteEffects.FlipHorizontally;
 
         Texture2D texture = TextureAssets.Projectile[Type].Value;
 

@@ -1,174 +1,116 @@
 ﻿using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Items.Weapons.Magic;
+using NaturiumMod.Content.Projectiles;
 using NaturiumMod.Content.Tiles.Furniture;
 using Terraria;
-using Terraria.Enums;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace NaturiumMod.Content.NPCs.Enemies
+namespace NaturiumMod.Content.NPCs.Enemies;
+
+public class SpiritReaper : ModNPC
 {
-    public class SpiritReaper : ModNPC
+    private int _AttackTimer;
+
+    public override string Texture =>
+        "NaturiumMod/Assets/NPCs/SpiritReaperNPC";
+
+    public override void SetStaticDefaults()
     {
-        public override string Texture => "NaturiumMod/Assets/NPCs/SpiritReaperNPC";
+        Main.npcFrameCount[NPC.type] = 3;
 
-        private int attackTimer;
+        // Bestiary drawing tweaks
+        NPCID.Sets.NPCBestiaryDrawModifiers value = new() { Velocity = 1f };
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
+    }
 
-        public override void SetStaticDefaults()
-        {
-            Main.npcFrameCount[NPC.type] = 3;
+    public override void SetDefaults()
+    {
+        NPC.width = 34;
+        NPC.height = 48;
 
-            // Bestiary drawing tweaks
-            NPCID.Sets.NPCBestiaryDrawModifiers value = new()
-            {
-                Velocity = 1f
-            };
-            NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
-        }
+        NPC.damage = 30;
+        NPC.defense = 12;
+        NPC.lifeMax = 180;
 
-        public override void SetDefaults()
-        {
-            NPC.width = 34;
-            NPC.height = 48;
+        NPC.HitSound = SoundID.NPCHit1;
+        NPC.DeathSound = SoundID.NPCDeath6;
 
-            NPC.damage = 30;
-            NPC.defense = 12;
-            NPC.lifeMax = 180;
+        NPC.value = 200f;
+        NPC.knockBackResist = 0.2f;
 
-            NPC.HitSound = SoundID.NPCHit1;
-            NPC.DeathSound = SoundID.NPCDeath6;
+        // ✔ REAL DARK CASTER AI
+        NPC.aiStyle = NPCAIStyleID.Caster;
+        AIType = NPCID.DarkCaster;
+        AnimationType = NPCID.DarkCaster;
 
-            NPC.value = 200f;
-            NPC.knockBackResist = 0.2f;
-
-            // ✔ REAL DARK CASTER AI
-            NPC.aiStyle = NPCAIStyleID.Caster;
-            AIType = NPCID.DarkCaster;
-            AnimationType = NPCID.DarkCaster;
-
-            // Banner
-            Banner = NPC.type;
-            BannerItem = ModContent.ItemType<SpiritReaperBanner>();
-        }
-
-        // --------------------------
-        //      CUSTOM ATTACK
-        // --------------------------
-        public override void AI()
-        {
-            attackTimer++;
-
-            if (attackTimer >= 120 && Main.netMode != NetmodeID.MultiplayerClient)
-            {
-                attackTimer = 0;
-
-                Player target = Main.player[NPC.target];
-                Vector2 direction = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 8f;
-
-                Projectile.NewProjectile(
-                    NPC.GetSource_FromAI(),
-                    NPC.Center,
-                    direction,
-                    ModContent.ProjectileType<SpiritScytheHostile>(),
-                    12,
-                    1f
-                );
-
-                NPC.netUpdate = true;
-            }
-
-            // BLOCK VANILLA PROJECTILES
-            NPC.localAI[0] = 0f;
-            NPC.localAI[1] = 0f;
-            NPC.ai[2] = 1f;
-        }
-
-        // --------------------------
-        //      LOOT TABLE
-        // --------------------------
-        public override void ModifyNPCLoot(NPCLoot npcLoot)
-        {
-            // Copy Dark Caster drops
-            var casterDrops = Main.ItemDropsDB.GetRulesForNPCID(NPCID.DarkCaster, false);
-            foreach (var rule in casterDrops)
-                npcLoot.Add(rule);
-
-            // Your custom drops
-            npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ReapersArm>(), 500, 1, 1));
-        }
-
-        // --------------------------
-        //      SPAWN RULES
-        // --------------------------
-        public override float SpawnChance(NPCSpawnInfo spawnInfo)
-        {
-            if (spawnInfo.Player.ZoneDungeon)
-                return 0.08f;
-
-            return 0f;
-        }
-
-        // --------------------------
-        //      BESTIARY ENTRY
-        // --------------------------
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
-        {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[]
-            {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheDungeon,
-                new FlavorTextBestiaryInfoElement(
-                    "A resiliant spirit that took control of a Dark Caster. It reaps wandering souls with spectral scythes."
-                )
-            });
-        }
+        // Banner
+        Banner = NPC.type;
+        BannerItem = ModContent.ItemType<SpiritReaperBanner>();
     }
 
     // --------------------------
-    //      BANNER ITEM
+    //      CUSTOM ATTACK
     // --------------------------
-    public class SpiritReaperBanner : ModItem
+    public override void AI()
     {
-        public override string Texture => "NaturiumMod/Assets/Tiles/SpiritReaperBanner";
-
-        public override void SetDefaults()
+        _AttackTimer++;
+        if (_AttackTimer >= 120 && Main.netMode != NetmodeID.MultiplayerClient)
         {
-            Item.DefaultToPlaceableTile(ModContent.TileType<EnemyBanner>(), (int)EnemyBanner.StyleID.SpiritReaper);
-            Item.width = 10;
-            Item.height = 24;
-            Item.SetShopValues(ItemRarityColor.Blue1, Item.buyPrice(silver: 10));
+            _AttackTimer = 0;
+
+            Player target = Main.player[NPC.target];
+            Vector2 direction = (target.Center - NPC.Center).SafeNormalize(Vector2.UnitX) * 8f;
+
+            Projectile.NewProjectile(
+                NPC.GetSource_FromAI(),
+                NPC.Center,
+                direction,
+                ModContent.ProjectileType<SpiritScytheHostile>(),
+                12,
+                1f
+            );
+
+            NPC.netUpdate = true;
         }
+
+        // BLOCK VANILLA PROJECTILES
+        NPC.localAI[0] = 0f;
+        NPC.localAI[1] = 0f;
+        NPC.ai[2] = 1f;
     }
 
     // --------------------------
-    //      HOSTILE PROJECTILE
+    //      LOOT TABLE
     // --------------------------
-    public class SpiritScytheHostile : ModProjectile
+    public override void ModifyNPCLoot(NPCLoot npcLoot)
     {
-        public override string Texture => "NaturiumMod/Assets/Projectiles/SpiritScytheProj";
-
-        public override void SetDefaults()
+        // Copy Dark Caster drops
+        IItemDropRule[] casterDrops = [.. Main.ItemDropsDB.GetRulesForNPCID(NPCID.DarkCaster, false)];
+        foreach (IItemDropRule rule in casterDrops)
         {
-            Projectile.width = 50;
-            Projectile.height = 45;
-
-            Projectile.hostile = true;
-            Projectile.penetrate = -1;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-
-            Projectile.timeLeft = 300;
-            Projectile.light = 0.6f;
+            npcLoot.Add(rule);
         }
+        npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<ReapersArm>(), 500, 1, 1));
+    }
 
-        public override void AI()
-        {
-            Projectile.rotation += 0.25f;
-            Projectile.velocity *= 0.99f;
+    // --------------------------
+    //      SPAWN RULES
+    // --------------------------
+    public override float SpawnChance(NPCSpawnInfo spawnInfo) =>
+        spawnInfo.Player.ZoneDungeon ? 0.08f : 0f;
 
-            if (Main.rand.NextBool(3))
-                Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Ghost);
-        }
+    // --------------------------
+    //      BESTIARY ENTRY
+    // --------------------------
+    public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+    {
+        bestiaryEntry.Info.AddRange(
+        [
+            BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheDungeon,
+            new FlavorTextBestiaryInfoElement("A resiliant spirit that took control of a Dark Caster. It reaps wandering souls with spectral scythes.")
+        ]);
     }
 }

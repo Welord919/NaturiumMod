@@ -7,7 +7,8 @@ namespace NaturiumMod.Content.Tiles.Furniture;
 
 public class PlaguespreaderBannerTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/PlaguespreaderBannerTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/PlaguespreaderBannerTile";
 
     public override void SetStaticDefaults()
     {

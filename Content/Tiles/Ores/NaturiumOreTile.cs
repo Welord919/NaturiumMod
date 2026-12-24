@@ -6,9 +6,10 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Tiles.Ores;
 
-internal class NaturiumOreTile : ModTile
+public class NaturiumOreTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NaturiumOreTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NaturiumOreTile";
 
     public override void SetStaticDefaults()
     {

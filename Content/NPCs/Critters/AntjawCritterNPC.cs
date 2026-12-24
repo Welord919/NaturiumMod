@@ -12,7 +12,8 @@ namespace NaturiumMod.Content.NPCs.Critters;
 
 public class AntjawCritterNPC : ModNPC
 {
-    public override string Texture => "NaturiumMod/Assets/NPCs/AntjawCritterNPC";
+    public override string Texture =>
+        "NaturiumMod/Assets/NPCs/AntjawCritterNPC";
 
     public override void SetStaticDefaults()
     {
@@ -66,14 +67,12 @@ public class AntjawCritterNPC : ModNPC
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         Texture2D critterTexture = TextureAssets.Npc[NPC.type].Value;
-
         Vector2 drawPosition = NPC.Center - screenPos + Vector2.UnitY;
         drawPosition.Y += DrawOffsetY;
-
-        SpriteEffects direction = NPC.direction == 1
-            ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+        SpriteEffects direction = NPC.direction == 1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
         spriteBatch.Draw(critterTexture, drawPosition, NPC.frame, NPC.GetAlpha(drawColor), NPC.rotation, NPC.frame.Size() * 0.5f, NPC.scale, direction, 0f);
+        
         return false;
     }
 
@@ -85,17 +84,15 @@ public class AntjawCritterNPC : ModNPC
     public override float SpawnChance(NPCSpawnInfo spawnInfo) =>
         SpawnCondition.OverworldDay.Chance * 0.06f;
 
-    public override Color? GetAlpha(Color drawColor)
-    {
-        // Apply an earthy green glow by shifting channels towards muted green tones.
-        return drawColor with
+    // Apply an earthy green glow by shifting channels towards muted green tones.
+    public override Color? GetAlpha(Color drawColor) =>
+        drawColor with
         {
             R = Utils.Clamp<byte>(drawColor.R, 60, 120),   // reduce red component for less magenta
             G = Utils.Clamp<byte>(drawColor.G, 180, 240),  // emphasize green for the glow
             B = Utils.Clamp<byte>(drawColor.B, 60, 150),   // keep blue moderate to avoid cyan
             A = 255                                        // full opacity
         };
-    }
 
     public override bool PreAI() => true;
 }

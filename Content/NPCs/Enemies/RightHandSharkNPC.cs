@@ -7,11 +7,10 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.NPCs.Enemies;
 
-
-
 public class RightHandSharkNPC : ModNPC
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Shark/RightHandSharkNPC";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Shark/RightHandSharkNPC";
 
     public override void SetStaticDefaults()
     {
@@ -44,38 +43,33 @@ public class RightHandSharkNPC : ModNPC
         NPC.spriteDirection = NPC.direction;
 
         NPC.frameCounter++;
-
-        if (NPC.frameCounter >= 6)
+        if (NPC.frameCounter < 6)
         {
-            NPC.frameCounter = 0;
-            NPC.frame.Y += frameHeight;
+            return;
+        }
 
-            if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
-                NPC.frame.Y = 0;
+        NPC.frameCounter = 0;
+        NPC.frame.Y += frameHeight;
+        if (NPC.frame.Y >= frameHeight * Main.npcFrameCount[NPC.type])
+        {
+            NPC.frame.Y = 0;
         }
     }
 
-
-    public override float SpawnChance(NPCSpawnInfo spawnInfo)
-    {
-        bool ocean = spawnInfo.Player.ZoneBeach;
-        bool underwater = spawnInfo.Water;
-
-        if (ocean && underwater)
-            return 0.15f; // 15% of ocean spawns
-
-        return 0f;
-    }
+    public override float SpawnChance(NPCSpawnInfo spawnInfo) =>
+        spawnInfo.Player.ZoneBeach && spawnInfo.Water ? 0.15f : 0f;
 
     public override void HitEffect(NPC.HitInfo hit)
     {
-        if (NPC.life <= 0)
+        if (NPC.life > 0)
         {
-            for (int i = 1; i <= 4; i++)
-            {
-                int goreType = ModContent.Find<ModGore>($"NaturiumMod/SharkGore{i}").Type;
-                Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, goreType);
-            }
+            return;
+        }
+        
+        for (int i = 1; i <= 4; i++)
+        {
+            int goreType = ModContent.Find<ModGore>($"NaturiumMod/SharkGore{i}").Type;
+            Gore.NewGore(NPC.GetSource_Death(), NPC.position, NPC.velocity, goreType);
         }
     }
 
@@ -89,11 +83,11 @@ public class RightHandSharkNPC : ModNPC
 
     public override void SetBestiary(BestiaryDatabase database, BestiaryEntry entry)
     {
-        entry.Info.AddRange(new IBestiaryInfoElement[]
-        {
+        entry.Info.AddRange(
+        [
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Ocean,
                 new FlavorTextBestiaryInfoElement("A vicious shark that attacks with its giant blades on its back.")
-        });
+        ]);
     }
 }
 

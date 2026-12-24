@@ -2,14 +2,10 @@
 using NaturiumMod.Content.Cards.Systems;
 using Terraria;
 using Terraria.ID;
-
 public class SkullServant : BaseCardRare, IMillenniumEyeWeaponDropCard
-
-
 {
     float IMillenniumEyeWeaponDropCard.MillenniumEyeDropChance
     => 0.20f;
-
     bool IMillenniumEyeWeaponDropCard.CanDropFromMillenniumEye(NPC npc)
     {
         return npc.type == NPCID.Skeleton
@@ -25,14 +21,7 @@ public class SkullServant : BaseCardRare, IMillenniumEyeWeaponDropCard
             || npc.type == NPCID.DarkCaster
             || npc.type == NPCID.ArmoredSkeleton;
     }
-
     public override string Texture => "NaturiumMod/Assets/Items/Cards/LOB/NoEffects/SkullServant";
-
-
     public override string CardSubtype => "Zombie";
-
-
     public override string CardAttribute => "Dark";
-
-
 }

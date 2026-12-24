@@ -8,7 +8,8 @@ namespace NaturiumMod.Content.Tiles.Blocks;
 
 public class NaturiumBrickTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NaturiumBrickTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NaturiumBrickTile";
 
     public override void SetStaticDefaults()
     {

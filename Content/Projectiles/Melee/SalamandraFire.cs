@@ -6,9 +6,12 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+namespace NaturiumMod.Content.Projectiles.Melee;
+
 public class SalamandraFireProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/SalamandraFireProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/SalamandraFireProj";
 
     public override void SetDefaults()
     {
@@ -62,8 +65,7 @@ public class SalamandraFireProj : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         Texture2D tex = Terraria.GameContent.TextureAssets.Projectile[Projectile.type].Value;
-
-        Vector2 origin = new Vector2(tex.Width / 2f, tex.Height / 2f);
+        Vector2 origin = new(tex.Width / 2f, tex.Height / 2f);
 
         Main.EntitySpriteDraw(
             tex,

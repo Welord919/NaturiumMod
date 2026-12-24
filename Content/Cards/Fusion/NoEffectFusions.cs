@@ -1,24 +1,21 @@
-namespace NaturiumMod.Content.Cards.Fusion;
-
-
-public class Dragoness : NoEffectFusionBase
-{
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Dragoness";
-}
-public class FlowerWolf : NoEffectFusionBase
-{
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/FlowerWolf";
-}
-
-public class Fusionist : NoEffectFusionBase //Used in Crafting
-{
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Fusionist";
-}
-public class Karbonala : NoEffectFusionBase
-{
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Karbonala";
-}
-public class Charubin : NoEffectFusionBase //Used in Crafting
-{
-    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Charubin";
+namespace NaturiumMod.Content.Cards.Fusion;
+public class Dragoness : NoEffectFusionBase
+{
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Dragoness";
+}
+public class FlowerWolf : NoEffectFusionBase
+{
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/FlowerWolf";
+}
+public class Fusionist : NoEffectFusionBase //Used in Crafting
+{
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Fusionist";
+}
+public class Karbonala : NoEffectFusionBase
+{
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Karbonala";
+}
+public class Charubin : NoEffectFusionBase //Used in Crafting
+{
+    public override string Texture => "NaturiumMod/Assets/Items/Cards/Fusion/NoEffects/Charubin";
 }

@@ -7,7 +7,8 @@ namespace NaturiumMod.Content.Items.Materials;
 
 public class Theiamaterial : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Materials/Theiamaterial";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Materials/Theiamaterial";
 
     public override void SetStaticDefaults()
     {

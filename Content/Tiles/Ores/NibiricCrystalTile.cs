@@ -8,7 +8,8 @@ namespace NaturiumMod.Content.Tiles;
 
 public class NibiricCrystalTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NibiricCrystalTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NibiricCrystalTile";
 
     public override void SetStaticDefaults()
     {

@@ -2631,6 +2631,46 @@ Mods: {
 				Description: Mods.NaturiumMod.Buffs.NibiruSummonBuff.Description
 				DisplayName: Nibiru Summon Buff
 			}
+
+			AntiGravityDebuff: {
+				DisplayName: Anti Gravity Debuff
+				Description: Mods.NaturiumMod.Buffs.AntiGravityDebuff.Description
+			}
+
+			DecayEffect: {
+				DisplayName: Decay Effect
+				Description: Mods.NaturiumMod.Buffs.DecayEffect.Description
+			}
+
+			CosmoMinionEffect: {
+				Description: Mods.NaturiumMod.Buffs.CosmoMinionEffect.Description
+				DisplayName: Cosmo Minion Effect
+			}
+
+			AntiGravityEffect: {
+				Description: Mods.NaturiumMod.Buffs.AntiGravityEffect.Description
+				DisplayName: Anti Gravity Effect
+			}
+
+			MosquitoPotionEffect: {
+				DisplayName: Mosquito Potion Effect
+				Description: Mods.NaturiumMod.Buffs.MosquitoPotionEffect.Description
+			}
+
+			PlagueInfusionEffect: {
+				DisplayName: Plague Infusion Effect
+				Description: Mods.NaturiumMod.Buffs.PlagueInfusionEffect.Description
+			}
+
+			SmithsEffect: {
+				DisplayName: Smiths Effect
+				Description: Mods.NaturiumMod.Buffs.SmithsEffect.Description
+			}
+
+			UltimateBuildPotionEffect: {
+				DisplayName: Ultimate Build Potion Effect
+				Description: Mods.NaturiumMod.Buffs.UltimateBuildPotionEffect.Description
+			}
 		}
 
 		WorldGen.ExampleOrePassMessage: Naturium Ore

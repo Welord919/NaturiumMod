@@ -223,7 +223,7 @@ namespace NaturiumMod.Content.Items.Weapons
     public class NibiruSummonBuff : ModBuff
     {
         public override string Texture =>
-            "NaturiumMod/Assets/BuffsDebuffs/NibiruBuff";
+            "NaturiumMod/Assets/StatusEffects/NibiruBuff";
 
         public override void SetStaticDefaults()
         {

@@ -5,7 +5,8 @@ namespace NaturiumMod.Content.Projectiles.Ranged;
 
 public class AnvilLProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/AnvilLProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/AnvilLProj";
 
     public override void SetDefaults()
     {

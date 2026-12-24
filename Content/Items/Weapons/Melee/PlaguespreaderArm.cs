@@ -1,4 +1,4 @@
-﻿using NaturiumMod.Content.BuffsDebuffs;
+﻿using NaturiumMod.Content.StatusEffects;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -35,7 +35,7 @@ namespace NaturiumMod.Content.Items.Weapons.Melee
         public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone)
         {
             // Apply decay debuff
-            target.AddBuff(ModContent.BuffType<DecayDebuff>(), 300);
+            target.AddBuff(ModContent.BuffType<DecayEffect>(), 300);
 
             // If the hit killed the NPC → grant speed buff
             if (target.life <= 0 && !target.friendly && target.damage > 0)

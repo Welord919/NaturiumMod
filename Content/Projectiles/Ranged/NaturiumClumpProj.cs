@@ -7,7 +7,8 @@ namespace NaturiumMod.Content.Projectiles.Ranged;
 
 public class NaturiumClumpProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/NaturiumClumpProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/NaturiumClumpProj";
 
     public override void SetStaticDefaults()
     {

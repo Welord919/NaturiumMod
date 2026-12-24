@@ -37,7 +37,7 @@ public class CosmoItem : ModItem
         // These below are needed for a minion weapon
         Item.noMelee = true; // this item doesn't do any melee damage
         Item.DamageType = DamageClass.Summon;
-        Item.buffType = ModContent.BuffType<Buffs.CosmoMinionBuff>();
+        Item.buffType = ModContent.BuffType<StatusEffects.CosmoMinionEffect>();
         Item.shoot = ModContent.ProjectileType<CosmoMinionProj>();
 
     }

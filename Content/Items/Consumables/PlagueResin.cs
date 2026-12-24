@@ -1,4 +1,4 @@
-﻿using NaturiumMod.Content.BuffsDebuffs;
+﻿using NaturiumMod.Content.StatusEffects;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
@@ -23,7 +23,7 @@ public class PlagueResin : ModItem
         Item.rare = ItemRarityID.Green;
         Item.value = Item.sellPrice(silver: 5);
 
-        Item.buffType = ModContent.BuffType<PlagueInfusionBuff>();
+        Item.buffType = ModContent.BuffType<PlagueInfusionEffect>();
         Item.buffTime = 60 * 60 * 5;
     }
     public override void AddRecipes()

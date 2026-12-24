@@ -17,7 +17,8 @@ public class CameliaTile : ModTile
 {
     // Number of growth stages (0 .. MaxStage-1). Each stage is one tile frame column (assumes 16px frames).
     private const int MaxStage = 4;
-    public override string Texture => "NaturiumMod/Assets/Tiles/CameliaTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/CameliaTile";
 
     public override void SetStaticDefaults()
     {
@@ -42,11 +43,7 @@ public class CameliaTile : ModTile
     public override bool PreDraw(int i, int j, SpriteBatch spriteBatch)
     {
         Tile tile = Framing.GetTileSafely(i, j);
-
-        int frameX = tile.TileFrameX;
-        int frameY = tile.TileFrameY;
-        Rectangle source = new(frameX, frameY, 16, 16);
-
+        Rectangle source = new(tile.TileFrameX, tile.TileFrameY, 16, 16);
         Texture2D texture = TextureAssets.Tile[Type].Value;
 
         // Proper offscreen handling
@@ -141,25 +138,24 @@ public class CameliaTile : ModTile
         }
 
         Tile tile = Framing.GetTileSafely(i, j);
-        int stage = tile.TileFrameX / 18;
-        if (stage >= MaxStage - 1)
-        {
-            // drop one Camelia flower and 1-2 seeds
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<Camelia>());
-            int seedCount = Main.rand.Next(1, 3);
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<CameliaSeeds>(), seedCount);
-        }
+        DropMatureCamelia(i, j, tile.TileFrameX);
     }
 
     public override void KillMultiTile(int i, int j, int frameX, int frameY)
     {
-        int stage = frameX / 18;
-        if (stage >= MaxStage - 1)
+        DropMatureCamelia(i, j, frameX);
+    }
+
+    private void DropMatureCamelia(int i, int j, int frameX)
+    {
+        if (frameX / 18 < MaxStage - 1)
         {
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<Camelia>());
-            int seedCount = Main.rand.Next(1, 3);
-            Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<CameliaSeeds>(), seedCount);
+            return;
         }
+
+        Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<Camelia>());
+        int seedCount = Main.rand.Next(1, 3);
+        Item.NewItem(new EntitySource_TileBreak(i, j), i * 16, j * 16, 16, 16, ModContent.ItemType<CameliaSeeds>(), seedCount);
     }
 
     // Prevent placement on bad tiles: allow only on Jungle grass and regular grass/mud (adjustable)

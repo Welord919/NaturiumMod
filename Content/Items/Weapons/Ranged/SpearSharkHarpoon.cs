@@ -1,4 +1,4 @@
-﻿using NaturiumMod.Content.BuffsDebuffs;
+﻿using NaturiumMod.Content.StatusEffects;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

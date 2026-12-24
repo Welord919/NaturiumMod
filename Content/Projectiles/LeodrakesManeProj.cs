@@ -7,7 +7,8 @@ namespace NaturiumMod.Content.Projectiles;
 
 public class LeodrakesManeProj : ModProjectile
 {
-    public override string Texture => "NaturiumMod/Assets/Projectiles/LeodrakesManeProj";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/LeodrakesManeProj";
 
     public override void SetDefaults()
     {

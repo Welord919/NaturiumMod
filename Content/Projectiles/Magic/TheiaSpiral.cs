@@ -1,6 +1,5 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
@@ -12,11 +11,12 @@ public class TheiaSpiral : ModProjectile
 {
     private const int Duration = 90;
     private const float MaximumRadius = 900f;
-    private bool[] damagedNPCs = new bool[Main.maxNPCs];
+    private readonly bool[] _DamagedNPCs = new bool[Main.maxNPCs];
 
     // This projectile is drawn entirely in PreDraw. Use an existing placeholder
     // texture so loading the projectile does not depend on a missing asset.
-    public override string Texture => "NaturiumMod/Assets/Projectiles/Blank";
+    public override string Texture =>
+        "NaturiumMod/Assets/Projectiles/Blank";
 
     public override void SetDefaults()
     {
@@ -67,15 +67,17 @@ public class TheiaSpiral : ModProjectile
         }
 
         if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
             return;
-
+        }
+        
         float progress = 1f - Projectile.timeLeft / (float)Duration;
         float radius = MathHelper.Lerp(40f, MaximumRadius, progress);
         foreach (NPC npc in Main.npc)
         {
             if (npc.whoAmI < 0 ||
-                npc.whoAmI >= damagedNPCs.Length ||
-                damagedNPCs[npc.whoAmI] ||
+                npc.whoAmI >= _DamagedNPCs.Length ||
+                _DamagedNPCs[npc.whoAmI] ||
                 !npc.active ||
                 npc.lifeMax <= 0 ||
                 npc.lifeMax >= 250 ||
@@ -84,7 +86,7 @@ public class TheiaSpiral : ModProjectile
                 continue;
             }
 
-            damagedNPCs[npc.whoAmI] = true;
+            _DamagedNPCs[npc.whoAmI] = true;
             int hitDirection = npc.Center.X >= owner.Center.X ? 1 : -1;
             npc.SimpleStrikeNPC(Projectile.damage, hitDirection);
         }
@@ -93,11 +95,15 @@ public class TheiaSpiral : ModProjectile
     public override bool PreDraw(ref Color lightColor)
     {
         if (Projectile.owner < 0 || Projectile.owner >= Main.player.Length)
+        {
             return false;
+        }
 
         Player owner = Main.player[Projectile.owner];
         if (!owner.active)
+        {
             return false;
+        }
 
         float progress = 1f - Projectile.timeLeft / (float)Duration;
         float radius = MathHelper.Lerp(40f, MaximumRadius, progress);

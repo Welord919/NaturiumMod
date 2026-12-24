@@ -1,7 +1,6 @@
 using Terraria.ModLoader;
 
-namespace NaturiumMod.Content.Tiles.Furniture
-{
+namespace NaturiumMod.Content.Tiles.Furniture;
 
 
     // This tile is for enemy banners (https://terraria.wiki.gg/wiki/Banners_(enemy)). Several ModNPC in ExampleMod (ExampleZombieThief and PartyZombie) share a banner with an existing enemy, but the enemies represented in this tile have their own.
@@ -14,15 +13,16 @@ namespace NaturiumMod.Content.Tiles.Furniture
     //   4. Assign the banner in each ModNPC that shares the banner. Do this by setting ModNPC.Banner and ModNPC.BannerItem in ModNPC.SetDefaults. In addition, call the RegisterStyle method as well in ModNPC.SetDefaults for the representative ModNPC. See ExampleCustomAISlimeNPC.SetDefaults and ExampleWormHead/Body/Tail.SetDefaults for examples.
     public class EnemyBanner : ModBannerTile
     {
-        public override string Texture => "NaturiumMod/Assets/Tiles/EnemyBanner";
+        public override string Texture =>
+					"NaturiumMod/Assets/Tiles/EnemyBanner";
         // This enum keeps our code clean and readable.
         // Each enum entry has a numerical value (0, 1, ...) which corresponds to the tile style of the placed banner.
         public enum StyleID
         {
-            PlagueWormHead,
-            NatSlime,
-            Plaguespreader,
-            SpiritReaper
+            PlagueWormHead = 0,
+            NatSlime = 1,
+            Plaguespreader = 2,
+            SpiritReaper = 3
         }
     }
 
@@ -75,4 +75,3 @@ namespace NaturiumMod.Content.Tiles.Furniture
 		}
 	}
 	*/
-}

@@ -10,7 +10,8 @@ namespace NaturiumMod.Content.Tiles.Furniture;
 
 public class NatSlimeStatueTile : ModTile
 {
-    public override string Texture => "NaturiumMod/Assets/Tiles/NatSlimeStatueTile";
+    public override string Texture =>
+        "NaturiumMod/Assets/Tiles/NatSlimeStatueTile";
 
     public override void SetStaticDefaults()
     {
@@ -27,19 +28,17 @@ public class NatSlimeStatueTile : ModTile
     // In this example, powering the statue either spawns a random coin with a 95% chance, or, with a 5% chance - a goldfish.
     public override void HitWire(int i, int j)
     {
-        Tile tile = Main.tile[i, j];
-
-        // Find the coordinates of top left tile square through math
-        int yCoordinate = j - tile.TileFrameY / 18;
-        int xCoordinate = i - tile.TileFrameX / 18;
-
         const int TileWidth = 2;
         const int TileHeight = 3;
 
+        // Find the coordinates of top left tile bound through math
+        Tile tile = Main.tile[i, j];
+        Point tileCoordinate = new(tile.TileFrameX / 18, tile.TileFrameY / 18);
+
         // Here we call SkipWire on all tile coordinates covered by this tile. This ensures a wire signal won't run multiple times.
-        for (int y = yCoordinate; y < yCoordinate + TileHeight; y++)
+        for (int y = tileCoordinate.Y; y < tileCoordinate.Y + TileHeight; y++)
         {
-            for (int x = xCoordinate; x < xCoordinate + TileWidth; x++)
+            for (int x = tileCoordinate.X; x < tileCoordinate.X + TileWidth; x++)
             {
                 Wiring.SkipWire(x, y);
             }
@@ -47,14 +46,12 @@ public class NatSlimeStatueTile : ModTile
 
         // Calculate the center of this tile to use as an entity spawning position.
         // Note that we use 0.65 for height because even though the statue takes 3 blocks, its appearance is shorter.
-        float spawnX = (xCoordinate + TileWidth * 0.5f) * 16;
-        float spawnY = (yCoordinate + TileHeight * 0.65f) * 16;
+        Vector2 entitySpawnPosition = new((tileCoordinate.X + TileWidth * 0.5f) * 16, (tileCoordinate.Y + TileHeight * 0.65f) * 16);
 
         // This example shows both item spawning code and npc spawning code, you can use whichever code suits your mod
         // There is a 95% chance for item spawn and a 5% chance for npc spawn
         // If you want to make a item spawning statue, see below.
-
-        EntitySource_TileUpdate entitySource = new(xCoordinate, yCoordinate, context: "NatSlimeStatue");
+        EntitySource_TileUpdate entitySource = new(tileCoordinate.X, tileCoordinate.Y, context: "NatSlimeStatue");
 
         // If you want to make an NPC spawning statue, see below.
         int npcIndex = -1;
@@ -62,9 +59,9 @@ public class NatSlimeStatueTile : ModTile
         // 30 is the time before it can be used again. NPC.MechSpawn checks nearby for other spawns to prevent too many spawns. 3 in immediate vicinity, 6 nearby, 10 in world.
         int spawnedNpcId = ModContent.NPCType<NaturiumSlime>();
 
-        if (Wiring.CheckMech(xCoordinate, yCoordinate, 30) && NPC.MechSpawn(spawnX, spawnY, spawnedNpcId))
+        if (Wiring.CheckMech(tileCoordinate.X, tileCoordinate.Y, 30) && NPC.MechSpawn(entitySpawnPosition.X, entitySpawnPosition.Y, spawnedNpcId))
         {
-            npcIndex = NPC.NewNPC(entitySource, (int)spawnX, (int)spawnY - 12, spawnedNpcId);
+            npcIndex = NPC.NewNPC(entitySource, (int)entitySpawnPosition.X, (int)entitySpawnPosition.Y - 12, spawnedNpcId);
         }
 
         if (npcIndex >= 0)
