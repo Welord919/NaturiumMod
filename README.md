@@ -57,4 +57,4 @@ Suggestions and bug reports are welcome through the repository's Issues page. Wh
 Credits
 Developed by Welord and I SpiTfire U.
 License
-Naturium is distributed under the GPL-2.0 license. See [LICENSE.txt](LICENSE.txt) for the license text.
+Naturium is distributed under the GPL-2.0 license. See [LICENSE](LICENSE) for the license text.
