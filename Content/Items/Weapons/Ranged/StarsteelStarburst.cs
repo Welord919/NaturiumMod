@@ -48,13 +48,13 @@ public class StarsteelStarburst : ModItem
         }
 
         Projectile.NewProjectile(source, position, velocity, projectileType, damage, knockback, player.whoAmI);
-        RecordBurstShot(player);
+        player.GetModPlayer<StarsteelGunPlayer>().RecordBurstShot();
 
         return false; // Suppress the default spawn because we already spawned the projectile.
     }
 
     public override bool CanUseItem(Player player) =>
-        player.GetModPlayer<StarsteelGunPlayer>().CooldownTicksRemaining <= 0;
+        player.GetModPlayer<StarsteelGunPlayer>().IsReadyToFire;
 
     public override void AddRecipes()
     {
@@ -64,16 +64,6 @@ public class StarsteelStarburst : ModItem
         .AddIngredient(ItemID.StarCannon, 1)
         .AddTile(TileID.Anvils)
         .Register();
-    }
-
-    private void RecordBurstShot(Player player)
-    {
-        StarsteelGunPlayer gunPlayer = player.GetModPlayer<StarsteelGunPlayer>();
-        if (++gunPlayer.ShotsFiredInBurst >= 5)
-        {
-            gunPlayer.CooldownTicksRemaining = GameTicks.FromSeconds(2);
-            gunPlayer.ShotsFiredInBurst = 0;
-        }
     }
 }
 
