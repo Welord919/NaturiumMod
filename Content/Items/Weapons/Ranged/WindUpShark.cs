@@ -108,9 +108,10 @@ public class WindUpShark : ModItem
         }
         else if (sharkPlayer.IsPartiallyCharged)
         {
-            // TODO: Confirm whether the early-release shot should travel faster when the cursor is farther from the player.
+            Vector2 shotDirection = offsetToMouse.SafeNormalize(new Vector2(player.direction, 0f));
+            Vector2 velocity = shotDirection * (Item.shootSpeed * 1.5f);
             SoundEngine.PlaySound(SoundID.Item40, player.Center);
-            Projectile.NewProjectile(Item.GetSource_FromThis(), player.Center, offsetToMouse * Item.shootSpeed, ModContent.ProjectileType<SharkFinProjectile>(), Item.damage, Item.knockBack, player.whoAmI);
+            Projectile.NewProjectile(Item.GetSource_FromThis(), player.Center, velocity, ModContent.ProjectileType<SharkFinProjectile>(), Item.damage, Item.knockBack, player.whoAmI);
         }
 
         sharkPlayer.ResetCharge();
