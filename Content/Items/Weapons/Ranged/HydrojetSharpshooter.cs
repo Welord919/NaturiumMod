@@ -1,14 +1,17 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Ranged;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
+namespace NaturiumMod.Content.Items.Weapons.Ranged;
+
 public class HydrojetSharpshooter : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/HydrojetSharpshooter";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/HydrojetSharpshooter";
 
     public override void SetDefaults()
     {
@@ -35,8 +38,7 @@ public class HydrojetSharpshooter : ModItem
         Item.value = Item.buyPrice(0, 12, 42, 0);
     }
 
-    public override bool Shoot(Player player, Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source,
-        Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int projectileType, int damage, float knockback)
     {
         Projectile.NewProjectile(source, position, velocity, Item.shoot, damage, knockback, player.whoAmI);
         return false;
@@ -45,10 +47,10 @@ public class HydrojetSharpshooter : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
-            .AddIngredient(ModContent.ItemType<SharkFinBladesDamaged>(), 9)
-            .AddIngredient(ItemID.SharkFin, 3)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+        .AddIngredient(ModContent.ItemType<SharkFinBladesDamaged>(), 9)
+        .AddIngredient(ItemID.SharkFin, 3)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }

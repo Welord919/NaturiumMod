@@ -52,7 +52,7 @@ public class StarsteelPickaxe : ModItem
         // Right-click attempt
         if (player.altFunctionUse == 2)
         {
-            if (modPlayer.starsteelCooldown > 0)
+            if (modPlayer.StarsteelCooldown > 0)
                 return false; // still cooling down
 
             Item.useStyle = ItemUseStyleID.Shoot;
@@ -82,7 +82,7 @@ public class StarsteelPickaxe : ModItem
             );
 
             // Apply cooldown (60 ticks = 1 second)
-            player.GetModPlayer<StarsteelPlayer>().starsteelCooldown = 60;
+            player.GetModPlayer<StarsteelPlayer>().StarsteelCooldown = 60;
 
             // Reset to pickaxe mode immediately
             Item.useStyle = ItemUseStyleID.Swing;

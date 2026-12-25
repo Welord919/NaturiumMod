@@ -1,7 +1,5 @@
 using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Items.Accessories.CraftingTrees.BaseGameCombos;
-using NaturiumMod.Content.Cards.Fusion;
-using NaturiumMod.Content.Cards.Gear;
 using NaturiumMod.Content.Cards.Systems;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Ranged;

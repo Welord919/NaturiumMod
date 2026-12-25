@@ -2,14 +2,16 @@
 using NaturiumMod.Content.Items.Materials;
 using System;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 public class EclipseTwinShooter : ModItem
 {
-    private int helixCharge = 0;
+    private int _HelixCharge = 0;
 
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/EclipseTwinShooter";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/EclipseTwinShooter";
 
     public override void SetDefaults()
     {
@@ -35,14 +37,14 @@ public class EclipseTwinShooter : ModItem
         Item.rare = ItemRarityID.LightRed;
         Item.value = Item.buyPrice(0, 4, 0, 0);
     }
-    public override bool CanConsumeAmmo(Item ammo, Player player)
-    {
-        return Main.rand.NextFloat() >= 0.22f;
-    }
+
+    public override bool CanConsumeAmmo(Item ammo, Player player) =>
+        Main.rand.NextFloat() >= 0.22f;
+
     public override bool CanUseItem(Player player)
     {
         // Increase fire rate as helix tightens
-        int t = helixCharge;
+        int t = _HelixCharge;
 
         // useTime goes from 13 → 6
         Item.useTime = Utils.Clamp(13 - (t / 10), 6, 13);
@@ -51,24 +53,26 @@ public class EclipseTwinShooter : ModItem
         return base.CanUseItem(player);
     }
 
-    public override bool Shoot(Player player, Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source,
-    Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int projectileType, int damage, float knockback)
     {
         // Move spawn to barrel tip
         Vector2 muzzleOffset = Vector2.Normalize(velocity) * 40f;
         if (Collision.CanHit(position, 0, 0, position + muzzleOffset, 0, 0))
+        {
             position += muzzleOffset;
+        }
 
         // Increase helix charge while firing
-        helixCharge++;
-        if (helixCharge > 60)
-            helixCharge = 60;
+        if (++_HelixCharge > 60)
+        {
+            _HelixCharge = 60;
+        }
 
         // Helix angle goes from 30° → 5°
         float maxSpread = MathHelper.ToRadians(30f);
         float minSpread = MathHelper.ToRadians(5f);
 
-        float spread = MathHelper.Lerp(maxSpread, minSpread, helixCharge / 60f);
+        float spread = MathHelper.Lerp(maxSpread, minSpread, _HelixCharge / 60f);
 
         // Helix rotation offset
         float helixOffset = (float)(Main.GameUpdateCount * 0.25f);
@@ -77,8 +81,8 @@ public class EclipseTwinShooter : ModItem
         Vector2 v1 = velocity.RotatedBy(spread * MathF.Sin(helixOffset));
         Vector2 v2 = velocity.RotatedBy(-spread * MathF.Sin(helixOffset));
 
-        Projectile.NewProjectile(source, position, v1, type, damage, knockback, player.whoAmI);
-        Projectile.NewProjectile(source, position, v2, type, damage, knockback, player.whoAmI);
+        Projectile.NewProjectile(source, position, v1, projectileType, damage, knockback, player.whoAmI);
+        Projectile.NewProjectile(source, position, v2, projectileType, damage, knockback, player.whoAmI);
 
         return false;
     }
@@ -89,18 +93,18 @@ public class EclipseTwinShooter : ModItem
         // If not firing, reset helix
         if (!player.controlUseItem)
         {
-            helixCharge = 0;
+            _HelixCharge = 0;
         }
     }
 
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Helshadium>(), 5)
-            .AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 1)
-            .AddIngredient(ItemID.SoulofLight, 10)
-            .AddIngredient(ItemID.SoulofNight, 10)
-            .AddTile(TileID.MythrilAnvil)
-            .Register();
+        .AddIngredient(ModContent.ItemType<Helshadium>(), 5)
+        .AddIngredient(ModContent.ItemType<InfusedNaturiumGunParts>(), 1)
+        .AddIngredient(ItemID.SoulofLight, 10)
+        .AddIngredient(ItemID.SoulofNight, 10)
+        .AddTile(TileID.MythrilAnvil)
+        .Register();
     }
 }

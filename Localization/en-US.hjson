@@ -113,6 +113,7 @@ Mods: {
 			NibiruSummonProjectile.DisplayName: Nibiru Summon Projectile
 			NibiruSummonRockProjectile.DisplayName: Nibiru Summon Rock Projectile
 			TheiaSpiral.DisplayName: Theia Spiral
+			SharkFinProjectile.DisplayName: Shark Fin Projectile
 		}
 
 		NPCs: {

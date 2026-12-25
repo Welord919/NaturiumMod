@@ -1,4 +1,3 @@
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +7,8 @@ namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
 public class BarkionsBlaster : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/BarkionsBlaster";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/BarkionsBlaster";
 
     public override void SetDefaults()
     {
@@ -28,9 +28,7 @@ public class BarkionsBlaster : ModItem
         Item.rare = ItemRarityID.Green;
         Item.DamageType = DamageClass.Ranged;
 
-        //Gun Properties
         Item.shootSpeed = 15f;
-        Item.shoot = ProjectileID.PurificationPowder;
         Item.useAmmo = Mod.Find<ModItem>("NaturiumClump").Type;
         Item.useAmmo = AmmoID.Bullet;
 
@@ -39,17 +37,17 @@ public class BarkionsBlaster : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
-            .AddIngredient(ItemID.IllegalGunParts, 1)
-            .AddIngredient(ItemID.Musket, 1)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
+        .AddIngredient(ItemID.IllegalGunParts, 1)
+        .AddIngredient(ItemID.Musket, 1)
+        .AddTile(TileID.Anvils)
+        .Register();
 
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
-            .AddIngredient(ItemID.IllegalGunParts, 1)
-            .AddIngredient(ItemID.TheUndertaker, 1)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 25)
+        .AddIngredient(ItemID.IllegalGunParts, 1)
+        .AddIngredient(ItemID.TheUndertaker, 1)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }

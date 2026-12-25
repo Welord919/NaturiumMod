@@ -1,237 +1,118 @@
 ﻿using Microsoft.Xna.Framework;
 using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
+using NaturiumMod.Content.Projectiles;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace NaturiumMod.Content.Items.Weapons.Ranged
+namespace NaturiumMod.Content.Items.Weapons.Ranged;
+
+public class WindUpShark : ModItem
 {
-    public class WindUpShark : ModItem
+    private float _AimRotation = 0f;
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Shark/WindUpShark";
+
+    public override void SetDefaults()
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Shark/WindUpShark";
+        Item.width = 42;
+        Item.height = 22;
 
-        public override void SetDefaults()
-        {
-            Item.width = 42;
-            Item.height = 22;
+        Item.useStyle = ItemUseStyleID.Shoot;
+        Item.useAnimation = 30;
+        Item.useTime = 30;
+        Item.autoReuse = false;
 
-            Item.useStyle = ItemUseStyleID.Shoot;
-            Item.useAnimation = 30;
-            Item.useTime = 30;
-            Item.autoReuse = false;
+        Item.channel = true;
 
-            Item.channel = true;
+        Item.DamageType = DamageClass.Ranged;
+        Item.damage = 20;
+        Item.knockBack = 2f;
 
-            Item.DamageType = DamageClass.Ranged;
-            Item.damage = 20;
-            Item.knockBack = 2f;
+        Item.shootSpeed = 12f;
+        Item.shoot = ModContent.ProjectileType<SharkFinProjectile>();
 
-            Item.shootSpeed = 12f;
-            Item.shoot = ModContent.ProjectileType<SharkFinProj>();
+        Item.noMelee = true;
+        Item.useAmmo = AmmoID.None;
 
-            Item.noMelee = true;
-            Item.useAmmo = AmmoID.None;
-
-            Item.value = Item.buyPrice(silver: 70);
-            Item.rare = ItemRarityID.Green;
-        }
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
-                .AddIngredient(ModContent.ItemType<SharkFinBladesDamaged>(), 9)
-                .AddIngredient(ItemID.SharkFin, 3)
-                .AddTile(TileID.Anvils)
-                .Register();
-        }
-        private float lastValidRotation = 0f;
-
-        public override bool CanUseItem(Player player)
-        {
-            return true; // allow charging
-        }
-        public override bool Shoot(Player player, Terraria.DataStructures.EntitySource_ItemUse_WithAmmo source,
-        Vector2 position, Vector2 velocity, int type, int damage, float knockback)
-        {
-            return false;
-        }
-        public override Vector2? HoldoutOffset()
-            => new Vector2(-5, 0);
-
-        public override void HoldItem(Player player)
-        {
-            var modPlayer = player.GetModPlayer<WindUpSharkPlayer>();
-
-            // Rotate weapon toward mouse
-            Vector2 dir = Main.MouseWorld - player.Center;
-            player.itemRotation = dir.ToRotation();
-
-            if (player.channel)
-            {
-                // Keep item held
-                player.itemTime = 2;
-                player.itemAnimation = 2;
-
-                // Charging
-                modPlayer.charge++;
-
-                if (!modPlayer.fullyCharged && modPlayer.charge >= WindUpSharkPlayer.ChargeTime)
-                {
-                    modPlayer.fullyCharged = true;
-                    SoundEngine.PlaySound(SoundID.Unlock, player.Center);
-                }
-            }
-
-            else
-            {
-                // Released
-                if (modPlayer.fullyCharged)
-                {
-                    // Fully charged → fire 3-shot burst
-                    Projectile.NewProjectile(
-                        Item.GetSource_FromThis(),
-                        player.Center,
-                        Vector2.Zero,
-                        ModContent.ProjectileType<WindUpSharkBurst>(),
-                        Item.damage,
-                        Item.knockBack,
-                        player.whoAmI
-                    );
-                }
-                else if (modPlayer.charge > 10) // prevent accidental taps
-                {
-                    // Released early → fire 1 projectile
-
-                    Projectile.NewProjectile(
-                        Item.GetSource_FromThis(),
-                        player.Center,
-                        dir * Item.shootSpeed,
-                        ModContent.ProjectileType<SharkFinProj>(),
-                        Item.damage,
-                        Item.knockBack,
-                        player.whoAmI
-                    );
-
-                    // Play firing sound
-                    SoundEngine.PlaySound(SoundID.Item40, player.Center);
-                }
-
-                modPlayer.ResetCharge();
-            }
-
-            // If mouse is off-screen, freeze rotation
-            if (!Main.gameMenu && !Main.instance.IsActive)
-            {
-                // Keep last rotation
-                player.itemRotation = lastValidRotation;
-            }
-            else
-            {
-                // Normal rotation
-                float rot = dir.ToRotation();
-                player.itemRotation = rot;
-                lastValidRotation = rot;
-            }
-
-            // Force correct facing direction
-            player.direction = (dir.X > 0f) ? 1 : -1;
-
-            // Fix sprite flipping when facing left
-            if (player.direction == -1)
-            {
-                player.itemRotation += MathHelper.Pi;
-            }
-
-
-        }
-
+        Item.value = Item.buyPrice(silver: 70);
+        Item.rare = ItemRarityID.Green;
     }
-    public class WindUpSharkPlayer : ModPlayer
+
+    public override void AddRecipes()
     {
-        public const int ChargeTime = 60; // 1 second
-
-        public int charge = 0;
-        public bool fullyCharged = false;
-
-        public void ResetCharge()
-        {
-            charge = 0;
-            fullyCharged = false;
-        }
+        CreateRecipe()
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+        .AddIngredient(ModContent.ItemType<SharkFinBladesDamaged>(), 9)
+        .AddIngredient(ItemID.SharkFin, 3)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
-    public class WindUpSharkBurst : ModProjectile
+
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int projectileType, int damage, float knockback) =>
+        false; // Projectile is spawned when charge is released.
+
+    public override Vector2? HoldoutOffset()
+        => new Vector2(-5, 0);
+
+    public override void HoldItem(Player player)
     {
-        public override string Texture => "NaturiumMod/Assets/Projectiles/Blank";
-
-        private int shotCount = 0;
-
-        public override void SetDefaults()
+        if (player.whoAmI != Main.myPlayer)
         {
-            Projectile.width = 1;
-            Projectile.height = 1;
-            Projectile.timeLeft = 40;
-            Projectile.penetrate = -1;
-            Projectile.tileCollide = false;
-            Projectile.hide = true;
+            return;
         }
 
-        public override void AI()
+        Vector2 offsetToMouse = Main.MouseWorld - player.Center;
+        WindUpSharkPlayer sharkPlayer = player.GetModPlayer<WindUpSharkPlayer>();
+
+        if (player.channel)
         {
-            Player player = Main.player[Projectile.owner];
+            // Keep item held
+            player.itemTime = 2;
+            player.itemAnimation = 2;
 
-            if (Projectile.ai[0] % 10 == 0 && shotCount < 3)
+            if (sharkPlayer.Charge())
             {
-                Vector2 dir = Vector2.Normalize(Main.MouseWorld - player.Center);
-                Projectile.NewProjectile(
-                    Projectile.GetSource_FromThis(),
-                    player.Center,
-                    dir * 12f,
-                    ModContent.ProjectileType<SharkFinProj>(),
-                    Projectile.damage,
-                    Projectile.knockBack,
-                    player.whoAmI
-                );
-                // 🔊 Play firing sound for each shot
-                SoundEngine.PlaySound(SoundID.Item40, player.Center);
-                shotCount++;
+                SoundEngine.PlaySound(SoundID.Unlock, player.Center);
             }
+        }
+        else
+        {
+            ReleaseCharge(player, sharkPlayer, offsetToMouse);
+        }
 
-            Projectile.ai[0]++;
+        UpdateAimRotation(offsetToMouse);
+
+        // Force correct facing direction
+        player.direction = (offsetToMouse.X > 0f) ? 1 : -1;
+        // Set rotation, flipping if facing left.
+        player.itemRotation = player.direction != -1 ? _AimRotation : _AimRotation + MathHelper.Pi;
+    }
+
+    private void UpdateAimRotation(Vector2 offsetToMouse)
+    {
+        if (Main.gameMenu || Main.instance.IsActive)
+        {
+            _AimRotation = offsetToMouse.ToRotation();
         }
     }
 
-    public class SharkFinProj : ModProjectile
+    private void ReleaseCharge(Player player, WindUpSharkPlayer sharkPlayer, Vector2 offsetToMouse)
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Shark/SharkFinProj";
-
-        public override void SetDefaults()
+        if (sharkPlayer.IsFullyCharged)
         {
-            Projectile.width = 10;
-            Projectile.height = 10;
-
-            Projectile.friendly = true;
-            Projectile.hostile = false;
-            Projectile.penetrate = 2; // pierces 2 enemies
-            Projectile.DamageType = DamageClass.Ranged;
-
-            Projectile.aiStyle = ProjAIStyleID.Arrow;
-            AIType = ProjectileID.Bullet;
-
-            Projectile.ignoreWater = false;
-            Projectile.tileCollide = true;
+            Projectile.NewProjectile(Item.GetSource_FromThis(), player.Center, Vector2.Zero, ModContent.ProjectileType<WindUpSharkBurst>(), Item.damage, Item.knockBack, player.whoAmI);
+        }
+        else if (sharkPlayer.IsPartiallyCharged)
+        {
+            // TODO: Confirm whether the early-release shot should travel faster when the cursor is farther from the player.
+            SoundEngine.PlaySound(SoundID.Item40, player.Center);
+            Projectile.NewProjectile(Item.GetSource_FromThis(), player.Center, offsetToMouse * Item.shootSpeed, ModContent.ProjectileType<SharkFinProjectile>(), Item.damage, Item.knockBack, player.whoAmI);
         }
 
-        public override void AI()
-        {
-            // Small water trail
-            if (Main.rand.NextBool(4))
-            {
-                Dust d = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Water);
-                d.velocity *= 0.2f;
-            }
-        }
+        sharkPlayer.ResetCharge();
     }
-
 }

@@ -10,7 +10,8 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
 public class ApophisDominion : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/AnubisDominion";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/AnubisDominion";
 
     public override void SetDefaults()
     {
@@ -138,12 +139,12 @@ public class ApophisDominion : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<JudgementofAnubis>(), 1)
-            .AddIngredient(ModContent.ItemType<MillenniumRod>(), 1)
-            .AddIngredient(ItemID.Ectoplasm, 15)
-            .AddIngredient(ItemID.Pumpkin, 25)
-            .AddIngredient(ItemID.SoulofNight, 10)
-            .AddTile(TileID.MythrilAnvil)
-            .Register();
+        .AddIngredient(ModContent.ItemType<JudgementofAnubis>(), 1)
+        .AddIngredient(ModContent.ItemType<MillenniumRod>(), 1)
+        .AddIngredient(ItemID.Ectoplasm, 15)
+        .AddIngredient(ItemID.Pumpkin, 25)
+        .AddIngredient(ItemID.SoulofNight, 10)
+        .AddTile(TileID.MythrilAnvil)
+        .Register();
     }
 }

@@ -6,42 +6,88 @@ namespace NaturiumMod.Content.Helpers
 {
     public class ModPlayers : ModPlayer
     {
-        public bool hasUltiBuild;
+        public bool HasUltiBuild { get; set; }
 
         public override void ResetEffects()
         {
-            hasUltiBuild = false;
+            HasUltiBuild = false;
         }
     }
+
     public class ExteriosPlayer : ModPlayer
     {
-        public bool hasExteriosMedallion;
+        public bool HasExteriosMedallion { get; set; }
 
         public override void ResetEffects()
         {
-            hasExteriosMedallion = false;
+            HasExteriosMedallion = false;
         }
     }
+
     public class StarsteelPlayer : ModPlayer
     {
-        public int starsteelCooldown;
+        public int StarsteelCooldown { get; set; }
 
         public override void ResetEffects()
         {
-            if (starsteelCooldown > 0)
-                starsteelCooldown--;
+            if (StarsteelCooldown > 0)
+            {
+                StarsteelCooldown--;
+            }
         }
     }
+
     public class StarsteelGunPlayer : ModPlayer
     {
-        public int starburstCooldown;
-        public int burstShots;
-        public int fireTimer;
+        public int CooldownTicksRemaining { get; set; }
+        public int ShotsFiredInBurst { get; set; }
 
         public override void ResetEffects()
         {
-            if (starburstCooldown > 0) starburstCooldown--;
-            if (fireTimer > 0) fireTimer--;
+            if (CooldownTicksRemaining > 0)
+            {
+                CooldownTicksRemaining--;
+            }
+        }
+    }
+
+    public class WindUpSharkPlayer : ModPlayer
+    {
+        private const int FullShotChargeTicks = 60;
+        private const int MinimumShotChargeTicks = 10;
+
+        public bool IsFullyCharged { get; private set; } = false;
+        public bool IsPartiallyCharged { get; private set; } = false;
+        private int _TicksUntilFullCharge = FullShotChargeTicks;
+
+        /// <summary>Charges weapon by 1 tick and sets charge status.</summary>
+        /// <returns>Returns true on the tick where weapon reaches full charge.</returns>
+        public bool Charge()
+        {
+            if (IsFullyCharged)
+            {
+                return false;
+            }
+
+            if (--_TicksUntilFullCharge == 0)
+            {
+                IsFullyCharged = true;
+                return true;
+            }
+
+            if (FullShotChargeTicks - _TicksUntilFullCharge >= MinimumShotChargeTicks)
+            {
+                IsPartiallyCharged = true;
+            }
+
+            return false;
+        }
+
+        public void ResetCharge()
+        {
+            IsFullyCharged = false;
+            IsPartiallyCharged = false;
+            _TicksUntilFullCharge = FullShotChargeTicks;
         }
     }
 
@@ -79,6 +125,7 @@ namespace NaturiumMod.Content.Helpers
             }
         }
     }
+
     public class FabledBladeGlobalNPC : GlobalNPC
     {
         public override void OnKill(NPC npc)

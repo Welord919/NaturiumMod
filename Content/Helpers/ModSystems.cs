@@ -1,51 +1,49 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace NaturiumMod.Content.Helpers
+namespace NaturiumMod.Content.Helpers;
+
+public class NaturiumRecipeSystem : ModSystem
 {
-    public class NaturiumRecipeSystem : ModSystem
+    public override void AddRecipeGroups()
     {
-        public override void AddRecipeGroups()
-        {
-            RecipeGroup evilChunks = new RecipeGroup(
-                () => "Any Evil Chunk",
-                new int[]
-                {
+        RecipeGroup evilChunks = new(
+            static () => "Any Evil Chunk",
+            [
                 ItemID.RottenChunk,
                 ModContent.ItemType<PlagueChunk>()
-                }
-            );
+            ]
+        );
 
-            RecipeGroup.RegisterGroup("NaturiumMod:EvilChunks", evilChunks);
-        }
+        RecipeGroup.RegisterGroup("NaturiumMod:EvilChunks", evilChunks);
+    }
 
-        public override void PostAddRecipes()
+    public override void PostAddRecipes()
+    {
+        foreach (Recipe recipe in Main.recipe)
         {
-            foreach (Recipe recipe in Main.recipe)
+            for (int i = 0; i < recipe.requiredItem.Count; i++)
             {
-                for (int i = 0; i < recipe.requiredItem.Count; i++)
+                // If the recipe uses Rotten Chunks
+                if (recipe.requiredItem[i].type == ItemID.RottenChunk)
                 {
-                    // If the recipe uses Rotten Chunks
-                    if (recipe.requiredItem[i].type == ItemID.RottenChunk)
-                    {
-                        int stack = recipe.requiredItem[i].stack;
+                    int stack = recipe.requiredItem[i].stack;
 
-                        // Remove the vanilla ingredient
-                        recipe.requiredItem.RemoveAt(i);
+                    // Remove the vanilla ingredient
+                    recipe.requiredItem.RemoveAt(i);
 
-                        // Add your recipe group instead
-                        recipe.AddRecipeGroup("NaturiumMod:EvilChunks", stack);
-                    }
+                    // Add your recipe group instead
+                    recipe.AddRecipeGroup("NaturiumMod:EvilChunks", stack);
                 }
             }
         }
     }
 }
+
 public class CardWorldDraw : GlobalItem
 {
     public override bool AppliesToEntity(Item entity, bool lateInstantiation)
