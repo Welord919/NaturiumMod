@@ -1,5 +1,6 @@
 ﻿using NaturiumMod.Content.Items.Weapons.Magic;
 using NaturiumMod.Content.Items.Weapons.Summoner;
+using NaturiumMod.Content.Projectiles;
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -149,7 +150,7 @@ namespace NaturiumMod.Content.Helpers
                 ModContent.ItemType<IceBarrierWhip>());
 
             IceWeaponRegistry.RegisterModdedIceProjectile(
-                ModContent.ProjectileType<IceBarrierWhipProj>());
+                ModContent.ProjectileType<IceBarrierWhipProjectile>());
 
             IceWeaponRegistry.RegisterModdedIceItem(
                 ModContent.ItemType<TripleWOF>());

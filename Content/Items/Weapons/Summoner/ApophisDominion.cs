@@ -69,64 +69,54 @@ public class ApophisDominion : ModItem
     }
 
 
-    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source,
-     Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int projectileType, int damage, float knockback)
     {
-        // RIGHT CLICK — Obelisk Sentry
-        if (player.altFunctionUse == 2)
+        // Left click (Apophis Eye Minion) | Right click (Obelisk Sentry)
+        if (player.altFunctionUse != 2)
         {
-            // Apply correct buff
-            player.AddBuff(ModContent.BuffType<AnubisJudgeBuff>(), 2);
-
-            // Count existing sentries and find the oldest one
-            int sentryCount = 0;
-            int oldestIndex = -1;
-            int oldestTimeLeft = int.MaxValue;
-
-            for (int i = 0; i < Main.maxProjectiles; i++)
-            {
-                Projectile proj = Main.projectile[i];
-
-                if (proj.active && proj.owner == player.whoAmI && proj.sentry)
-                {
-                    sentryCount++;
-
-                    if (proj.timeLeft < oldestTimeLeft)
-                    {
-                        oldestTimeLeft = proj.timeLeft;
-                        oldestIndex = i;
-                    }
-                }
-            }
-
-            // If at max, kill the oldest sentry (vanilla behavior)
-            if (sentryCount >= player.maxTurrets && oldestIndex != -1)
-            {
-                Main.projectile[oldestIndex].Kill();
-            }
-
-            // Spawn Obelisk at cursor
-            Projectile.NewProjectile(
-                source,
-                Main.MouseWorld,
-                Vector2.Zero,
-                ModContent.ProjectileType<ApophisObeliskSentry>(),
-                damage,
-                knockback,
-                player.whoAmI
-            );
-
+            player.AddBuff(ModContent.BuffType<ApophisEyeBuff>(), 2);
+            Projectile.NewProjectile(source, player.Center, Vector2.Zero, ModContent.ProjectileType<ApophisEyeMinion>(), damage, knockback, player.whoAmI);
             return false;
         }
 
-        // LEFT CLICK — Apophis Eye Minion
-        player.AddBuff(ModContent.BuffType<ApophisEyeBuff>(), 2);
+        // Apply correct buff
+        player.AddBuff(ModContent.BuffType<AnubisJudgeBuff>(), 2);
 
+        // Count existing sentries and find the oldest one
+        int sentryCount = 0;
+        int oldestIndex = -1;
+        int oldestTimeLeft = int.MaxValue;
+
+        for (int i = 0; i < Main.maxProjectiles; i++)
+        {
+            Projectile proj = Main.projectile[i];
+
+            if (!proj.active || proj.owner != player.whoAmI || !proj.sentry)
+            {
+                continue;
+            }
+
+            sentryCount++;
+
+            if (proj.timeLeft < oldestTimeLeft)
+            {
+                oldestTimeLeft = proj.timeLeft;
+                oldestIndex = i;
+            }
+        }
+
+        // If at max, kill the oldest sentry (vanilla behavior)
+        if (sentryCount >= player.maxTurrets && oldestIndex != -1)
+        {
+            Main.projectile[oldestIndex].Kill();
+        }
+
+        // Spawn Obelisk at cursor
         Projectile.NewProjectile(
             source,
-            player.Center,
+            Main.MouseWorld,
             Vector2.Zero,
-            ModContent.ProjectileType<ApophisEyeMinion>(),
+            ModContent.ProjectileType<ApophisObeliskSentry>(),
             damage,
             knockback,
             player.whoAmI

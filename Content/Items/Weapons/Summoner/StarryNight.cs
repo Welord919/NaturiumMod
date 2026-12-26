@@ -1,4 +1,3 @@
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Summoner;
 using Terraria;
@@ -9,7 +8,9 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
 public class StarryNight : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/StarryNight";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/StarryNight";
+    
     public override void SetDefaults()
     {
         Item.DefaultToWhip(ModContent.ProjectileType<StarryNightProj>(), 30, 3.5f, 5);
@@ -22,9 +23,11 @@ public class StarryNight : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<Starsteel>(), 25)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<Starsteel>(), 25)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
-    public override bool MeleePrefix() => true;
+
+    public override bool MeleePrefix() =>
+        true;
 }

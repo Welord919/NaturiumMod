@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Projectiles;
 
-public class LeodrakesManeProj : ModProjectile
+public class LeodrakesManeProjectile : ModProjectile
 {
     public override string Texture =>
         "NaturiumMod/Assets/Projectiles/LeodrakesManeProj";

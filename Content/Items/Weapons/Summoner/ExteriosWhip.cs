@@ -1,4 +1,3 @@
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
 using NaturiumMod.Content.Projectiles.Summoner;
 using Terraria;
@@ -9,7 +8,8 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
 public class ExteriosWhip : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/ExteriosWhip";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/ExteriosWhip";
 
     public override void SetDefaults()
     {
@@ -23,11 +23,12 @@ public class ExteriosWhip : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<ExteriosFang>(), 8)
-            .AddIngredient(ModContent.ItemType<Apoqliphite>(), 15)
-            .AddTile(TileID.MythrilAnvil)
-            .Register();
+        .AddIngredient(ModContent.ItemType<ExteriosFang>(), 8)
+        .AddIngredient(ModContent.ItemType<Apoqliphite>(), 15)
+        .AddTile(TileID.MythrilAnvil)
+        .Register();
     }
 
-    public override bool MeleePrefix() => true;
+    public override bool MeleePrefix() =>
+        true;
 }

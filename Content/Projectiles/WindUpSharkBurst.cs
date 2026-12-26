@@ -35,16 +35,7 @@ public class WindUpSharkBurst : ModProjectile
 
             Player player = Main.player[Projectile.owner];
             Vector2 shotDirection = (Main.MouseWorld - player.Center).SafeNormalize(new(player.direction, 0f));
-            Projectile.NewProjectile(
-                Projectile.GetSource_FromThis(),
-                player.Center,
-                shotDirection * 12f,
-                ModContent.ProjectileType<SharkFinProjectile>(),
-                Projectile.damage,
-                Projectile.knockBack,
-                player.whoAmI
-            );
-
+            Projectile.NewProjectile(Projectile.GetSource_FromThis(), player.Center, shotDirection * 12f, ModContent.ProjectileType<SharkFinProjectile>(), Projectile.damage, Projectile.knockBack, player.whoAmI);
             SoundEngine.PlaySound(SoundID.Item40, player.Center);
         }
 

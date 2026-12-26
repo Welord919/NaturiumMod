@@ -11,7 +11,8 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
 public class CosmoItem : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/CosmoItem";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/CosmoItem";
 
     public override void SetStaticDefaults()
     {
@@ -65,11 +66,11 @@ public class CosmoItem : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ModContent.ItemType<BarkionsBark>(), 25)
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 5)
-            .AddIngredient(ItemID.Vine, 5)
-            .AddIngredient(ItemID.Stinger, 3)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<BarkionsBark>(), 25)
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 5)
+        .AddIngredient(ItemID.Vine, 5)
+        .AddIngredient(ItemID.Stinger, 3)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }

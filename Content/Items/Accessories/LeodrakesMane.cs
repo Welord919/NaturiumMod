@@ -79,7 +79,7 @@ public class LeodrakesManePlayer : ModPlayer
                 Player.GetSource_OnHurt(Player),
                 Player.Center,
                 velocity,
-                ModContent.ProjectileType<LeodrakesManeProj>(),
+                ModContent.ProjectileType<LeodrakesManeProjectile>(),
                 20,       // damage
                 2f,       // knockback
                 Player.whoAmI

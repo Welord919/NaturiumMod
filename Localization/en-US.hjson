@@ -114,6 +114,10 @@ Mods: {
 			NibiruSummonRockProjectile.DisplayName: Nibiru Summon Rock Projectile
 			TheiaSpiral.DisplayName: Theia Spiral
 			SharkFinProjectile.DisplayName: Shark Fin Projectile
+			SpearSharkHarpoonProjectile.DisplayName: Spear Shark Harpoon Projectile
+			IceBarrierWhipProjectile.DisplayName: Ice Barrier Whip Projectile
+			LeodrakesManeProjectile.DisplayName: Leodrakes Mane Projectile
+			PlagueBlobProjectile.DisplayName: Plague Blob Projectile
 		}
 
 		NPCs: {

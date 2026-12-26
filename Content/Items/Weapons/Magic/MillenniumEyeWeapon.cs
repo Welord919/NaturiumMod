@@ -1,259 +1,253 @@
-using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Cards.LOB;
-using NaturiumMod.Content.Cards.Systems;
-using NaturiumMod.Content.Cards.Drops;
-using NaturiumMod.Content.NPCs.Enemies;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using NaturiumMod.Content.Cards.Systems;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace NaturiumMod.Content.Items.Weapons.Magic
+namespace NaturiumMod.Content.Items.Weapons.Magic;
+
+public class MillenniumEyeWeapon : ModItem
 {
-    public class MillenniumEyeWeapon : ModItem
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Millennium/MillenniumEye";
+
+    public override void SetDefaults()
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Millennium/MillenniumEye";
+        Item.width = 28;
+        Item.height = 28;
 
-        public override void SetDefaults()
-        {
-            Item.width = 28;
-            Item.height = 28;
+        Item.useStyle = ItemUseStyleID.HoldUp;
+        Item.noUseGraphic = true;
+        Item.noMelee = true;
+        Item.channel = true;
 
-            Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.noUseGraphic = true;
-            Item.noMelee = true;
-            Item.channel = true;
+        Item.mana = 2;
+        Item.damage = 18;
+        Item.knockBack = 2f;
+        Item.DamageType = DamageClass.Magic;
 
-            Item.mana = 2;
-            Item.damage = 18;
-            Item.knockBack = 2f;
-            Item.DamageType = DamageClass.Magic;
+        Item.rare = ItemRarityID.Yellow;
+        Item.value = Item.buyPrice(gold: 5);
 
-            Item.rare = ItemRarityID.Yellow;
-            Item.value = Item.buyPrice(gold: 5);
-
-            Item.shoot = ModContent.ProjectileType<MillenniumEyeHoldout>();
-            Item.shootSpeed = 0f;
-        }
-
-        public override bool CanUseItem(Player player)
-        {
-            // Just channel the holdout
-            return true;
-        }
-        public override void HoldItem(Player player)
-        {
-            player.GetModPlayer<CardDropPlayer>().CardDropBoost += 0.05f;
-        }
-
+        Item.shoot = ModContent.ProjectileType<MillenniumEyeHoldout>();
+        Item.shootSpeed = 0f;
     }
 
-    public class MillenniumEyeHoldout : ModProjectile
+    public override bool CanUseItem(Player player) =>
+        true;
+
+    public override void HoldItem(Player player)
     {
-        public override string Texture => "NaturiumMod/Assets/Items/Millennium/MillenniumEye";
+        player.GetModPlayer<CardDropPlayer>().CardDropBoost += 0.05f;
+    }
 
-        private int coneCooldown;
+}
 
-        public override void SetDefaults()
+public class MillenniumEyeHoldout : ModProjectile
+{
+    private int _ManaTimer = 0;
+    private int _ConeCooldown;
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Millennium/MillenniumEye";
+
+    public override void SetDefaults()
+    {
+        Projectile.width = 20;
+        Projectile.height = 20;
+        Projectile.friendly = true;
+        Projectile.hostile = false;
+        Projectile.penetrate = -1;
+        Projectile.tileCollide = false;
+        Projectile.ignoreWater = true;
+        Projectile.timeLeft = 60; // keep alive while channeling
+        Projectile.DamageType = DamageClass.Magic;
+    }
+
+    public override void AI()
+    {
+        Player player = Main.player[Projectile.owner];
+
+        if (!player.channel || player.dead || !player.active)
         {
-            Projectile.width = 20;
-            Projectile.height = 20;
-            Projectile.friendly = true;
-            Projectile.hostile = false;
-            Projectile.penetrate = -1;
-            Projectile.tileCollide = false;
-            Projectile.ignoreWater = true;
-            Projectile.timeLeft = 60; // keep alive while channeling
-            Projectile.DamageType = DamageClass.Magic;
+            Projectile.Kill();
+            return;
         }
-        private int manaTimer = 0;
 
-        public override void AI()
+        // Keep alive
+        Projectile.timeLeft = 60;
+
+        // Stick to player and face mouse
+        Vector2 toMouse = Main.MouseWorld - player.Center;
+        if (toMouse.LengthSquared() < 0.001f)
+            toMouse = Vector2.UnitX;
+
+        toMouse.Normalize();
+        Projectile.Center = player.Center + toMouse * 24f;
+        Projectile.rotation = toMouse.ToRotation();
+
+        player.direction = toMouse.X > 0 ? 1 : -1;
+        player.heldProj = Projectile.whoAmI;
+        player.itemTime = 2;
+        player.itemAnimation = 2;
+
+        Lighting.AddLight(Projectile.Center, 0.6f, 0.5f, 0.9f);
+
+        // -----------------------------
+        // ⭐ MANA DRAIN (every 20 ticks)
+        // -----------------------------
+        _ManaTimer++;
+        if (_ManaTimer >= 20)
         {
-            Player player = Main.player[Projectile.owner];
+            _ManaTimer = 0;
 
-            if (!player.channel || player.dead || !player.active)
+            int manaCost = 2;
+
+            if (player.statMana >= manaCost)
+            {
+                player.statMana -= manaCost;
+                player.manaRegenDelay = 60; // prevent regen while channeling
+            }
+            else
             {
                 Projectile.Kill();
                 return;
             }
-
-            // Keep alive
-            Projectile.timeLeft = 60;
-
-            // Stick to player and face mouse
-            Vector2 toMouse = Main.MouseWorld - player.Center;
-            if (toMouse.LengthSquared() < 0.001f)
-                toMouse = Vector2.UnitX;
-
-            toMouse.Normalize();
-            Projectile.Center = player.Center + toMouse * 24f;
-            Projectile.rotation = toMouse.ToRotation();
-
-            player.direction = toMouse.X > 0 ? 1 : -1;
-            player.heldProj = Projectile.whoAmI;
-            player.itemTime = 2;
-            player.itemAnimation = 2;
-
-            Lighting.AddLight(Projectile.Center, 0.6f, 0.5f, 0.9f);
-
-            // -----------------------------
-            // ⭐ MANA DRAIN (every 20 ticks)
-            // -----------------------------
-            manaTimer++;
-            if (manaTimer >= 20)
-            {
-                manaTimer = 0;
-
-                int manaCost = 2;
-
-                if (player.statMana >= manaCost)
-                {
-                    player.statMana -= manaCost;
-                    player.manaRegenDelay = 60; // prevent regen while channeling
-                }
-                else
-                {
-                    Projectile.Kill();
-                    return;
-                }
-            }
-
-            // Cooldown logic (3 attacks per second)
-            if (coneCooldown > 0)
-                coneCooldown--;
-
-            if (coneCooldown == 0)
-            {
-                DoConeAttack(player);
-                SpawnConeDust();
-                coneCooldown = 20;
-            }
         }
-        private void DoConeAttack(Player player)
+
+        // Cooldown logic (3 attacks per second)
+        if (_ConeCooldown > 0)
+            _ConeCooldown--;
+
+        if (_ConeCooldown == 0)
         {
-            int damage = Projectile.damage;
+            DoConeAttack(player);
+            SpawnConeDust();
+            _ConeCooldown = 20;
+        }
+    }
+    private void DoConeAttack(Player player)
+    {
+        int damage = Projectile.damage;
 
-            Vector2 dir = Projectile.rotation.ToRotationVector2();
-            float maxDistance = 400f;
-            float minDot = 0.75f;
+        Vector2 dir = Projectile.rotation.ToRotationVector2();
+        float maxDistance = 400f;
+        float minDot = 0.75f;
 
-            CardDropPlayer cardPlayer = player.GetModPlayer<CardDropPlayer>();
+        CardDropPlayer cardPlayer = player.GetModPlayer<CardDropPlayer>();
 
-            for (int i = 0; i < Main.maxNPCs; i++)
+        for (int i = 0; i < Main.maxNPCs; i++)
+        {
+            NPC npc = Main.npc[i];
+            if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.life <= 0)
+                continue;
+
+            Vector2 toNPC = npc.Center - Projectile.Center;
+            float dist = toNPC.Length();
+            if (dist > maxDistance)
+                continue;
+
+            Vector2 toNPCNorm = toNPC / dist;
+            float dot = Vector2.Dot(toNPCNorm, dir);
+            if (dot < minDot)
+                continue;
+
+            int hitDir = toNPC.X > 0 ? 1 : -1;
+            npc.SimpleStrikeNPC(damage, hitDir, false);
+
+            // Mark NPC as hit by the Eye
+            npc.GetGlobalNPC<MillenniumEyeGlobalNPC>().hitByMillenniumEye = true;
+
+
+            if (CardRegistry.TryGetCardNPC(npc.type, out int cardNPCType))
             {
-                NPC npc = Main.npc[i];
-                if (!npc.active || npc.friendly || npc.dontTakeDamage || npc.life <= 0)
-                    continue;
-
-                Vector2 toNPC = npc.Center - Projectile.Center;
-                float dist = toNPC.Length();
-                if (dist > maxDistance)
-                    continue;
-
-                Vector2 toNPCNorm = toNPC / dist;
-                float dot = Vector2.Dot(toNPCNorm, dir);
-                if (dot < minDot)
-                    continue;
-
-                int hitDir = toNPC.X > 0 ? 1 : -1;
-                npc.SimpleStrikeNPC(damage, hitDir, false);
-
-                // Mark NPC as hit by the Eye
-                npc.GetGlobalNPC<MillenniumEyeGlobalNPC>().hitByMillenniumEye = true;
-
-
-                if (CardRegistry.TryGetCardNPC(npc.type, out int cardNPCType))
+                if (Main.rand.NextFloat() < 0.25f)
                 {
-                    if (Main.rand.NextFloat() < 0.25f)
-                    {
-                        int newIndex = NPC.NewNPC(
-                            npc.GetSource_FromAI(),
-                            (int)npc.position.X,
-                            (int)npc.position.Y,
-                            cardNPCType
-                        );
+                    int newIndex = NPC.NewNPC(
+                        npc.GetSource_FromAI(),
+                        (int)npc.position.X,
+                        (int)npc.position.Y,
+                        cardNPCType
+                    );
 
-                        NPC newNPC = Main.npc[newIndex];
-                        newNPC.life = npc.life;
-                        newNPC.lifeMax = npc.lifeMax;
-                        newNPC.direction = npc.direction;
+                    NPC newNPC = Main.npc[newIndex];
+                    newNPC.life = npc.life;
+                    newNPC.lifeMax = npc.lifeMax;
+                    newNPC.direction = npc.direction;
 
-                        npc.active = false;
-                    }
+                    npc.active = false;
                 }
             }
         }
-
-        private void SpawnConeDust()
-        {
-            float coneLength = 400f;
-            float coneAngle = MathHelper.ToRadians(40f);
-
-            Vector2 origin = Projectile.Center;
-            Vector2 dir = Projectile.rotation.ToRotationVector2();
-
-            Vector2 leftEdge = dir.RotatedBy(-coneAngle) * coneLength;
-            Vector2 rightEdge = dir.RotatedBy(coneAngle) * coneLength;
-
-            // Dust along edges
-            for (int i = 0; i < 8; i++)
-            {
-                float t = i / 8f;
-
-                Vector2 leftPos = origin + leftEdge * t;
-                Vector2 rightPos = origin + rightEdge * t;
-
-                Dust.NewDustPerfect(leftPos, DustID.PurpleTorch, dir * 2f, 150, Color.Yellow, 1.2f);
-                Dust.NewDustPerfect(rightPos, DustID.PurpleTorch, dir * 2f, 150, Color.Yellow, 1.2f);
-            }
-        }
     }
-    public static class CardRegistry
+
+    private void SpawnConeDust()
     {
-        private static readonly Dictionary<int, int> cardMap = new();
+        float coneLength = 400f;
+        float coneAngle = MathHelper.ToRadians(40f);
 
-        public static void Unload()
-        {
-            cardMap.Clear();
-        }
+        Vector2 origin = Projectile.Center;
+        Vector2 dir = Projectile.rotation.ToRotationVector2();
 
-        public static bool TryGetCardNPC(int npcType, out int cardNPCType)
+        Vector2 leftEdge = dir.RotatedBy(-coneAngle) * coneLength;
+        Vector2 rightEdge = dir.RotatedBy(coneAngle) * coneLength;
+
+        // Dust along edges
+        for (int i = 0; i < 8; i++)
         {
-            return cardMap.TryGetValue(npcType, out cardNPCType);
+            float t = i / 8f;
+
+            Vector2 leftPos = origin + leftEdge * t;
+            Vector2 rightPos = origin + rightEdge * t;
+
+            Dust.NewDustPerfect(leftPos, DustID.PurpleTorch, dir * 2f, 150, Color.Yellow, 1.2f);
+            Dust.NewDustPerfect(rightPos, DustID.PurpleTorch, dir * 2f, 150, Color.Yellow, 1.2f);
         }
     }
+}
+public static class CardRegistry
+{
+    private static readonly Dictionary<int, int> cardMap = new();
 
-    public class MillenniumEyeGlobalNPC : GlobalNPC
+    public static void Unload()
     {
-        public bool hitByMillenniumEye;
-
-        public override bool InstancePerEntity => true;
-
-        public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
-        {
-            if (projectile.type == ModContent.ProjectileType<MillenniumEyeHoldout>())
-            {
-                hitByMillenniumEye = true;
-            }
-        }
+        cardMap.Clear();
     }
-    public class CardDropGlobalNPC : GlobalNPC
+
+    public static bool TryGetCardNPC(int npcType, out int cardNPCType)
     {
-        public override void OnKill(NPC npc)
+        return cardMap.TryGetValue(npcType, out cardNPCType);
+    }
+}
+
+public class MillenniumEyeGlobalNPC : GlobalNPC
+{
+    public bool hitByMillenniumEye;
+
+    public override bool InstancePerEntity => true;
+
+    public override void OnHitByProjectile(NPC npc, Projectile projectile, NPC.HitInfo hit, int damageDone)
+    {
+        if (projectile.type == ModContent.ProjectileType<MillenniumEyeHoldout>())
         {
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-                return;
-
-            // All cards using this system require a Millennium Eye hit.
-            if (!npc.GetGlobalNPC<MillenniumEyeGlobalNPC>()
-                    .hitByMillenniumEye)
-            {
-                return;
-            }
-
-            MillenniumEyeWeaponDropSystem.TryDropCards(npc);
+            hitByMillenniumEye = true;
         }
     }
+}
+public class CardDropGlobalNPC : GlobalNPC
+{
+    public override void OnKill(NPC npc)
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+            return;
 
+        // All cards using this system require a Millennium Eye hit.
+        if (!npc.GetGlobalNPC<MillenniumEyeGlobalNPC>()
+                .hitByMillenniumEye)
+        {
+            return;
+        }
+
+        MillenniumEyeWeaponDropSystem.TryDropCards(npc);
+    }
 }

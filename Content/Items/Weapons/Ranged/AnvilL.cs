@@ -8,7 +8,8 @@ namespace NaturiumMod.Content.Items.Weapons.Ranged;
 
 public class AnvilL : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/AnvilL";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/AnvilL";
 
     public override void SetDefaults()
     {
@@ -17,7 +18,6 @@ public class AnvilL : ModItem
         Item.scale = 0.75f;
         Item.rare = ItemRarityID.Green;
 
-        // Use Properties
         Item.useTime = 20;
         Item.useAnimation = 20;
         Item.useStyle = ItemUseStyleID.Shoot;
@@ -25,14 +25,11 @@ public class AnvilL : ModItem
 
         Item.UseSound = SoundID.Item11;
 
-        // Weapon Properties
         Item.DamageType = DamageClass.Ranged;
         Item.damage = 12;
         Item.knockBack = 4f;
         Item.noMelee = true;
 
-
-        // Gun Properties
         Item.shoot = ProjectileID.PurificationPowder;
         Item.shoot = ModContent.ProjectileType<AnvilLProj>();
         Item.shootSpeed = 90f;
@@ -43,13 +40,13 @@ public class AnvilL : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ItemID.IronAnvil, 10)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ItemID.IronAnvil, 10)
+        .AddTile(TileID.Anvils)
+        .Register();
 
         CreateRecipe()
-            .AddIngredient(ItemID.LeadAnvil, 10)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ItemID.LeadAnvil, 10)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }

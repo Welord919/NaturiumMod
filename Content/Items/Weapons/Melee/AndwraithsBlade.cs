@@ -35,7 +35,7 @@ public class AndwraithsBlade : ModItem
     public override void HoldItem(Player player)
     {
         var mp = player.GetModPlayer<FabledBladePlayer>();
-        mp.usingAndwraith = true;
+        mp.UsingAndwraith = true;
     }
 
     public override void AddRecipes()

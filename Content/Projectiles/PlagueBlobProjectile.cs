@@ -3,7 +3,7 @@ using Terraria.ModLoader;
 
 namespace NaturiumMod.Content.Projectiles;
 
-public class PlagueBlobProj : ModProjectile
+public class PlagueBlobProjectile : ModProjectile
 {
     public override string Texture =>
         "NaturiumMod/Assets/Projectiles/PlagueBlobProj";

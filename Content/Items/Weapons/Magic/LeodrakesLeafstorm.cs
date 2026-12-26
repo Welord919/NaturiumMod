@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Materials;
+using NaturiumMod.Content.Projectiles;
 using System;
 using Terraria;
 using Terraria.DataStructures;
@@ -11,7 +11,8 @@ namespace NaturiumMod.Content.Items.Weapons.Magic;
 
 public class LeodrakesLeafstorm : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/LeodrakesLeafstorm";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/LeodrakesLeafstorm";
 
     public override void SetDefaults()
     {
@@ -37,49 +38,46 @@ public class LeodrakesLeafstorm : ModItem
 
         Item.useStyle = ItemUseStyleID.RaiseLamp;
 
-        Item.shoot = Mod.Find<ModProjectile>("LeodrakesManeProj").Type;
+        Item.shoot = ModContent.ProjectileType<LeodrakesManeProjectile>();
         Item.shootSpeed = 9f;
     }
+
     public override void AddRecipes()
     {
         CreateRecipe(1)
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
-            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
-            .AddIngredient(ItemID.TissueSample, 15)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+        .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
+        .AddIngredient(ItemID.TissueSample, 15)
+        .AddTile(TileID.Anvils)
+        .Register();
 
         CreateRecipe(1)
-            .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
-            .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
-            .AddIngredient(ItemID.ShadowScale, 15)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ModContent.ItemType<NaturiumBar>(), 10)
+        .AddIngredient(ModContent.ItemType<CameliaPetal>(), 15)
+        .AddIngredient(ItemID.ShadowScale, 15)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
-    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+
+    public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int projectileType, int damage, float knockback)
     {
         Vector2 origin = player.RotatedRelativePoint(player.MountedCenter);
         Vector2 aimDir = (Main.MouseWorld - origin).SafeNormalize(Vector2.UnitX * player.direction);
         Vector2 spawnPosition = origin + aimDir * 18f + new Vector2(0f, -6f * player.gravDir);
-
         float numberProjectiles = Main.rand.Next(3, 8);
-
         float baseRotation = Main.rand.NextFloat(MathHelper.TwoPi);
 
         for (int i = 0; i < numberProjectiles; i++)
         {
             float angle = baseRotation + MathHelper.TwoPi * (i / (float)numberProjectiles);
-
             Vector2 direction = new(MathF.Cos(angle), MathF.Sin(angle));
-
             float speedScale = Main.rand.NextFloat(0.9f, 1.1f);
             Vector2 speed = direction * Item.shootSpeed * speedScale;
-
             Vector2 jitter = Vector2.Zero;
 
-            Projectile.NewProjectile(source, spawnPosition + jitter, speed, type, damage, knockback, player.whoAmI);
+            Projectile.NewProjectile(source, spawnPosition + jitter, speed, projectileType, damage, knockback, player.whoAmI);
         }
 
-        return false; // return false to stop vanilla from calling Projectile.NewProjectile.
+        return false;
     }
 }

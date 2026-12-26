@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Projectiles.Summoner;
 using Terraria;
 using Terraria.DataStructures;
@@ -10,12 +9,13 @@ namespace NaturiumMod.Content.Items.Weapons.Summoner;
 
 public class JudgementofAnubis : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/JudgementofAnubis";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/JudgementofAnubis";
 
     public override void SetDefaults()
     {
         Item.damage = 20;
-        Item.DamageType = DamageClass.Magic; // or Ranged if you prefer
+        Item.DamageType = DamageClass.Magic;
         Item.mana = 10;
         Item.width = 32;
         Item.height = 32;
@@ -43,16 +43,18 @@ public class JudgementofAnubis : ModItem
         {
             Projectile proj = Main.projectile[i];
 
-            if (proj.active && proj.owner == player.whoAmI && proj.sentry)
+            if (!proj.active || proj.owner != player.whoAmI || !proj.sentry)
             {
-                sentryCount++;
+                continue;
+            }
 
-                // Track oldest sentry so we can replace it
-                if (proj.timeLeft < oldestTimeLeft)
-                {
-                    oldestTimeLeft = proj.timeLeft;
-                    oldestIndex = i;
-                }
+            sentryCount++;
+
+            // Track oldest sentry so we can replace it
+            if (proj.timeLeft < oldestTimeLeft)
+            {
+                oldestTimeLeft = proj.timeLeft;
+                oldestIndex = i;
             }
         }
 
@@ -62,16 +64,7 @@ public class JudgementofAnubis : ModItem
             Main.projectile[oldestIndex].Kill();
         }
 
-        // Now safely spawn the new sentry
-        Projectile.NewProjectile(
-            source,
-            Main.MouseWorld,
-            Vector2.Zero,
-            type,
-            damage,
-            knockback,
-            player.whoAmI
-        );
+        Projectile.NewProjectile(source, Main.MouseWorld, Vector2.Zero, type, damage, knockback, player.whoAmI);
 
         return false;
     }
@@ -79,11 +72,11 @@ public class JudgementofAnubis : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ItemID.SlimeStaff, 1)
-            .AddIngredient(ItemID.GoldBar, 20)
-            .AddIngredient(ItemID.Amber, 15)
-            .AddTile(TileID.Anvils)
-            .Register();
+        .AddIngredient(ItemID.SlimeStaff, 1)
+        .AddIngredient(ItemID.GoldBar, 20)
+        .AddIngredient(ItemID.Amber, 15)
+        .AddTile(TileID.Anvils)
+        .Register();
     }
 }
 

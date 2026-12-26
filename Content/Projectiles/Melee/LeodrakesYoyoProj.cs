@@ -52,6 +52,6 @@ public class LeodrakesYoyoProj : ModProjectile
         float projectileSpeed = 7f;
 
         // Apply direction and speed to projectile's velocity
-        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, shootDirectionVector * projectileSpeed, ModContent.ProjectileType<LeodrakesManeProj>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
+        Projectile.NewProjectile(Projectile.GetSource_FromThis(), Projectile.Center, shootDirectionVector * projectileSpeed, ModContent.ProjectileType<LeodrakesManeProjectile>(), Projectile.damage, Projectile.knockBack, Projectile.owner);
     }
 }

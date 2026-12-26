@@ -1,4 +1,3 @@
-using NaturiumMod.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.Creative;
 using Terraria.ID;
@@ -8,7 +7,8 @@ namespace NaturiumMod.Content.Items.Weapons.Magic;
 
 public class EmpressFS : ModItem
 {
-    public override string Texture => "NaturiumMod/Assets/Items/Weapons/EmpressFS";
+    public override string Texture =>
+        "NaturiumMod/Assets/Items/Weapons/EmpressFS";
 
     public override void SetStaticDefaults()
     {
@@ -39,10 +39,10 @@ public class EmpressFS : ModItem
     public override void AddRecipes()
     {
         CreateRecipe()
-            .AddIngredient(ItemID.FairyQueenMagicItem, 1)
-            .AddIngredient(ItemID.PiercingStarlight, 1)
-            .AddIngredient(ItemID.RainbowRod, 1)
-            .AddTile(TileID.MythrilAnvil)
-            .Register();
+        .AddIngredient(ItemID.FairyQueenMagicItem, 1)
+        .AddIngredient(ItemID.PiercingStarlight, 1)
+        .AddIngredient(ItemID.RainbowRod, 1)
+        .AddTile(TileID.MythrilAnvil)
+        .Register();
     }
 }

@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using NaturiumMod.Content.Helpers;
 using NaturiumMod.Content.Items.Consumables;
 using NaturiumMod.Content.Projectiles.Ranged;
 using Terraria;

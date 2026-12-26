@@ -36,7 +36,7 @@ public class LeviathansBlade : ModItem
     public override void HoldItem(Player player)
     {
         var mp = player.GetModPlayer<FabledBladePlayer>();
-        mp.usingLeviathan = true;
+        mp.UsingLeviathan = true;
     }
 
     public override void AddRecipes()
